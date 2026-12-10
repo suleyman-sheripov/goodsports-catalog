@@ -42,7 +42,10 @@ test('advances to the next campaign automatically and keeps a manually selected 
 test('opens the catalog from the header and sorts a category', async ({ page }, testInfo) => {
   await page.goto('./');
   if (testInfo.project.name === 'mobile') {
-    await page.locator('#catalog-trigger').tap();
+    await page.getByRole('button', { name: 'Меню магазина' }).tap();
+    await expect(page.getByRole('dialog').getByText('Доставка и оплата')).toBeVisible();
+    await page.getByRole('button', { name: 'Закрыть меню' }).tap();
+    await page.locator('[data-mobile-catalog]').tap();
     const catalog = page.getByRole('dialog');
     await expect(catalog).toBeVisible();
     await catalog.locator('.catalog-tab').first().tap();

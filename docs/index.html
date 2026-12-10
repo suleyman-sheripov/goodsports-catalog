@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <link rel="icon" href="./media/mobileLogo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=9">
+  <link rel="stylesheet" href="./style.css?v=10">
   <script src="./store-data.js" defer></script>
   <script src="./catalog.js" defer></script>
   <script src="./product-details.js" defer></script>
@@ -14,7 +14,7 @@
   <meta name="description" content="Спортивная форма, обувь и экипировка GOODSPORTS. Каталог для взрослых и детей.">
   <title>GOODSPORTS.BY — спортивная форма, обувь и экипировка</title>
   <noscript><style>.storefront-loading{display:none}</style></noscript>
-  <script type="module" crossorigin src="/goodsports-catalog/assets/index-Cc1f_9HT.js"></script>
+  <script type="module" crossorigin src="/goodsports-catalog/assets/index-C1tnUjky.js"></script>
   <link rel="stylesheet" crossorigin href="/goodsports-catalog/assets/index-DFNWwwe7.css">
 </head>
 <body>
@@ -49,6 +49,7 @@
     </div>
     <div class="shell header-main">
       <a class="brand-home" href="./" aria-label="GOODSPORTS — главная"><img src="media/logo-on-light.svg" alt="GOODSPORTS" width="207" height="44"></a>
+      <button class="mobile-header-action" id="shop-trigger" type="button" aria-label="Меню магазина" aria-haspopup="dialog" aria-controls="shop-menu" aria-expanded="false"><span data-icon="menu"></span></button>
       <button id="catalog-trigger" class="catalog-trigger" type="button" aria-haspopup="dialog" aria-controls="catalog-dialog" aria-expanded="false"><span data-icon="menu" aria-hidden="true"></span><span>Каталог</span></button>
       <form id="site-search" class="site-search" action="" method="get" role="search">
         <button type="submit" aria-label="Искать товары и категории"><span data-icon="search" aria-hidden="true"></span></button>
@@ -69,6 +70,18 @@
   </header>
 
   <div id="browse-scrim" class="browse-scrim" aria-hidden="true"></div>
+
+  <dialog id="shop-menu" class="shop-menu" aria-labelledby="shop-menu-title">
+    <div class="shop-menu-head"><h2 id="shop-menu-title">Магазин</h2><form method="dialog"><button class="icon-button" aria-label="Закрыть меню"><span data-icon="close"></span></button></form></div>
+    <nav aria-label="Сервисы магазина">
+      <a href="https://goodsports.by/contacts">Магазины и контакты</a>
+      <a href="https://goodsports.by/info/dostavka-i-oplata">Доставка и оплата</a>
+      <a href="https://goodsports.by/info/garantiya">Гарантия и возврат</a>
+      <a href="https://goodsports.by/partner">Дилерам</a>
+      <a href="https://goodsports.by/blog">Блог</a>
+    </nav>
+    <a class="shop-phone" href="tel:+375257977777">+375 (25) 797-77-77</a>
+  </dialog>
 
   <dialog id="catalog-dialog" class="catalog-dialog" aria-labelledby="catalog-title">
     <div class="catalog-frame">
@@ -115,7 +128,7 @@
 
   <nav class="mobile-nav" aria-label="Основная навигация">
     <a href="./"><span data-icon="home" aria-hidden="true"></span>Главная</a>
-    <button type="button" data-mobile-catalog aria-haspopup="dialog" aria-controls="catalog-dialog" aria-expanded="false"><span data-icon="menu" aria-hidden="true"></span>Каталог</button>
+    <button type="button" data-mobile-catalog aria-haspopup="dialog" aria-controls="catalog-dialog" aria-expanded="false"><span data-icon="grid" aria-hidden="true"></span>Каталог</button>
     <button type="button" data-mobile-search><span data-icon="search" aria-hidden="true"></span>Поиск</button>
     <a href="?saved=1"><span data-icon="heart" aria-hidden="true"></span>Избранное</a>
     <a class="mobile-cart" href="https://goodsports.by/cart"><span data-icon="cart" aria-hidden="true"></span>Корзина</a>

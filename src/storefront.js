@@ -48,6 +48,8 @@ export function startStorefront() {
     'legginsy-losiny': 'леггинсы лосины тайтсы', 'kliushki': 'клюшка хоккей',
   };
   const iconStrokes = {
+    grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+    pay:'M2 5h20v14H2zm0 5h20m-16 5h4',
     menu:'M3 6h18M3 12h18M3 18h18', close:'m6 6 12 12M18 6 6 18',
     search:'M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Zm5-2 5 5',
     user:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2',
@@ -128,7 +130,7 @@ export function startStorefront() {
   let selectedAudience = cleanAudience(query.get('audience')) || selectedTab.audience || '';
   const tabButtons = document.querySelector('#catalog-tabs');
   tabButtons.innerHTML = tabs.map(tab => '<button class="catalog-tab" type="button" data-tab="' + tab.id +
-    '" aria-controls="catalog-content" aria-pressed="false">' + icon(tab.icon) + '<span>' + safe(tab.name) +
+    '" aria-controls="catalog-content" aria-pressed="false">' + icon(tab.icon) + '<img class="catalog-art" src="media/guide/' + tab.id + '.webp" alt="" loading="lazy"><span>' + safe(tab.name) +
     '</span></button>').join('');
 
   function showCatalog(tab = selectedTab) {
@@ -207,6 +209,16 @@ export function startStorefront() {
       tabButtons.querySelector('[aria-pressed="true"]')?.focus();
     }
   });
+
+  const shopMenu = document.querySelector('#shop-menu');
+  const shopTrigger = document.querySelector('#shop-trigger');
+  shopTrigger.addEventListener('click', () => {
+    shopMenu.showModal();
+    shopTrigger.setAttribute('aria-expanded', 'true');
+  });
+  shopMenu.addEventListener('click', event => { if (event.target === shopMenu && event.clientX >= shopMenu.getBoundingClientRect().right) shopMenu.close(); });
+  shopMenu.addEventListener('close', () => shopTrigger.setAttribute('aria-expanded', 'false'));
+  mobile.addEventListener('change', () => { if (!mobile.matches && shopMenu.open) shopMenu.close(); });
 
   catalogTrigger.addEventListener('click', openCatalog);
   dialog.addEventListener('close', () => {
@@ -546,10 +558,10 @@ export function startStorefront() {
     const coverage = [['FG', 'Натуральный газон', 'butsy'], ['AG', 'Искусственный газон', 'butsy'],
       ['TF', 'Короткий ворс', 'shipovki'], ['IN', 'Спортивный зал', 'futzalki']];
     const coverageHTML = '<section class="home-coverage"><div class="section-head"><h2>Подберите бутсы по покрытию</h2></div><div class="coverage-grid">' +
-      coverage.map(([code, label, key]) => '<a href="' + safe(route({ category: key, sole: code })) + '"><strong>' + code + '</strong><span>' + label + '</span></a>').join('') + '</div></section>';
+      coverage.map(([code, label, key]) => '<a href="' + safe(route({ category: key, sole: code })) + '"><img src="media/guide/' + code + '.webp" width="160" height="160" loading="lazy" alt=""><strong>' + code + '</strong><span>' + label + '</span></a>').join('') + '</div></section>';
     const promo = '<section class="home-promo" aria-label="Подборки GoodSports"></section>';
     const brands = '<section class="home-brands"><div class="section-head"><h2>Бренды</h2><a href="?section=brands">Все бренды</a></div>' +
-      '<div class="brand-grid">' + ['KELME', 'FN'].map(name => '<a class="category-chip" href="' + safe(route({ brand: name })) + '">' + name + '</a>').join('') + '</div></section>';
+      '<div class="brand-grid">' + [['KELME', '31b84d770194dd'], ['FN', '2750c46b01f9a2']].map(([name, photo]) => '<a class="brand-feature" href="' + safe(route({ brand: name })) + '"><strong>' + name + '</strong><img src="media/' + photo + '.webp" loading="lazy" alt=""></a>').join('') + '</div></section>';
     main.innerHTML = heroHtml + '<div class="shell home-sections">' + quick +
       homeRow('Новинки', store.home.new, 'Новинка', sectionRoute('new')) + coverageHTML + promo +
       '<section class="team-offer"><div><h2>Экипировка команд под ключ</h2><p>Оптовые цены для команд от 30 ед.</p></div>' +
@@ -560,9 +572,12 @@ export function startStorefront() {
         '</a></h3>' + block.tiles.map(tile => '<a class="home-tile" href="' + safe(originalOrCategory(tile.url)) +
           '"><img src="' + safe(tile.image) + '" alt="" loading="lazy" width="78" height="66"><div><strong>' +
           safe(tile.label) + '</strong><span>' + safe(tile.detail) + '</span></div></a>').join('') + '</article>').join('') +
-      '</div></section><div class="home-info"><div><a href="' + base + '/info/dostavka-i-oplata">Оплата</a><p>Наличными, картой или безналичным расчётом</p></div>' +
-      '<div><a href="' + base + '/info/dostavka-i-oplata">Доставка по Беларуси</a><p>Курьером · Сроки и стоимость</p></div>' +
-      '<div><a href="' + base + '/contacts">Самовывоз в Минске</a><p>Адреса магазинов и часы работы</p></div></div></div>';
+      '</div></section><section class="service-section"><h2>Покупателям</h2><div class="service-links">' +
+      [['pay', 'Оплата', 'Картой, наличными или по безналу', '/info/dostavka-i-oplata'],
+       ['truck', 'Доставка по Беларуси', 'Сроки и стоимость', '/info/dostavka-i-oplata'],
+       ['store', 'Самовывоз в Минске', 'Адреса и часы работы', '/contacts']].map(([symbol, title, detail, path]) =>
+        '<a href="' + base + path + '">' + icon(symbol) + '<div><strong>' + title + '</strong><span>' + detail + '</span></div></a>').join('') +
+      '</div></section></div>';
 
     mountHomeBanner(main.querySelector('.hero'), { slides, catalogHref: sectionRoute('all') });
     mountPromoBanners(main.querySelector('.home-promo'), { slides: slides.slice(1, 3) });
