@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <link rel="icon" href="./media/mobileLogo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=5">
+  <link rel="stylesheet" href="./style.css?v=6">
   <script src="./store-data.js" defer></script>
   <script src="./catalog.js" defer></script>
   <script src="./product-details.js" defer></script>
@@ -13,7 +13,8 @@
   <meta name="theme-color" content="#161616">
   <meta name="description" content="Спортивная форма, обувь и экипировка GOODSPORTS. Каталог для взрослых и детей.">
   <title>GOODSPORTS.BY — спортивная форма, обувь и экипировка</title>
-  <script type="module" crossorigin src="/goodsports-catalog/assets/index-c7PJV7PV.js"></script>
+  <noscript><style>.storefront-loading{display:none}</style></noscript>
+  <script type="module" crossorigin src="/goodsports-catalog/assets/index-BVeqOU5T.js"></script>
   <link rel="stylesheet" crossorigin href="/goodsports-catalog/assets/index-DFNWwwe7.css">
 </head>
 <body>
@@ -47,12 +48,14 @@
       </nav>
     </div>
     <div class="shell header-main">
-      <a class="brand-home" href="./" aria-label="GOODSPORTS — главная"><img class="wordmark" src="media/logo.svg" alt="GOODSPORTS" width="207" height="44"><img class="compact-mark" src="media/mobileLogo.svg" alt="" width="34" height="34"></a>
+      <a class="brand-home" href="./" aria-label="GOODSPORTS — главная"><img class="wordmark" src="media/logo.svg" alt="GOODSPORTS" width="207" height="44"><img class="mobile-wordmark" src="media/logo-on-light.svg" alt="" width="120" height="26"><img class="compact-mark" src="media/mobileLogo.svg" alt="" width="34" height="34"></a>
       <button id="catalog-trigger" class="catalog-trigger" type="button" aria-haspopup="dialog" aria-controls="catalog-dialog" aria-expanded="false"><span data-icon="menu" aria-hidden="true"></span><span>Каталог</span></button>
-      <form class="site-search" action="" method="get" role="search">
+      <form id="site-search" class="site-search" action="" method="get" role="search">
         <button type="submit" aria-label="Искать товары и категории"><span data-icon="search" aria-hidden="true"></span></button>
-        <input id="site-query" name="q" type="search" placeholder="Найти товары" aria-label="Найти товары" required>
+        <input id="site-query" name="q" type="search" placeholder="Найти товары" aria-label="Найти товары" autocomplete="off" required>
       </form>
+      <button class="mobile-header-action" id="mobile-header-search" type="button" aria-label="Открыть поиск" aria-controls="site-search" aria-expanded="false"><span data-icon="search" aria-hidden="true"></span></button>
+      <a class="mobile-header-action" href="https://goodsports.by/cart" aria-label="Корзина"><span data-icon="cart" aria-hidden="true"></span></a>
       <a class="compact-phone" href="tel:+375257977777" aria-label="Позвонить в магазин"><span data-icon="phone" aria-hidden="true"></span></a>
       <nav class="account" aria-label="Профиль и покупки">
         <a href="https://goodsports.by/login"><span data-icon="user" aria-hidden="true"></span><span>Профиль</span></a>
@@ -71,7 +74,11 @@
       <nav class="catalog-rail" aria-label="Разделы каталога">
         <div class="catalog-rail-head"><strong>Каталог</strong><button class="icon-button mobile-close" data-close-menu aria-label="Закрыть каталог"><span data-icon="close"></span></button></div>
         <div id="catalog-tabs" class="catalog-tabs"></div>
-        <div class="catalog-quick"><a href="?section=all">Все товары</a><a href="?section=new">Новинки</a></div>
+        <div class="catalog-quick">
+          <a href="?section=all">Все товары</a><a href="?section=new">Новинки</a>
+          <a class="catalog-mobile-link" href="https://goodsports.by/login">Профиль</a>
+          <a class="catalog-mobile-link" href="tel:+375257977777">Позвонить в магазин</a>
+        </div>
       </nav>
       <div class="catalog-pane">
         <div class="catalog-head">
@@ -84,7 +91,13 @@
     </div>
   </dialog>
 
-  <main id="main"></main>
+  <main id="main">
+    <div class="shell storefront-loading" role="status">
+      <p>Загружаем витрину…</p>
+      <div class="storefront-loading-preview" aria-hidden="true"></div>
+    </div>
+    <noscript><p class="shell empty-state">Для просмотра витрины включите JavaScript или <a href="https://goodsports.by/">откройте магазин</a>.</p></noscript>
+  </main>
 
   <footer class="site-footer">
     <div class="shell footer-top">
@@ -101,7 +114,7 @@
 
   <nav class="mobile-nav" aria-label="Основная навигация">
     <a href="./"><span data-icon="home" aria-hidden="true"></span>Главная</a>
-    <button type="button" data-mobile-catalog aria-haspopup="dialog" aria-controls="catalog-dialog"><span data-icon="menu" aria-hidden="true"></span>Каталог</button>
+    <button type="button" data-mobile-catalog aria-haspopup="dialog" aria-controls="catalog-dialog" aria-expanded="false"><span data-icon="menu" aria-hidden="true"></span>Каталог</button>
     <button type="button" data-mobile-search><span data-icon="search" aria-hidden="true"></span>Поиск</button>
     <a href="?saved=1"><span data-icon="heart" aria-hidden="true"></span>Избранное</a>
     <a class="mobile-cart" href="https://goodsports.by/cart"><span data-icon="cart" aria-hidden="true"></span>Корзина</a>

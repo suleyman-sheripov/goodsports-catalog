@@ -1,12 +1,13 @@
 import { expect, test } from '@playwright/test';
 
-test('loads the home page and changes each campaign with its own image and action', async ({ page }) => {
+test('loads the home page and changes each campaign with its own image and action', async ({ page }, testInfo) => {
   await page.goto('./');
   const slides = page.locator('.hero-options button');
   const banner = page.locator('.hero-banner');
   await expect(slides).toHaveCount(4);
   await page.evaluate(() => document.fonts.ready);
   const initialHeight = await banner.evaluate(element => element.getBoundingClientRect().height);
+  if (testInfo.project.name === 'desktop') expect(initialHeight).toBeGreaterThanOrEqual(282);
   for (const [index, title, image] of [
     [0, 'Играй в своём', 'football'],
     [1, 'Футзалки', 'futsal'],
@@ -26,11 +27,19 @@ test('loads the home page and changes each campaign with its own image and actio
 
 test('opens the catalog from the header and sorts a category', async ({ page }, testInfo) => {
   await page.goto('./');
-  const item = page.locator('.browse-item[data-browse=men]');
-  if (testInfo.project.name === 'mobile') await item.getByRole('button').tap();
-  else await item.hover();
-  await expect(page.locator('#browse-panel')).toBeVisible();
-  await expect(page.locator('.browse-footer a')).toHaveText('Показать все');
+  if (testInfo.project.name === 'mobile') {
+    await page.locator('#catalog-trigger').tap();
+    const catalog = page.getByRole('dialog');
+    await expect(catalog).toBeVisible();
+    await catalog.locator('.catalog-tab').first().tap();
+    await expect(catalog.locator('#catalog-content')).toBeVisible();
+    await catalog.getByRole('button', { name: 'Закрыть каталог' }).filter({ visible: true }).tap();
+    await expect(catalog).toBeHidden();
+  } else {
+    await page.locator('.browse-item[data-browse=men]').hover();
+    await expect(page.locator('#browse-panel')).toBeVisible();
+    await expect(page.locator('.browse-footer a')).toHaveText('Показать все');
+  }
   await page.goto('?category=futzalki');
   await expect(page.locator('.product-grid .card').first()).toBeVisible();
   await page.locator('#sort-products').selectOption('low');
@@ -38,6 +47,29 @@ test('opens the catalog from the header and sorts a category', async ({ page }, 
   const values = prices.map(price => Number(price.replace(/[^\d,]/g, '').replace(',', '.'))).filter(Boolean);
   expect(values.length).toBeGreaterThan(1);
   expect(values).toEqual([...values].sort((a, b) => a - b));
+  if (testInfo.project.name === 'desktop') {
+    await page.setViewportSize({ width: 761, height: 900 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(761);
+  }
+});
+
+test('returns the mobile header on upward scroll and opens search', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./');
+  await expect(page.getByRole('heading', { name: 'Играй в своём' })).toBeVisible();
+  const header = page.locator('#header');
+  await page.evaluate(() => window.scrollTo(0, 800));
+  await expect.poll(() => header.evaluate(element => element.getBoundingClientRect().bottom)).toBeLessThanOrEqual(0);
+  await page.evaluate(() => window.scrollTo(0, 600));
+  await expect.poll(() => header.evaluate(element => element.getBoundingClientRect().top)).toBe(0);
+  await header.getByRole('button', { name: 'Открыть поиск' }).tap();
+  const search = header.getByRole('searchbox');
+  await expect(search).toBeFocused();
+  await search.fill('FN4191001-000-WOM');
+  await search.press('Enter');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Поиск: «FN4191001-000-WOM»');
+  await expect(page.getByRole('link', { name: 'Ветровка Windbreaker Black', exact: true }).first()).toBeVisible();
 });
 
 test('preserves product links, gallery, sizes, and favorites across routes', async ({ page }) => {

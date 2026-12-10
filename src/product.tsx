@@ -50,12 +50,12 @@ export function ProductCards({ cards, favorites, badge }: { cards: ProductCardMo
       <a className="card-image" href={href}>
         <img src={product.image} alt={product.title} loading="lazy" decoding="async" width={300} height={338} />
       </a>
-      {badge && <span className="card-badge">{badge}</span>}
+      {badge && <span className="card-badge" data-label={badge}>{badge}</span>}
       <FavoriteButton className="favorite" product={product} favorites={favorites} />
       <div className="card-body tw:flex tw:flex-1 tw:flex-col">
-        <div className="card-info"><span className="card-brand">{product.brand}</span><strong className="card-price">{price}</strong></div>
+        {product.brand && <span className="card-brand">{product.brand}</span>}
         <a className="card-title" href={href}>{product.title}</a>
-        <a className="card-buy" href={href}>В корзину</a>
+        {price && <strong className="card-price">{price}</strong>}
       </div>
     </article>
   ));
@@ -87,7 +87,7 @@ export interface ProductPageProps {
 }
 
 function PurchaseLink({ href }: { href: string }) {
-  return <a className="primary product-cta" aria-label="В корзину на GOODSPORTS.BY" href={href}>В корзину</a>;
+  return <a className="primary product-cta" aria-label="Купить на GOODSPORTS.BY" href={href}>Купить</a>;
 }
 
 function ProductReceipt({ href }: { href: string }) {
@@ -146,7 +146,10 @@ export function ProductPage({ product, price, favorites, category, photos, varia
           </div>}
         </div>
         <div className="product-intro">
-          {rating && <div className="product-rating"><a href="#product-reviews">★ {rating} · {reviews}</a></div>}
+          {rating && <div className="product-rating">{reviews ? <a href="#product-reviews" onClick={() => {
+            const details = document.querySelector<HTMLDetailsElement>('#product-reviews');
+            if (details) details.open = true;
+          }}><span aria-hidden="true">★</span> {rating} · {reviews}</a> : <span>Оценка {rating}</span>}</div>}
           <h1>{product.title}</h1><div className="product-meta"><strong>{product.brand}</strong><span>Арт. {product.sku}</span></div>
           <div className="product-price">{price}</div>
         </div>
