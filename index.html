@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#161616">
+  <meta name="description" content="Спортивная форма, обувь и экипировка GOODSPORTS. Каталог для взрослых и детей.">
+  <title>GOODSPORTS.BY — спортивная форма, обувь и экипировка</title>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header id="header" class="site-header">
+    <div class="shell header-top">
+      <div class="phones">
+        <a href="tel:+375257977777"><span aria-hidden="true" data-icon="phone"></span> +375 (25) 797-77-77 <small>(Розница)</small></a>
+        <a href="tel:+375292639999"><span aria-hidden="true" data-icon="percent"></span> +375 (29) 263-99-99 <small>(Опт)</small></a>
+      </div>
+      <nav class="utility" aria-label="Информация о магазине">
+        <a href="https://goodsports.by/partner">Дилерам</a>
+        <a href="https://goodsports.by/blog">Блог</a>
+        <details><summary>Размеры <span data-icon="chevron-down"></span></summary>
+          <div class="utility-menu">
+            <a href="https://goodsports.by/info/kelme-odezhda-tablitsa-razmerov">Одежда KELME</a>
+            <a href="https://goodsports.by/info/kelme-obuv-tablitsa-razmerov">Обувь KELME</a>
+            <a href="https://goodsports.by/info/fn-odezhda-tablitsa-razmerov">Одежда FN</a>
+            <a href="https://goodsports.by/info/fn-obuv-tablitsa-razmerov">Обувь FN</a>
+          </div>
+        </details>
+        <details><summary>Компания <span data-icon="chevron-down"></span></summary>
+          <div class="utility-menu">
+            <a href="https://goodsports.by/contacts">Контакты</a>
+            <a href="https://goodsports.by/rabota-u-nas">Работа у нас</a>
+            <a href="https://goodsports.by/info/garantiya">Гарантия и возврат</a>
+            <a href="https://goodsports.by/info/dostavka-i-oplata">Доставка и оплата</a>
+          </div>
+        </details>
+        <a href="https://goodsports.by/contacts">Контакты</a>
+      </nav>
+    </div>
+    <div class="shell header-main">
+      <a class="brand-home" href="./" aria-label="GOODSPORTS — главная"><img class="wordmark" src="media/logo.svg" alt="GOODSPORTS" width="207" height="44"><img class="compact-mark" src="media/mobileLogo.svg" alt="" width="34" height="34"></a>
+      <button id="catalog-trigger" class="catalog-trigger" type="button" aria-haspopup="dialog" aria-controls="catalog-dialog" aria-expanded="false"><span data-icon="menu" aria-hidden="true"></span><span>Каталог</span></button>
+      <form class="site-search" action="" method="get" role="search">
+        <button type="submit" aria-label="Искать товары и категории"><span data-icon="search" aria-hidden="true"></span></button>
+        <input id="site-query" name="q" type="search" placeholder="Найти товары" aria-label="Найти товары" required>
+      </form>
+      <a class="compact-phone" href="tel:+375257977777" aria-label="Позвонить в магазин"><span data-icon="phone" aria-hidden="true"></span></a>
+      <nav class="account" aria-label="Профиль и покупки">
+        <a href="https://goodsports.by/login"><span data-icon="user" aria-hidden="true"></span><span>Профиль</span></a>
+        <a href="?saved=1"><span data-icon="heart" aria-hidden="true"></span><span>Избранное</span></a>
+        <a href="https://goodsports.by/cart"><span data-icon="cart" aria-hidden="true"></span><span>Корзина</span></a>
+      </nav>
+    </div>
+    <nav id="browse-nav" class="browse-nav" aria-label="Разделы магазина">
+      <ul id="browse-items" class="shell browse-items"></ul>
+      <div id="browse-panel" class="browse-panel" hidden></div>
+    </nav>
+  </header>
+
+  <dialog id="catalog-dialog" class="catalog-dialog" aria-labelledby="catalog-title">
+    <div class="catalog-frame">
+      <nav class="catalog-rail" aria-label="Разделы каталога">
+        <div class="catalog-rail-head"><strong>Каталог</strong><button class="icon-button mobile-close" data-close-menu aria-label="Закрыть каталог"><span data-icon="close"></span></button></div>
+        <div id="catalog-tabs" class="catalog-tabs"></div>
+        <div class="catalog-quick"><a href="?section=all">Все товары</a><a href="?section=new">Новинки</a></div>
+      </nav>
+      <div class="catalog-pane">
+        <div class="catalog-head">
+          <div class="pane-title"><button class="icon-button mobile-back" id="catalog-back" aria-label="К разделам каталога"><span data-icon="chevron-left"></span></button><h2 id="catalog-title"></h2></div>
+          <div id="catalog-audience" class="audience"></div>
+          <button class="icon-button close-catalog" data-close-menu aria-label="Закрыть каталог"><span data-icon="close"></span></button>
+        </div>
+        <div id="catalog-content" class="catalog-content"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <main id="main"></main>
+
+  <footer class="site-footer">
+    <div class="shell footer-top">
+      <div>
+        <a href="./" class="footer-logo"><img src="media/logo.svg" alt="GOODSPORTS" width="185" height="40"></a>
+        <p>Спортивная форма, обувь и экипировка</p>
+      </div>
+      <div><h2>Покупателям</h2><a href="https://goodsports.by/info/dostavka-i-oplata">Доставка и оплата</a><a href="https://goodsports.by/info/garantiya">Гарантия и возврат</a><a href="https://goodsports.by/contacts">Контакты</a></div>
+      <div><h2>Компания</h2><a href="https://goodsports.by/partner">Дилерам</a><a href="https://goodsports.by/blog">Блог</a><a href="https://goodsports.by/rabota-u-nas">Работа у нас</a></div>
+      <div><h2>Телефоны</h2><a href="tel:+375257977777">+375 (25) 797-77-77 <small>Розница</small></a><a href="tel:+375292639999">+375 (29) 263-99-99 <small>Опт</small></a><a href="tel:+375173360577">+375 (17) 336-05-77 <small>Единый номер</small></a></div>
+    </div>
+    <div class="shell footer-legal"><span>© 2026 ЗАО ТГТ, УНП 191760042</span><a href="https://goodsports.by/media/public_offer.pdf">Публичная оферта</a><a href="https://goodsports.by/media/politika-personal.pdf">Обработка персональных данных</a></div>
+  </footer>
+
+  <nav class="mobile-nav" aria-label="Основная навигация">
+    <a href="./"><span data-icon="home" aria-hidden="true"></span>Главная</a>
+    <button type="button" data-mobile-catalog aria-haspopup="dialog" aria-controls="catalog-dialog"><span data-icon="menu" aria-hidden="true"></span>Каталог</button>
+    <button type="button" data-mobile-search><span data-icon="search" aria-hidden="true"></span>Поиск</button>
+    <a href="?saved=1"><span data-icon="heart" aria-hidden="true"></span>Избранное</a>
+    <a class="mobile-cart" href="https://goodsports.by/cart"><span data-icon="cart" aria-hidden="true"></span>Корзина</a>
+    <a class="mobile-profile" href="https://goodsports.by/login"><span data-icon="user" aria-hidden="true"></span>Профиль</a>
+  </nav>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

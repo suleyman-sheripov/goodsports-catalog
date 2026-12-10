@@ -1,5 +1,6 @@
-(() => {
-  'use strict';
+import { mountHomeBanner, mountPromoBanners, mountProductCards, mountProductPage, unmountProductCards } from './views';
+
+export function startStorefront() {
 
   const store = window.GS_STORE;
   const tabs = window.GS_CATALOG;
@@ -46,7 +47,6 @@
     heart:'M20.8 8.6c0 3.9-8.8 9.4-8.8 9.4S3.2 12.5 3.2 8.6a4.6 4.6 0 0 1 8.8-2 4.6 4.6 0 0 1 8.8 2Z',
     cart:'M2 4h3l2.2 11h11.3l2-7H6m3 12h.01m8 0h.01',
     home:'m3 10 9-7 9 7v11h-7v-7h-4v7H3Z',
-    share:'M12 16V3m-4 4 4-4 4 4M5 10v11h14V10',
     phone:'M7 3H4l-1 2c0 8.4 7.6 16 16 16l2-1v-3l-5-2-2 2c-3-1-6-4-7-7l2-2-2-5Z',
     percent:'M6 18 18 6M8 6a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm8 8a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z',
     users:'M14 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM4 20v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2m1-15a3 3 0 0 1 0 6m1 3a4 4 0 0 1 2 4v2',
@@ -426,19 +426,26 @@
     return (product.from ? 'от ' : '') + price + ' BYN';
   }
 
-  function productCard(product, badge = '') {
-    const sku = safe(product.sku);
-    const saved = favorites.has(product.sku);
-    const href = safe(route({ product: product.sku }));
-    return '<article class="card"><a class="card-image" href="' + href + '">' +
-      '<img src="' + safe(product.image) + '" alt="' + safe(product.title) + '" loading="lazy" decoding="async" width="300" height="338"></a>' +
-      (badge ? '<span class="card-badge">' + safe(badge) + '</span>' : '') +
-      '<button class="favorite" type="button" data-save="' + sku +
-      '" aria-pressed="' + saved + '" aria-label="Избранное: ' + safe(product.title) + '">' + icon('heart') + '</button>' +
-      '<div class="card-body"><div class="card-info"><span class="card-brand">' + safe(product.brand) +
-      '</span><strong class="card-price">' + safe(priceFor(product)) + '</strong></div><a class="card-title" href="' +
-      href + '">' + safe(product.title) + '</a><a class="card-buy" href="' + href + '">В корзину</a></div></article>';
+  function cardModel(product) {
+    return { product, href: route({ product: product.sku }), price: priceFor(product) };
   }
+
+  const favoriteListeners = new Set();
+  let redrawSaved;
+  const favoriteStore = {
+    has: sku => favorites.has(sku),
+    subscribe(listener) {
+      favoriteListeners.add(listener);
+      return () => { favoriteListeners.delete(listener); };
+    },
+    toggle(sku) {
+      if (favorites.has(sku)) favorites.delete(sku);
+      else favorites.add(sku);
+      try { localStorage.setItem(localPrefix, JSON.stringify([...favorites])); } catch {}
+      favoriteListeners.forEach(listener => listener());
+      if (!query.has('product') && query.has('saved')) redrawSaved?.(sku);
+    },
+  };
 
   function renderProduct(sku) {
     const product = store.products[sku];
@@ -448,111 +455,41 @@
     }
 
     const detail = window.GS_PRODUCT_DETAILS?.[sku] || {};
-    const photos = [...new Set([product.image, ...(detail.photos || [])])].filter(Boolean);
     const category = Object.entries(store.categories).find(([, value]) => value.products?.includes(sku));
-    const variants = (detail.variants || []).map(variant => {
-      const model = store.products[variant.sku];
-      const url = model ? route({ product: variant.sku }) : base + '/product/' + variant.sku;
-      const label = variant.name || model?.title || variant.sku;
-      const color = detail.swatches?.[variant.sku];
-      if (color) return '<a class="product-swatch" style="--swatch:' + safe(color) + '" aria-label="' + safe(label) + '" href="' + safe(url) + '"></a>';
-      return '<a class="product-variant" href="' + safe(url) + '" title="' + safe(label) + '">' +
-        (model?.image ? '<img src="' + safe(model.image) + '" alt="' + safe(label) + '" loading="lazy">' : safe(label)) + '</a>';
-    }).join('');
-    const sizes = detail.sizes?.length ? '<div class="product-size-head"><strong>Размер</strong>' +
-      (detail.sizeGuide ? '<a href="' + safe(detail.sizeGuide) + '">Таблица размеров</a>' : '') + '</div>' +
-      '<div class="product-sizes" aria-label="Размеры">' + detail.sizes.map(size =>
-        '<button type="button" aria-pressed="false"' + (size.available ? '' : ' disabled') + '>' + safe(size.label) + '</button>').join('') +
-      '</div>' : '<a class="product-size-link" href="' + safe(product.url) + '">Проверить размеры и наличие в магазине</a>';
-    const specs = detail.specs?.length ? detail.specs : [['Бренд', product.brand], ['Артикул', sku]].filter(([, value]) => value);
-    const thumbnails = photos.length > 1 ? '<div class="product-thumbs" aria-label="Фотографии товара">' +
-      photos.map((photo, i) => '<button type="button" aria-label="Фото ' + (i + 1) + '" aria-pressed="' + (i === 0) +
-        '"><img src="' + safe(photo) + '" alt="" loading="lazy"></button>').join('') + '</div>' : '';
-    const purchase = '<a class="primary product-cta" aria-label="В корзину на GOODSPORTS.BY" href="' + safe(product.url) + '">В корзину</a>';
-    const deliveryUrl = base + '/info/dostavka-i-oplata';
-    const swatch = detail.swatches?.[sku] ? '<span class="product-swatch selected" aria-label="' + safe(detail.color) +
-      '" style="--swatch:' + safe(detail.swatches[sku]) + '"></span>' : '';
-    const kidsLink = detail.kidsVersion ? '<a class="kids-version" href="' + safe(store.products[detail.kidsVersion] ?
-      route({ product: detail.kidsVersion }) : base + '/product/' + detail.kidsVersion) + '">Детский вариант</a>' : '';
     const related = (category?.[1].products || []).filter(id => id !== sku).slice(0, 8);
     const complements = category?.[0] === 'vetrovki' ? ['briuki', 'futbolki', 'shapki', 'riukzaki', 'trenirovochnye-perchatki', 'krossovki'] : [];
-    const receipt = '<div class="product-receipt"><div><strong>Самовывоз</strong><span>В магазине, доступна оплата при получении</span></div>' +
-      '<div><strong>Доставка по Беларуси</strong><span>Стоимость и сроки для вашего адреса</span></div>' +
-      '<div><strong>Рассрочка</strong><span>Доступность и условия оплаты</span></div>' +
-      '<a href="' + deliveryUrl + '">Условия получения и оплаты</a></div>';
+    const productHref = id => store.products[id] ? route({ product: id }) : base + '/product/' + id;
     document.title = product.title + ' — GOODSPORTS.BY';
     document.body.classList.add('is-product');
-    main.innerHTML = '<div class="shell product-page"><nav class="breadcrumb" aria-label="Навигационная цепочка"><a href="./">Главная</a>' +
-      icon('chevron-right') + '<a href="' + safe(category ? categoryRoute(category[0]) : sectionRoute('all')) + '">' +
-      safe(category ? categoryName(category[0]) : 'Каталог') + '</a>' + icon('chevron-right') +
-      '<span aria-current="page">' + safe(product.title) + '</span></nav>' +
-      '<div class="product-layout"><div class="product-gallery"><div class="product-media"><a class="product-photo" href="' + safe(photos[0]) + '" aria-label="Открыть фотографию товара">' +
-      '<img id="product-photo" src="' + safe(photos[0]) + '" alt="' + safe(product.title) + '" fetchpriority="high"></a>' +
-      (store.home.new.includes(sku) ? '<span class="product-tag">Новинка</span>' : '') +
-      '<button type="button" class="product-save" data-save="' + safe(sku) + '" aria-pressed="' + favorites.has(sku) +
-      '" aria-label="Избранное: ' + safe(product.title) + '">' + icon('heart') + '</button>' +
-      '<button type="button" class="product-share" data-share>' + icon('share') + 'Поделиться</button></div>' + thumbnails + '</div>' +
-      '<div class="product-intro">' + (detail.rating ? '<div class="product-rating"><a href="#product-reviews">★ ' + safe(detail.rating + ' · ' + detail.reviews) + '</a></div>' : '') +
-      '<h1>' + safe(product.title) + '</h1><div class="product-meta"><strong>' + safe(product.brand) + '</strong><span>Арт. ' + safe(sku) + '</span></div><div class="product-price">' + safe(priceFor(product)) + '</div></div>' +
-      '<div class="product-choices">' + ((detail.color || variants) ? '<div class="product-colors"><strong>Цвет' +
-        (detail.color ? ' · ' + safe(detail.color) : '') + '</strong><div>' + swatch + variants + '</div></div>' : '') + sizes + kidsLink +
-      '<div class="product-buy">' + purchase + '</div><div class="product-status" role="status"></div>' + receipt + '</div></div>' +
-      '<div class="product-details">' + (detail.description ? '<details open><summary>Описание</summary><p>' + safe(detail.description) + '</p></details>' : '') +
-      '<details><summary>Характеристики</summary><dl>' + specs.map(([name, value]) => '<div><dt>' + safe(name) + '</dt><dd>' + safe(value) + '</dd></div>').join('') + '</dl></details>' +
-      '<details><summary>Оплата и доставка</summary><p><a href="' + base + '/info/dostavka-i-oplata">Условия доставки, оплаты и самовывоза</a></p></details>' +
-      '<details><summary>Гарантия и возврат</summary><p><a href="' + base + '/info/garantiya">Условия гарантии и возврата</a></p></details>' +
-      (detail.reviews ? '<details id="product-reviews"><summary>' + safe(detail.reviews) + '</summary><p><a href="' +
-        safe(product.url) + '#pdp-tab-reviews">Читать отзывы в магазине</a></p></details>' : '') + '</div>' +
-      (complements.length ? '<section class="product-related"><div class="section-head"><h2>С этим товаром покупают</h2></div>' + chips(complements) + '</section>' : '') +
-      (related.length ? '<div class="product-related">' + homeRow('Похожие товары', related, '', categoryRoute(category[0])) + '</div>' : '') +
-      '<div class="product-bottom"><strong>' + safe(priceFor(product)) + '</strong>' + purchase + '</div></div>';
-
-    const photo = document.querySelector('#product-photo');
-    const photoButtons = [...main.querySelectorAll('.product-thumbs button')];
-    photoButtons.forEach((button, index) => button.addEventListener('click', () => {
-      photo.src = photos[index];
-      photo.parentElement.href = photos[index];
-      photoButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    }));
-    const sizeButtons = [...main.querySelectorAll('.product-sizes button:not([disabled])')];
-    sizeButtons.forEach(button => button.addEventListener('click', () => {
-      sizeButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-      main.querySelector('.product-status').textContent = 'Размер ' + button.textContent + ' выбран для просмотра. Подтвердите его в магазине.';
-    }));
-    main.querySelector('[data-share]').addEventListener('click', async () => {
-      const status = main.querySelector('.product-status');
-      try {
-        if (navigator.share) await navigator.share({ title: product.title, url: location.href });
-        else {
-          await navigator.clipboard.writeText(location.href);
-          status.textContent = 'Ссылка скопирована';
-        }
-      } catch (error) {
-        if (error.name !== 'AbortError') status.textContent = 'Ссылку можно скопировать из адресной строки.';
-      }
+    mountProductPage(main, {
+      product,
+      price: priceFor(product),
+      favorites: favoriteStore,
+      category: { href: category ? categoryRoute(category[0]) : sectionRoute('all'), label: category ? categoryName(category[0]) : 'Каталог' },
+      photos: [...new Set([product.image, ...(detail.photos || [])])].filter(Boolean),
+      variants: (detail.variants || []).map(variant => ({
+        sku: variant.sku,
+        href: productHref(variant.sku),
+        label: variant.name || store.products[variant.sku]?.title || variant.sku,
+        color: detail.swatches?.[variant.sku],
+        image: store.products[variant.sku]?.image,
+      })),
+      color: detail.color,
+      swatch: detail.swatches?.[sku],
+      sizes: detail.sizes,
+      sizeGuide: detail.sizeGuide,
+      kidsHref: detail.kidsVersion ? productHref(detail.kidsVersion) : undefined,
+      specs: detail.specs?.length ? detail.specs : [['Бренд', product.brand], ['Артикул', sku]].filter(([, value]) => value),
+      description: detail.description,
+      reviews: detail.reviews,
+      rating: detail.rating,
+      isNew: store.home.new.includes(sku),
+      deliveryHref: base + '/info/dostavka-i-oplata',
+      warrantyHref: base + '/info/garantiya',
+      complements: complements.map(key => ({ href: categoryRoute(key), label: categoryName(key) })),
+      related: related.map(id => cardModel(store.products[id])),
     });
   }
-
-  main.addEventListener('click', event => {
-    const saveButton = event.target.closest('[data-save]');
-    if (!saveButton) return;
-    const sku = saveButton.dataset.save;
-    if (favorites.has(sku)) favorites.delete(sku);
-    else favorites.add(sku);
-    try { localStorage.setItem(localPrefix, JSON.stringify([...favorites])); } catch {}
-    main.querySelectorAll('[data-save]').forEach(button => {
-      if (button.dataset.save === sku) button.setAttribute('aria-pressed', String(favorites.has(sku)));
-    });
-    const savedCard = saveButton.closest('.card');
-    if (query.has('saved') && savedCard && !query.has('product')) {
-      const next = savedCard.nextElementSibling?.querySelector('[data-save]');
-      savedCard.remove();
-      const count = document.querySelector('#product-count');
-      if (count) count.textContent = 'Моделей: ' + favorites.size;
-      if (!favorites.size) renderSaved();
-      (next || document.querySelector('#main h1'))?.focus();
-    }
-  });
 
   const bannerCopy = [
     {
@@ -574,22 +511,13 @@
     },
   ];
 
-  function bannerImage(slide) {
-    return 'media/banner-' + slide.key + '.webp';
-  }
+  const homeRows = [];
 
   function renderHome() {
-    const slides = store.hero.map((slide, index) => ({ ...slide, ...bannerCopy[index] }));
-    const first = slides[0];
-    const heroHtml = '<section class="hero shell" aria-label="Предложения GOODSPORTS">' +
-      '<div class="hero-banner" data-banner="' + first.key + '">' +
-      '<img id="hero-photo" width="1440" height="480" fetchpriority="high" src="' + bannerImage(first) + '" alt="">' +
-      '<div class="hero-copy"><a class="hero-eyebrow" id="hero-collection" href="' + safe(first.url) + '">' + safe(first.eyebrow) + '</a>' +
-      '<div class="hero-message" aria-live="polite"><h1 id="hero-title">' + safe(first.title) + '</h1>' +
-      '<p id="hero-description">' + safe(first.description) + '</p><p id="hero-benefits" hidden></p><p id="hero-offer" hidden></p></div>' +
-      '<a class="primary" id="hero-action" href="?section=all">' + safe(first.action) + '</a></div></div>' +
-      '<div class="hero-options" aria-label="Выбрать предложение">' + slides.map((slide, index) =>
-        '<button type="button" data-slide="' + index + '" aria-pressed="' + (index === 0) + '">' + safe(slide.label) + '</button>').join('') + '</div></section>';
+    const slides = store.hero.map((slide, index) => ({
+      ...bannerCopy[index], label: slide.label, href: originalOrCategory(slide.url),
+    }));
+    const heroHtml = '<section class="hero shell" aria-label="Предложения GOODSPORTS"></section>';
     const quickTiles = [store.blocks[0].tiles[0], store.blocks[0].tiles[1], store.blocks[1].tiles[0],
       store.blocks[2].tiles[0], store.blocks[3].tiles[0], store.blocks[4].tiles[0]];
     const quick = '<section class="quick-categories"><div class="section-head"><h2>Выберите свой спорт</h2><a href="?section=sports">Все виды спорта</a></div>' +
@@ -599,11 +527,7 @@
       ['TF', 'Короткий ворс', 'shipovki'], ['IN', 'Спортивный зал', 'futzalki']];
     const coverageHTML = '<section class="home-coverage"><div class="section-head"><h2>Подберите бутсы по покрытию</h2></div><div class="coverage-grid">' +
       coverage.map(([code, label, key]) => '<a href="' + safe(route({ category: key, sole: code })) + '"><strong>' + code + '</strong><span>' + label + '</span></a>').join('') + '</div></section>';
-    const promo = '<section class="home-promo" aria-label="Подборки GoodSports">' + slides.slice(1,3).map(slide =>
-      '<a class="promo-banner" data-banner="' + slide.key + '" href="' + safe(originalOrCategory(slide.url)) + '">' +
-      '<img src="' + bannerImage(slide) + '" alt="" width="1440" height="480" loading="lazy">' +
-      '<span class="promo-copy"><strong>' + safe(slide.title) + '</strong><span>' + safe(slide.offer || slide.description) +
-      '</span><span class="promo-action">' + safe(slide.action) + '</span></span></a>').join('') + '</section>';
+    const promo = '<section class="home-promo" aria-label="Подборки GoodSports"></section>';
     const facts = '<div class="home-facts"><a href="' + base + '/info/dostavka-i-oplata">Оплата и доставка</a>' +
       '<a href="' + base + '/contacts">Самовывоз и магазины</a><a href="' + base + '/info/garantiya">Гарантия и возврат</a></div>';
     const brands = '<section class="home-brands"><div class="section-head"><h2>Бренды</h2><a href="?section=brands">Все бренды</a></div>' +
@@ -622,37 +546,18 @@
       '<div><a href="' + base + '/info/dostavka-i-oplata">Доставка</a><p>Курьером и самовывоз</p></div>' +
       '<div><a href="' + base + '/contacts">Наши магазины</a><p>Адреса и время работы</p></div></div></div>';
 
-    const hero = main.querySelector('.hero');
-    const banner = hero.querySelector('.hero-banner');
-    const photo = hero.querySelector('#hero-photo');
-    const collection = hero.querySelector('#hero-collection');
-    const action = hero.querySelector('#hero-action');
-    const copyFields = ['title', 'description', 'benefits', 'offer'].map(field => [field, hero.querySelector('#hero-' + field)]);
-    const heroButtons = [...hero.querySelectorAll('[data-slide]')];
-
-    function setSlide(index) {
-      const slide = slides[index];
-      banner.dataset.banner = slide.key;
-      photo.src = bannerImage(slide);
-      collection.hidden = !slide.eyebrow;
-      collection.textContent = slide.eyebrow || '';
-      collection.href = originalOrCategory(slide.url);
-      for (const [field, node] of copyFields) {
-        node.textContent = slide[field] || '';
-        node.hidden = !slide[field];
-      }
-      action.href = index === 0 ? sectionRoute('all') : originalOrCategory(slide.url);
-      action.textContent = slide.action;
-      heroButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-    }
-
-    heroButtons.forEach((button, index) => button.addEventListener('click', () => setSlide(index)));
+    mountHomeBanner(main.querySelector('.hero'), { slides, catalogHref: sectionRoute('all') });
+    mountPromoBanners(main.querySelector('.home-promo'), { slides: slides.slice(1, 3) });
+    main.querySelectorAll('[data-home-row]').forEach((node, index) => {
+      mountProductCards(node, { ...homeRows[index], favorites: favoriteStore });
+    });
   }
 
   function homeRow(title, ids, badge, more) {
-    const heading = '<h2>' + safe(title) + '</h2>';
-    return '<section><div class="section-head">' + heading + (more ? '<a href="' + safe(more) + '">Смотреть все</a>' : '') +
-      '</div><div class="product-row">' + ids.map(sku => productCard(store.products[sku], badge)).join('') + '</div></section>';
+    homeRows.push({ cards: ids.map(id => cardModel(store.products[id])), badge });
+    return '<section><div class="section-head"><h2>' + safe(title) + '</h2>' +
+      (more ? '<a href="' + safe(more) + '">Смотреть все</a>' : '') +
+      '</div><div class="product-row" data-home-row></div></section>';
   }
 
   function page(title, crumbs, html) {
@@ -692,15 +597,32 @@
     const more = document.querySelector('#more-products');
     let limit = displayLimit;
     function draw() {
-      const items = ids.map(sku => store.products[sku]).filter(product => !brand.value || brand.value === product.brand);
+      const visibleIds = query.has('saved') ? ids.filter(favoriteStore.has) : ids;
+      const items = visibleIds.map(sku => store.products[sku]).filter(product => !brand.value || brand.value === product.brand);
       if (order.value) items.sort((a,b) => {
         if (a.price === null) return b.price === null ? 0 : 1;
         if (b.price === null) return -1;
         return order.value === 'low' ? a.price - b.price : b.price - a.price;
       });
-      list.innerHTML = items.slice(0, limit).map(product => productCard(product)).join('');
+      mountProductCards(list, { cards: items.slice(0, limit).map(cardModel), favorites: favoriteStore });
       document.querySelector('#product-count').textContent = 'Моделей в подборке: ' + items.length;
       more.hidden = limit >= items.length;
+    }
+    if (query.has('saved')) {
+      redrawSaved = sku => {
+        const buttons = [...list.querySelectorAll('[data-save]')];
+        const index = buttons.findIndex(button => button.dataset.save === sku);
+        const next = buttons[index + 1] || buttons[index - 1];
+        if (favorites.size) draw();
+        else {
+          unmountProductCards(list);
+          renderSaved();
+        }
+        requestAnimationFrame(() => {
+          if (next?.isConnected) next.focus();
+          else main.querySelector('h1')?.focus();
+        });
+      };
     }
     brand.addEventListener('change', () => { limit = displayLimit; draw(); });
     order.addEventListener('change', () => { limit = displayLimit; draw(); });
@@ -865,4 +787,4 @@
     selectedAudience = selectedTab.audience || '';
     openCatalog();
   }
-})();
+}

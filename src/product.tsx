@@ -1,0 +1,192 @@
+import { useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
+
+export interface Product {
+  sku: string;
+  title: string;
+  image: string;
+  brand: string;
+  url: string;
+}
+
+interface Favorites {
+  has: (sku: string) => boolean;
+  toggle: (sku: string) => void;
+  subscribe: (listener: () => void) => () => void;
+}
+
+export interface ProductCardModel {
+  product: Product;
+  href: string;
+  price: string;
+}
+
+const icons = {
+  'chevron-right': 'm9 5 7 7-7 7',
+  heart: 'M20.8 8.6c0 3.9-8.8 9.4-8.8 9.4S3.2 12.5 3.2 8.6a4.6 4.6 0 0 1 8.8-2 4.6 4.6 0 0 1 8.8 2Z',
+  share: 'M12 16V3m-4 4 4-4 4 4M5 10v11h14V10',
+};
+
+function Icon({ name }: { name: keyof typeof icons }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={icons[name]} />
+    </svg>
+  );
+}
+
+function FavoriteButton({ product, favorites, className }: { product: Product; favorites: Favorites; className: string }) {
+  const saved = useSyncExternalStore(favorites.subscribe, () => favorites.has(product.sku));
+  return (
+    <button className={className} type="button" data-save={product.sku} aria-pressed={saved}
+      aria-label={`Избранное: ${product.title}`} onClick={() => favorites.toggle(product.sku)}>
+      <Icon name="heart" />
+    </button>
+  );
+}
+
+export function ProductCards({ cards, favorites, badge }: { cards: ProductCardModel[]; favorites: Favorites; badge?: string }) {
+  return cards.map(({ product, href, price }) => (
+    <article key={product.sku} className="card tw:min-w-0 tw:relative tw:flex tw:flex-col">
+      <a className="card-image" href={href}>
+        <img src={product.image} alt={product.title} loading="lazy" decoding="async" width={300} height={338} />
+      </a>
+      {badge && <span className="card-badge">{badge}</span>}
+      <FavoriteButton className="favorite" product={product} favorites={favorites} />
+      <div className="card-body tw:flex tw:flex-1 tw:flex-col">
+        <div className="card-info"><span className="card-brand">{product.brand}</span><strong className="card-price">{price}</strong></div>
+        <a className="card-title" href={href}>{product.title}</a>
+        <a className="card-buy" href={href}>В корзину</a>
+      </div>
+    </article>
+  ));
+}
+
+interface Link { label: string; href: string }
+interface Variant extends Link { sku: string; color?: string; image?: string }
+
+export interface ProductPageProps {
+  product: Product;
+  price: string;
+  favorites: Favorites;
+  category: Link;
+  photos: string[];
+  variants: Variant[];
+  color?: string;
+  swatch?: string;
+  sizes?: { label: string; available: boolean }[];
+  sizeGuide?: string;
+  kidsHref?: string;
+  specs: [string, string][];
+  description?: string;
+  reviews?: string;
+  rating?: string;
+  isNew: boolean;
+  deliveryHref: string;
+  warrantyHref: string;
+  children?: ReactNode;
+}
+
+function PurchaseLink({ href }: { href: string }) {
+  return <a className="primary product-cta" aria-label="В корзину на GOODSPORTS.BY" href={href}>В корзину</a>;
+}
+
+function ProductReceipt({ href }: { href: string }) {
+  return (
+    <div className="product-receipt">
+      <div><strong>Самовывоз</strong><span>В магазине, доступна оплата при получении</span></div>
+      <div><strong>Доставка по Беларуси</strong><span>Стоимость и сроки для вашего адреса</span></div>
+      <div><strong>Рассрочка</strong><span>Доступность и условия оплаты</span></div>
+      <a href={href}>Условия получения и оплаты</a>
+    </div>
+  );
+}
+
+export function ProductPage({ product, price, favorites, category, photos, variants, color, swatch, sizes, sizeGuide,
+  kidsHref, specs, description, reviews, rating, isNew, deliveryHref, warrantyHref, children }: ProductPageProps) {
+  const [activePhoto, setActivePhoto] = useState(0);
+  const [size, setSize] = useState('');
+  const [status, setStatus] = useState('');
+
+  async function share() {
+    try {
+      if (navigator.share) await navigator.share({ title: product.title, url: location.href });
+      else {
+        await navigator.clipboard.writeText(location.href);
+        setStatus('Ссылка скопирована');
+      }
+    } catch (error) {
+      if (!(error instanceof Error && error.name === 'AbortError')) {
+        setStatus('Ссылку можно скопировать из адресной строки.');
+      }
+    }
+  }
+
+  return (
+    <div className="shell product-page">
+      <nav className="breadcrumb" aria-label="Навигационная цепочка">
+        <a href="./">Главная</a><Icon name="chevron-right" /><a href={category.href}>{category.label}</a>
+        <Icon name="chevron-right" /><span aria-current="page">{product.title}</span>
+      </nav>
+      <div className="product-layout">
+        <div className="product-gallery tw:min-w-0">
+          <div className="product-media tw:relative">
+            <a className="product-photo" href={photos[activePhoto]} aria-label="Открыть фотографию товара">
+              <img id="product-photo" src={photos[activePhoto]} alt={product.title} fetchPriority="high" />
+            </a>
+            {isNew && <span className="product-tag">Новинка</span>}
+            <FavoriteButton className="product-save" product={product} favorites={favorites} />
+            <button type="button" className="product-share" data-share onClick={share}><Icon name="share" />Поделиться</button>
+          </div>
+          {photos.length > 1 && <div className="product-thumbs tw:flex tw:flex-wrap" aria-label="Фотографии товара">
+            {photos.map((photo, index) => (
+              <button key={photo} type="button" aria-label={`Фото ${index + 1}`} aria-pressed={index === activePhoto} onClick={() => setActivePhoto(index)}>
+                <img src={photo} alt="" loading="lazy" />
+              </button>
+            ))}
+          </div>}
+        </div>
+        <div className="product-intro">
+          {rating && <div className="product-rating"><a href="#product-reviews">★ {rating} · {reviews}</a></div>}
+          <h1>{product.title}</h1><div className="product-meta"><strong>{product.brand}</strong><span>Арт. {product.sku}</span></div>
+          <div className="product-price">{price}</div>
+        </div>
+        <div className="product-choices">
+          {(color || variants.length > 0) && <div className="product-colors"><strong>Цвет{color ? ` · ${color}` : ''}</strong><div>
+            {swatch && <span className="product-swatch selected" aria-label={color} style={{ '--swatch': swatch } as CSSProperties} />}
+            {variants.map(({ sku, href, label, color: variantColor, image }) => variantColor ? (
+              <a key={sku} className="product-swatch" aria-label={label} href={href} style={{ '--swatch': variantColor } as CSSProperties} />
+            ) : (
+              <a key={sku} className="product-variant" href={href} title={label}>{image ? <img src={image} alt={label} loading="lazy" /> : label}</a>
+            ))}
+          </div></div>}
+          {sizes?.length ? <>
+            <div className="product-size-head"><strong>Размер</strong>{sizeGuide && <a href={sizeGuide}>Таблица размеров</a>}</div>
+            <div className="product-sizes" aria-label="Размеры">
+              {sizes.map(({ label, available }) => (
+                <button key={label} type="button" aria-pressed={label === size} disabled={!available} onClick={() => {
+                  setSize(label);
+                  setStatus(`Размер ${label} выбран для просмотра. Подтвердите его в магазине.`);
+                }}>{label}</button>
+              ))}
+            </div>
+          </> : <a className="product-size-link" href={product.url}>Проверить размеры и наличие в магазине</a>}
+          {kidsHref && <a className="kids-version" href={kidsHref}>Детский вариант</a>}
+          <div className="product-buy"><PurchaseLink href={product.url} /></div>
+          <div className="product-status" role="status">{status}</div>
+          <ProductReceipt href={deliveryHref} />
+        </div>
+      </div>
+      <div className="product-details">
+        {description && <details open><summary>Описание</summary><p>{description}</p></details>}
+        <details><summary>Характеристики</summary><dl>{specs.map(([name, value], index) => (
+          <div key={`${name}-${index}`}><dt>{name}</dt><dd>{value}</dd></div>
+        ))}</dl></details>
+        <details><summary>Оплата и доставка</summary><p><a href={deliveryHref}>Условия доставки, оплаты и самовывоза</a></p></details>
+        <details><summary>Гарантия и возврат</summary><p><a href={warrantyHref}>Условия гарантии и возврата</a></p></details>
+        {reviews && <details id="product-reviews"><summary>{reviews}</summary><p><a href={`${product.url}#pdp-tab-reviews`}>Читать отзывы в магазине</a></p></details>}
+      </div>
+      {children}
+      <div className="product-bottom"><strong>{price}</strong><PurchaseLink href={product.url} /></div>
+    </div>
+  );
+}

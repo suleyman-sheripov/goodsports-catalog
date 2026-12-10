@@ -53,7 +53,7 @@ h1,h2,h3,p{margin:0}
 .section-head a:hover,.more-link:hover{text-decoration:underline}
 .product-row{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 60px)/5);gap:15px;overflow-x:auto;scrollbar-width:thin;scroll-snap-type:x mandatory;padding:5px 3px 14px}
 .product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.card{min-width:0;display:flex;flex-direction:column;position:relative;border:1px solid #ebede7;border-radius:9px;overflow:hidden;background:white;scroll-snap-align:start}
+.card{border:1px solid #ebede7;border-radius:9px;overflow:hidden;background:white;scroll-snap-align:start}
 .card:hover{border-color:#b9c68e}
 .card-image{display:grid;place-items:center;aspect-ratio:4/4.5;overflow:hidden;background:#f7f7f7;color:#686e62}
 .card-image img{width:100%;height:100%;object-fit:contain}
@@ -62,7 +62,7 @@ h1,h2,h3,p{margin:0}
 .favorite svg{width:18px;height:18px}
 .favorite[aria-pressed="true"]{color:#577113;background:#ecf4d0}
 .favorite[aria-pressed="true"] svg{fill:#78982d}
-.card-body{display:flex;flex-direction:column;padding:11px 12px 12px;gap:8px;flex:1}
+.card-body{padding:11px 12px 12px;gap:8px}
 .card-info{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px;font-size:13px;align-items:center}
 .card-brand{color:var(--muted)}
 .card-price{font-size:15px}
@@ -310,7 +310,7 @@ body:has(dialog[open]){overflow:hidden}
 
 .hero { margin-top: 20px; background: transparent; }
 .hero-banner, .promo-banner { position: relative; isolation: isolate; overflow: hidden; border-radius: 12px; background: #1b1c19; color: white; }
-.hero-banner { display: flex; align-items: center; min-height: 246px; }
+.hero-banner { min-height: 246px; }
 .hero-banner img, .promo-banner img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 69% 50%; }
 .hero-banner::before, .promo-banner::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #121410f2 0%, #121410c9 32%, #12141053 57%, transparent 76%); }
 .hero-copy { display: grid; justify-items: start; gap: 8px; width: min(52%, 570px); padding: 18px clamp(18px,3vw,46px); }
@@ -368,10 +368,10 @@ body:has(dialog[open]){overflow:hidden}
 .mobile-nav, .product-bottom { display: none; }
 .product-page { padding: 20px 0 58px; }
 .product-layout { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); grid-template-areas: 'gallery intro' 'gallery choices'; grid-template-rows: auto 1fr; gap: 20px clamp(24px,5vw,74px); }
-.product-gallery { grid-area: gallery; align-self: start; min-width: 0; }
+.product-gallery { grid-area: gallery; align-self: start; }
 .product-photo { display: grid; height: min(60vw, 540px); place-items: center; overflow: hidden; border-radius: 10px; background: var(--soft); }
 .product-photo img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
-.product-thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.product-thumbs { gap: 8px; margin-top: 10px; }
 .product-thumbs button, .product-variant { width: 60px; height: 67px; padding: 2px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 6px; background: var(--soft); }
 .product-thumbs img, .product-variant img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
 .product-variant { width: auto; min-width: 60px; max-width: 132px; padding-inline: 7px; font-size: 12px; text-align: center; }
@@ -470,7 +470,6 @@ body:has(dialog[open]){overflow:hidden}
 .promo-banner:hover .promo-action { text-decoration-thickness: 2px; }
 .home-brands .brand-grid { grid-template-columns: repeat(2,minmax(0,180px)); }
 .home-brands .category-chip { background: var(--soft); min-height: 65px; font-size: 19px; }
-.product-media { position: relative; }
 .product-tag, .product-share, .product-media .product-save { position: absolute; z-index: 1; }
 .product-tag { top: 10px; left: 10px; padding: 4px 8px; background: white; border-radius: 5px; font-size: 12px; font-weight: 600; }
 .product-media .product-save { top: 10px; right: 10px; border-radius: 50%; }
