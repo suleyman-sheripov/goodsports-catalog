@@ -561,7 +561,7 @@ export function startStorefront() {
       coverage.map(([code, label, key]) => '<a href="' + safe(route({ category: key, sole: code })) + '"><img src="media/guide/' + code + '.webp" width="160" height="160" loading="lazy" alt=""><strong>' + code + '</strong><span>' + label + '</span></a>').join('') + '</div></section>';
     const promo = '<section class="home-promo" aria-label="Подборки GoodSports"></section>';
     const brands = '<section class="home-brands"><div class="section-head"><h2>Бренды</h2><a href="?section=brands">Все бренды</a></div>' +
-      '<div class="brand-grid">' + [['KELME', '31b84d770194dd'], ['FN', '2750c46b01f9a2']].map(([name, photo]) => '<a class="brand-feature" href="' + safe(route({ brand: name })) + '"><strong>' + name + '</strong><img src="media/' + photo + '.webp" loading="lazy" alt=""></a>').join('') + '</div></section>';
+      '<div class="brand-grid">' + [['KELME', 'brand-kelme'], ['FN', 'brand-fn']].map(([name, photo]) => '<a class="brand-feature" href="' + safe(route({ brand: name })) + '"><strong>' + name + '</strong><img src="media/' + photo + '.webp" loading="lazy" alt=""></a>').join('') + '</div></section>';
     main.innerHTML = '<div class="shell home-lead">' + heroHtml + quick + '</div><div class="shell home-sections">' +
       homeRow('Новинки', store.home.new, 'Новинка', sectionRoute('new')) + coverageHTML + promo +
       '<section class="team-offer"><div><h2>Экипировка команд под ключ</h2><p>Оптовые цены для команд от 30 ед.</p></div>' +

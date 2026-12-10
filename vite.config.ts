@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 // Data and media already live in the folder published by GitHub Pages.
 const staticResources: HtmlTagDescriptor[] = [
   { tag: 'link', attrs: { rel: 'icon', href: './media/mobileLogo.svg', type: 'image/svg+xml' } },
-  { tag: 'link', attrs: { rel: 'stylesheet', href: './style.css?v=16' } },
+  { tag: 'link', attrs: { rel: 'stylesheet', href: './style.css?v=17' } },
   ...['store-data.js', 'catalog.js', 'product-details.js'].map(src => ({
     tag: 'script', attrs: { src: `./${src}`, defer: true },
   })),

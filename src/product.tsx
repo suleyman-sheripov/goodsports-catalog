@@ -135,18 +135,18 @@ export function ProductPage({ product, price, favorites, category, photos, varia
 
   return (
     <div className="shell product-page">
-      <a className="product-back" href={category.href} onClick={event => {
+      <div className="product-trail"><a aria-label="Назад" className="product-back" href={category.href} onClick={event => {
         if (!document.referrer || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         const previous = new URL(document.referrer);
         if (previous.origin === location.origin && previous.pathname === location.pathname && history.length > 1 && !location.hash) {
           event.preventDefault();
           history.back();
         }
-      }}><span aria-hidden="true">‹</span> Назад</a>
+      }}><span aria-hidden="true">‹</span></a>
       <nav className="breadcrumb" aria-label="Навигационная цепочка">
         <a href="./">Главная</a><Icon name="chevron-right" /><a href={category.href}>{category.label}</a>
         <Icon name="chevron-right" /><span aria-current="page">{product.title}</span>
-      </nav>
+      </nav></div>
       <div className="product-layout">
         <div className="product-gallery tw:min-w-0">
           <div className="product-media tw:relative">
@@ -166,7 +166,7 @@ export function ProductPage({ product, price, favorites, category, photos, varia
           </div>}
         </div>
         <div className="product-intro">
-          {rating && <div className="product-rating">{reviews ? <a href="#product-details" onClick={() => setDetailTab('reviews')}>
+          {rating && <div className="product-rating">{reviews ? <a href="#product-information" onClick={() =>  { setDetailTab('reviews'); const row = document.querySelector<HTMLDetailsElement>('#mobile-reviews'); if (row) row.open = true; }}>
             <span aria-hidden="true">★</span> {rating} · {reviews}</a> : <span>Оценка {rating}</span>}</div>}
           <h1>{product.title}</h1><div className="product-meta"><strong>{product.brand}</strong><span>Арт. {product.sku}</span></div>
           <div className="product-price">{price}</div>
@@ -197,7 +197,7 @@ export function ProductPage({ product, price, favorites, category, photos, varia
           <ProductReceipt href={deliveryHref} />
         </div>
       </div>
-      <div id="product-details" className="product-details">
+      <div id="product-information" /><div id="product-details" className="product-details">
         <div className="product-detail-tabs" role="tablist" aria-label="Информация о товаре" onKeyDown={event => {
           const buttons = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
           const index = buttons.findIndex(button => button === event.target);
@@ -215,6 +215,13 @@ export function ProductPage({ product, price, favorites, category, photos, varia
         </div>
         {detailTabs.map(({ id, content }) => <div key={id} className="product-detail-panel" role="tabpanel" id={`product-${id}`}
           aria-labelledby={`product-tab-${id}`} hidden={detailTab !== id} tabIndex={0}>{content}</div>)}
+      </div>
+      <div className="mobile-detail-rows">
+        {detailTabs.filter(tab => tab.id !== 'delivery').map(tab => (
+          <details key={tab.id} id={`mobile-${tab.id}`} open={tab.id === 'reviews' && location.hash === '#product-reviews' || undefined}>
+            <summary>{tab.label}</summary><div className="product-detail-panel">{tab.content}</div>
+          </details>
+        ))}
       </div>
       {children}
       <div className="product-bottom"><strong>{price}</strong><PurchaseLink href={product.url} /></div>

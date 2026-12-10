@@ -105,17 +105,23 @@ test('returns the mobile header on upward scroll and opens search', async ({ pag
   await expect(page.getByRole('link', { name: 'Ветровка Windbreaker Black', exact: true }).first()).toBeVisible();
 });
 
-test('preserves product links, gallery, sizes, and favorites across routes', async ({ page }) => {
+test('preserves product links, gallery, sizes, and favorites across routes', async ({ page }, testInfo) => {
   await page.goto('./');
   await page.locator('.card-image[href*="FN4191001-000-WOM"]').click();
   await expect(page).toHaveURL(/\?product=FN4191001-000-WOM/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ветровка Windbreaker Black');
-  const details = page.getByRole('tablist', { name: 'Информация о товаре' });
-  await expect(details.getByRole('tab', { name: 'Характеристики' })).toHaveAttribute('aria-selected', 'true');
-  await details.getByRole('tab', { name: 'Оплата и доставка' }).click();
-  await expect(page.getByRole('tabpanel', { name: 'Оплата и доставка' })).toBeVisible();
-  await details.getByRole('tab', { name: 'Оплата и доставка' }).press('Home');
-  await expect(page.getByRole('tabpanel', { name: 'Характеристики' })).toBeVisible();
+  if (testInfo.project.name === 'mobile') {
+    await page.locator('#mobile-specs summary').click();
+    await expect(page.locator('#mobile-specs dl')).toBeVisible();
+    await expect(page.locator('.product-choices .product-receipt')).toBeVisible();
+  } else {
+    const details = page.getByRole('tablist', { name: 'Информация о товаре' });
+    await expect(details.getByRole('tab', { name: 'Характеристики' })).toHaveAttribute('aria-selected', 'true');
+    await details.getByRole('tab', { name: 'Оплата и доставка' }).click();
+    await expect(page.getByRole('tabpanel', { name: 'Оплата и доставка' })).toBeVisible();
+    await details.getByRole('tab', { name: 'Оплата и доставка' }).press('Home');
+    await expect(page.getByRole('tabpanel', { name: 'Характеристики' })).toBeVisible();
+  }
   const original = await page.locator('#product-photo').getAttribute('src');
   await page.getByRole('button', { name: 'Фото 2', exact: true }).click();
   await expect(page.locator('#product-photo')).not.toHaveAttribute('src', original!);
