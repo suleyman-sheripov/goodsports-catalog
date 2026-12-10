@@ -1,14 +1,21 @@
 import { mountHomeBanner, mountPromoBanners, mountProductCards, mountProductPage, unmountProductCards } from './views';
+import { initMobileHeader } from './mobile-header';
 
 export function startStorefront() {
 
   const store = window.GS_STORE;
   const tabs = window.GS_CATALOG;
-  const { sports, collections } = window.GS_BROWSE;
   const main = document.querySelector('#main');
+  if (!store || !tabs || !window.GS_BROWSE) {
+    main.innerHTML = '<div class="shell empty-state" role="alert"><strong>Витрина не загрузилась</strong><p>Обновите страницу или откройте магазин.</p><a class="store-link" href="https://goodsports.by/">Открыть GOODSPORTS.BY</a></div>';
+    return;
+  }
+  const { sports, collections } = window.GS_BROWSE;
+  const header = document.querySelector('#header');
   const dialog = document.querySelector('#catalog-dialog');
   const catalogContent = document.querySelector('#catalog-content');
   const catalogTrigger = document.querySelector('#catalog-trigger');
+  const mobileCatalogTrigger = document.querySelector('[data-mobile-catalog]');
   const mobile = window.matchMedia('(max-width: 760px)');
   const query = new URLSearchParams(location.search);
   const localPrefix = 'gs-catalog-favorites';
@@ -174,10 +181,10 @@ export function startStorefront() {
   function openCatalog() {
     if (dialog.open) return;
     closeBrowse();
-    const header = document.querySelector('#header');
-    if (header.getBoundingClientRect().bottom < header.offsetHeight / 2) window.scrollTo(0, 0);
+    if (!mobile.matches && header.getBoundingClientRect().bottom < header.offsetHeight / 2) window.scrollTo(0, 0);
     catalogTrigger.querySelector('[data-icon]').innerHTML = icon('close');
     catalogTrigger.setAttribute('aria-expanded', 'true');
+    mobileCatalogTrigger.setAttribute('aria-expanded', 'true');
     dialog.style.setProperty('--dialog-top', Math.max(header.getBoundingClientRect().bottom, 0) + 'px');
     dialog.dataset.stage = 'sections';
     showCatalog();
@@ -188,6 +195,7 @@ export function startStorefront() {
   catalogTrigger.addEventListener('click', openCatalog);
   dialog.addEventListener('close', () => {
     catalogTrigger.setAttribute('aria-expanded', 'false');
+    mobileCatalogTrigger.setAttribute('aria-expanded', 'false');
     catalogTrigger.querySelector('[data-icon]').innerHTML = icon('menu');
   });
   document.querySelector('#catalog-back').addEventListener('click', () => {
@@ -448,12 +456,12 @@ export function startStorefront() {
   };
 
   function renderProduct(sku) {
-    const product = store.products[sku];
-    if (!product) {
+    if (!Object.hasOwn(store.products, sku)) {
       page('Товар не найден', [['Товар', '']], '<p class="empty-state">Вернитесь в каталог, чтобы выбрать товар.</p><a class="store-link" href="?section=all">Каталог</a>');
       return;
     }
 
+    const product = store.products[sku];
     const detail = window.GS_PRODUCT_DETAILS?.[sku] || {};
     const category = Object.entries(store.categories).find(([, value]) => value.products?.includes(sku));
     const related = (category?.[1].products || []).filter(id => id !== sku).slice(0, 8);
@@ -520,7 +528,7 @@ export function startStorefront() {
     const heroHtml = '<section class="hero shell" aria-label="Предложения GOODSPORTS"></section>';
     const quickTiles = [store.blocks[0].tiles[0], store.blocks[0].tiles[1], store.blocks[1].tiles[0],
       store.blocks[2].tiles[0], store.blocks[3].tiles[0], store.blocks[4].tiles[0]];
-    const quick = '<section class="quick-categories"><div class="section-head"><h2>Выберите свой спорт</h2><a href="?section=sports">Все виды спорта</a></div>' +
+    const quick = '<section class="quick-categories"><div class="section-head"><h2>Категории</h2><a href="?section=all">Весь каталог</a></div>' +
       '<div class="quick-grid">' + quickTiles.map(tile => '<a href="' + safe(originalOrCategory(tile.url)) + '"><img src="' +
       safe(tile.image) + '" alt="" width="160" height="100"><strong>' + safe(tile.label) + '</strong></a>').join('') + '</div></section>';
     const coverage = [['FG', 'Натуральный газон', 'butsy'], ['AG', 'Искусственный газон', 'butsy'],
@@ -528,14 +536,14 @@ export function startStorefront() {
     const coverageHTML = '<section class="home-coverage"><div class="section-head"><h2>Подберите бутсы по покрытию</h2></div><div class="coverage-grid">' +
       coverage.map(([code, label, key]) => '<a href="' + safe(route({ category: key, sole: code })) + '"><strong>' + code + '</strong><span>' + label + '</span></a>').join('') + '</div></section>';
     const promo = '<section class="home-promo" aria-label="Подборки GoodSports"></section>';
-    const facts = '<div class="home-facts"><a href="' + base + '/info/dostavka-i-oplata">Оплата и доставка</a>' +
-      '<a href="' + base + '/contacts">Самовывоз и магазины</a><a href="' + base + '/info/garantiya">Гарантия и возврат</a></div>';
+    const facts = '<div class="home-facts"><a href="' + base + '/info/dostavka-i-oplata">Доставка по Беларуси</a>' +
+      '<a href="' + base + '/contacts">Самовывоз в Минске</a></div>';
     const brands = '<section class="home-brands"><div class="section-head"><h2>Бренды</h2><a href="?section=brands">Все бренды</a></div>' +
       '<div class="brand-grid">' + ['KELME', 'FN'].map(name => '<a class="category-chip" href="' + safe(route({ brand: name })) + '">' + name + '</a>').join('') + '</div></section>';
     main.innerHTML = heroHtml + '<div class="shell home-sections">' + facts + quick +
       homeRow('Новинки', store.home.new, 'Новинка', sectionRoute('new')) + coverageHTML + promo +
       '<section class="team-offer"><div><h2>Экипировка команд под ключ</h2><p>Оптовые цены для команд от 30 ед.</p></div>' +
-      '<a class="store-link" href="' + base + '/contacts">Командам</a><a class="team-dealer" href="' + base + '/partner">Дилерам</a></section>' +
+      '<a class="primary" href="' + base + '/contacts">Командам</a><a class="team-dealer" href="' + base + '/partner">Дилерам</a></section>' +
       homeRow('Хиты продаж', store.home.hits, 'Хит продаж') + brands +
       '<section class="home-categories"><div class="section-head"><h2>Каталог экипировки</h2><a href="?section=all">Все товары</a></div><div class="home-group-grid">' +
       store.blocks.map(block => '<article class="home-group"><h3><a href="' + safe(originalOrCategory(block.url)) + '">' + safe(block.label) +
@@ -764,10 +772,8 @@ export function startStorefront() {
 
   iconsIn(document);
   initBrowse();
-  document.querySelector('[data-mobile-catalog]').addEventListener('click', openCatalog);
-  document.querySelector('[data-mobile-search]').addEventListener('click', () => {
-    document.querySelector('#site-query').focus();
-  });
+  initMobileHeader(header, dialog, mobile);
+  mobileCatalogTrigger.addEventListener('click', openCatalog);
   const audience = cleanAudience(query.get('audience'));
   const category = query.get('category');
   const section = query.get('section');
@@ -781,6 +787,11 @@ export function startStorefront() {
   else if (query.has('brand')) renderBrands(query.get('brand'));
   else if (section) renderSection(section, audience || catalogById.get(section)?.audience);
   else renderHome();
+
+  const nav = document.querySelector('.mobile-nav');
+  if (nav && main.querySelector('.hero')) nav.querySelector('a[href="./"]').setAttribute('aria-current', 'page');
+  else if (nav && query.has('saved')) nav.querySelector('a[href="?saved=1"]').setAttribute('aria-current', 'page');
+  else if (category || group || section || query.has('brand')) mobileCatalogTrigger.setAttribute('aria-current', 'true');
 
   if (query.has('menu')) {
     selectedTab = catalogById.get(query.get('menu')) || tabs[0];
