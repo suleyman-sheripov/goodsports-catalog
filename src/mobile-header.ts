@@ -18,7 +18,7 @@ export function initMobileHeader(header: HTMLElement, dialog: HTMLDialogElement,
   function openSearch(opener: HTMLButtonElement) {
     showHeader();
     searchOpener = opener;
-    if (!document.body.classList.contains('is-product')) setSearchOpen(true);
+    setSearchOpen(true);
     searchInput.focus({ preventScroll: true });
   }
 

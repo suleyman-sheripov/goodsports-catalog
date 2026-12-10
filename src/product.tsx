@@ -106,6 +106,18 @@ export function ProductPage({ product, price, favorites, category, photos, varia
   const [activePhoto, setActivePhoto] = useState(0);
   const [size, setSize] = useState('');
   const [status, setStatus] = useState('');
+  const [detailTab, setDetailTab] = useState(() => reviews && location.hash === '#product-reviews' ? 'reviews' : 'specs');
+  const detailTabs = [{
+    id: 'specs', label: 'Характеристики', content: <dl>{specs.map(([name, value], index) => (
+      <div key={`${name}-${index}`}><dt>{name}</dt><dd>{value}</dd></div>
+    ))}</dl>,
+  }];
+  if (description) detailTabs.push({ id: 'description', label: 'Описание', content: <p>{description}</p> });
+  detailTabs.push(
+    { id: 'delivery', label: 'Оплата и доставка', content: <p><a href={deliveryHref}>Условия доставки, оплаты и самовывоза</a></p> },
+    { id: 'warranty', label: 'Гарантия и возврат', content: <p><a href={warrantyHref}>Условия гарантии и возврата</a></p> },
+  );
+  if (reviews) detailTabs.push({ id: 'reviews', label: reviews, content: <p><a href={`${product.url}#pdp-tab-reviews`}>Читать отзывы в магазине</a></p> });
 
   async function share() {
     try {
@@ -146,10 +158,8 @@ export function ProductPage({ product, price, favorites, category, photos, varia
           </div>}
         </div>
         <div className="product-intro">
-          {rating && <div className="product-rating">{reviews ? <a href="#product-reviews" onClick={() => {
-            const details = document.querySelector<HTMLDetailsElement>('#product-reviews');
-            if (details) details.open = true;
-          }}><span aria-hidden="true">★</span> {rating} · {reviews}</a> : <span>Оценка {rating}</span>}</div>}
+          {rating && <div className="product-rating">{reviews ? <a href="#product-details" onClick={() => setDetailTab('reviews')}>
+            <span aria-hidden="true">★</span> {rating} · {reviews}</a> : <span>Оценка {rating}</span>}</div>}
           <h1>{product.title}</h1><div className="product-meta"><strong>{product.brand}</strong><span>Арт. {product.sku}</span></div>
           <div className="product-price">{price}</div>
         </div>
@@ -179,14 +189,24 @@ export function ProductPage({ product, price, favorites, category, photos, varia
           <ProductReceipt href={deliveryHref} />
         </div>
       </div>
-      <div className="product-details">
-        {description && <details open><summary>Описание</summary><p>{description}</p></details>}
-        <details><summary>Характеристики</summary><dl>{specs.map(([name, value], index) => (
-          <div key={`${name}-${index}`}><dt>{name}</dt><dd>{value}</dd></div>
-        ))}</dl></details>
-        <details><summary>Оплата и доставка</summary><p><a href={deliveryHref}>Условия доставки, оплаты и самовывоза</a></p></details>
-        <details><summary>Гарантия и возврат</summary><p><a href={warrantyHref}>Условия гарантии и возврата</a></p></details>
-        {reviews && <details id="product-reviews"><summary>{reviews}</summary><p><a href={`${product.url}#pdp-tab-reviews`}>Читать отзывы в магазине</a></p></details>}
+      <div id="product-details" className="product-details">
+        <div className="product-detail-tabs" role="tablist" aria-label="Информация о товаре" onKeyDown={event => {
+          const buttons = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+          const index = buttons.findIndex(button => button === event.target);
+          if (index < 0) return;
+          const length = buttons.length;
+          const positions: Partial<Record<string, number>> = { ArrowRight: (index + 1) % length, ArrowLeft: (index + length - 1) % length, Home: 0, End: length - 1 };
+          const next = positions[event.key];
+          if (next === undefined) return;
+          event.preventDefault();
+          setDetailTab(detailTabs[next].id);
+          buttons[next].focus();
+        }}>
+          {detailTabs.map(({ id, label }) => <button key={id} type="button" role="tab" id={`product-tab-${id}`} aria-selected={detailTab === id}
+            aria-controls={`product-${id}`} tabIndex={detailTab === id ? 0 : -1} onClick={() => setDetailTab(id)}>{label}</button>)}
+        </div>
+        {detailTabs.map(({ id, content }) => <div key={id} className="product-detail-panel" role="tabpanel" id={`product-${id}`}
+          aria-labelledby={`product-tab-${id}`} hidden={detailTab !== id} tabIndex={0}>{content}</div>)}
       </div>
       {children}
       <div className="product-bottom"><strong>{price}</strong><PurchaseLink href={product.url} /></div>
