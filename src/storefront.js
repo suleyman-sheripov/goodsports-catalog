@@ -813,6 +813,27 @@ export function startStorefront() {
   else if (section) renderSection(section, audience || catalogById.get(section)?.audience);
   else renderHome();
 
+  // Keep the list position on its own history entry when opening a product.
+  main.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === '_blank') return;
+    const url = new URL(link.href);
+    if (url.pathname !== location.pathname || url.origin !== location.origin || !url.searchParams.has('product')) return;
+    history.replaceState({ ...history.state, productReturnY: window.scrollY }, '');
+    history.scrollRestoration = 'manual';
+  });
+  window.addEventListener('pageshow', async () => {
+    const position = history.state?.productReturnY;
+    if (!Number.isFinite(position)) return;
+    await document.fonts.ready;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      window.scrollTo({ top: position, behavior: 'instant' });
+      const { productReturnY, ...state } = history.state || {};
+      history.replaceState(state, '');
+      history.scrollRestoration = 'auto';
+    }));
+  });
+
   const nav = document.querySelector('.mobile-nav');
   if (nav && main.querySelector('.hero')) nav.querySelector('a[href="./"]').setAttribute('aria-current', 'page');
   else if (nav && query.has('saved')) nav.querySelector('a[href="?saved=1"]').setAttribute('aria-current', 'page');
