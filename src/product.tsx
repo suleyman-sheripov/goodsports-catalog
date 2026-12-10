@@ -114,7 +114,7 @@ export function ProductPage({ product, price, favorites, category, photos, varia
   }];
   if (description) detailTabs.push({ id: 'description', label: 'Описание', content: <p>{description}</p> });
   detailTabs.push(
-    { id: 'delivery', label: 'Оплата и доставка', content: <p><a href={deliveryHref}>Условия доставки, оплаты и самовывоза</a></p> },
+    { id: 'delivery', label: 'Оплата и доставка', content: <ProductReceipt href={deliveryHref} /> },
     { id: 'warranty', label: 'Гарантия и возврат', content: <p><a href={warrantyHref}>Условия гарантии и возврата</a></p> },
   );
   if (reviews) detailTabs.push({ id: 'reviews', label: reviews, content: <p><a href={`${product.url}#pdp-tab-reviews`}>Читать отзывы в магазине</a></p> });
@@ -135,6 +135,14 @@ export function ProductPage({ product, price, favorites, category, photos, varia
 
   return (
     <div className="shell product-page">
+      <a className="product-back" href={category.href} onClick={event => {
+        if (!document.referrer || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const previous = new URL(document.referrer);
+        if (previous.origin === location.origin && previous.pathname === location.pathname && history.length > 1 && !location.hash) {
+          event.preventDefault();
+          history.back();
+        }
+      }}><span aria-hidden="true">‹</span> Назад</a>
       <nav className="breadcrumb" aria-label="Навигационная цепочка">
         <a href="./">Главная</a><Icon name="chevron-right" /><a href={category.href}>{category.label}</a>
         <Icon name="chevron-right" /><span aria-current="page">{product.title}</span>

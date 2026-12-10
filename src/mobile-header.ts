@@ -2,8 +2,6 @@ export function initMobileHeader(header: HTMLElement, dialog: HTMLDialogElement,
   const searchForm = header.querySelector<HTMLFormElement>('#site-search')!;
   const searchInput = searchForm.querySelector<HTMLInputElement>('input')!;
   const searchTrigger = header.querySelector<HTMLButtonElement>('#mobile-header-search')!;
-  const bottomSearch = document.querySelector<HTMLButtonElement>('[data-mobile-search]')!;
-  let searchOpener: HTMLButtonElement = searchTrigger;
   let previousY = Math.max(0, window.scrollY);
 
   function showHeader() {
@@ -15,28 +13,26 @@ export function initMobileHeader(header: HTMLElement, dialog: HTMLDialogElement,
     searchTrigger.setAttribute('aria-expanded', String(open));
   }
 
-  function openSearch(opener: HTMLButtonElement) {
+  function openSearch() {
     showHeader();
-    searchOpener = opener;
     setSearchOpen(true);
     searchInput.focus({ preventScroll: true });
   }
 
   searchTrigger.addEventListener('click', () => {
     if (header.hasAttribute('data-search-open')) setSearchOpen(false);
-    else openSearch(searchTrigger);
+    else openSearch();
   });
-  bottomSearch.addEventListener('click', () => openSearch(bottomSearch));
 
   searchForm.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || !header.hasAttribute('data-search-open')) return;
     event.preventDefault();
     setSearchOpen(false);
-    searchOpener.focus({ preventScroll: true });
+    searchTrigger.focus({ preventScroll: true });
   });
   document.addEventListener('pointerdown', event => {
     if (!header.hasAttribute('data-search-open') || !(event.target instanceof Node)) return;
-    if (!header.contains(event.target) && !bottomSearch.contains(event.target)) setSearchOpen(false);
+    if (!header.contains(event.target)) setSearchOpen(false);
   });
   header.addEventListener('focusout', event => {
     if (event.relatedTarget instanceof Node && !header.contains(event.relatedTarget)) setSearchOpen(false);

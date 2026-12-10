@@ -14,8 +14,8 @@ export interface BannerSlide {
   href: string;
 }
 
-function bannerImage(slide: BannerSlide) {
-  return `media/banner-${slide.key}.webp`;
+function bannerImage(slide: BannerSlide, mobile = false) {
+  return `media/${mobile ? 'campaign' : 'banner'}-${slide.key}.webp`;
 }
 
 export function HomeBanner({ slides, catalogHref }: { slides: BannerSlide[]; catalogHref: string }) {
@@ -52,7 +52,7 @@ export function HomeBanner({ slides, catalogHref }: { slides: BannerSlide[]; cat
     const next = (active + 1) % slides.length;
     const image = new Image();
     image.fetchPriority = 'low';
-    image.src = bannerImage(slides[next]);
+    image.src = bannerImage(slides[next], window.matchMedia('(max-width: 760px)').matches);
     const timer = window.setTimeout(() => setActive(next), slideDuration);
     return () => window.clearTimeout(timer);
   }, [active, playing, slides]);
@@ -64,7 +64,10 @@ export function HomeBanner({ slides, catalogHref }: { slides: BannerSlide[]; cat
       onFocusCapture={() => setFocused(true)}
       onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}>
       <div id="hero-banner" className="hero-banner" data-banner={slide.key}>
-        <img key={slide.key} id="hero-photo" width={1440} height={480} fetchPriority={active === 0 ? 'high' : 'auto'} src={bannerImage(slide)} alt="" />
+        <picture className="campaign-photo" key={slide.key}>
+          <source media="(max-width: 760px)" srcSet={bannerImage(slide, true)} />
+          <img id="hero-photo" width={1440} height={480} fetchPriority={active === 0 ? 'high' : 'auto'} src={bannerImage(slide)} alt="" />
+        </picture>
         {slides.map((campaign, index) => {
           const isActive = index === active;
           const Heading = isActive ? 'h1' : 'div';
@@ -99,7 +102,7 @@ export function HomeBanner({ slides, catalogHref }: { slides: BannerSlide[]; cat
 export function PromoBanners({ slides }: { slides: BannerSlide[] }) {
   return slides.map(slide => (
     <a key={slide.key} className="promo-banner" data-banner={slide.key} href={slide.href}>
-      <img src={bannerImage(slide)} alt="" width={1440} height={480} loading="lazy" />
+      <picture className="campaign-photo"><source media="(max-width: 760px)" srcSet={bannerImage(slide, true)} /><img src={bannerImage(slide)} alt="" width={1440} height={480} loading="lazy" /></picture>
       <span className="promo-copy tw:min-w-0">
         <strong>{slide.title}</strong>
         <span>{slide.offer || slide.description}</span>
