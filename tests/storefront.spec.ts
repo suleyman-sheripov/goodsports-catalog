@@ -3,7 +3,10 @@ import { expect, test } from '@playwright/test';
 test('loads the home page and changes each campaign with its own image and action', async ({ page }) => {
   await page.goto('./');
   const slides = page.locator('.hero-options button');
+  const banner = page.locator('.hero-banner');
   await expect(slides).toHaveCount(4);
+  await page.evaluate(() => document.fonts.ready);
+  const initialHeight = await banner.evaluate(element => element.getBoundingClientRect().height);
   for (const [index, title, image] of [
     [0, 'Играй в своём', 'football'],
     [1, 'Футзалки', 'futsal'],
@@ -15,6 +18,7 @@ test('loads the home page and changes each campaign with its own image and actio
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
     await expect(page.locator('#hero-photo')).toHaveAttribute('src', `media/banner-${image}.webp`);
     await expect.poll(() => page.locator('#hero-photo').evaluate((photo: HTMLImageElement) => photo.naturalWidth)).toBeGreaterThan(0);
+    expect(await banner.evaluate(element => element.getBoundingClientRect().height)).toBe(initialHeight);
   }
   await expect(page.locator('.quick-grid a')).toHaveCount(6);
   await expect(page.locator('.product-row .card')).toHaveCount(13);
