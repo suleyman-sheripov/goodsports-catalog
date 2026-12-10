@@ -7,7 +7,7 @@ test('loads the home page and changes each campaign with its own image and actio
   await expect(slides).toHaveCount(4);
   await page.evaluate(() => document.fonts.ready);
   const initialHeight = await banner.evaluate(element => element.getBoundingClientRect().height);
-  if (testInfo.project.name === 'desktop') expect(initialHeight).toBeGreaterThanOrEqual(282);
+  expect(initialHeight).toBeLessThan(testInfo.project.name === 'desktop' ? 270 : 420);
   for (const [index, title, image] of [
     [0, 'Играй в своём', 'football'],
     [1, 'Футзалки', 'futsal'],
@@ -25,6 +25,20 @@ test('loads the home page and changes each campaign with its own image and actio
   await expect(page.locator('.product-row .card')).toHaveCount(13);
 });
 
+test('advances to the next campaign automatically and keeps the selected one when paused', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('./');
+  const heading = page.getByRole('heading', { level: 1 });
+  await expect(heading).toHaveText('Играй в своём');
+  await expect(page.locator('.hero-progress-fill')).toHaveCount(1);
+  await page.clock.fastForward(6500);
+  await expect(heading).toHaveText('Футзалки');
+  await page.getByRole('button', { name: 'Приостановить автопоказ' }).click();
+  await expect(page.getByRole('button', { name: 'Включить автопоказ' })).toBeVisible();
+  await page.clock.fastForward(13000);
+  await expect(heading).toHaveText('Футзалки');
+});
+
 test('opens the catalog from the header and sorts a category', async ({ page }, testInfo) => {
   await page.goto('./');
   if (testInfo.project.name === 'mobile') {
@@ -38,6 +52,8 @@ test('opens the catalog from the header and sorts a category', async ({ page }, 
   } else {
     await page.locator('.browse-item[data-browse=men]').hover();
     await expect(page.locator('#browse-panel')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Мужчинам', exact: true })).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('.browse-items svg')).toHaveCount(0);
     await expect(page.locator('.browse-footer a')).toHaveText('Показать все');
   }
   await page.goto('?category=futzalki');
@@ -77,6 +93,12 @@ test('preserves product links, gallery, sizes, and favorites across routes', asy
   await page.locator('.card-image[href*="FN4191001-000-WOM"]').click();
   await expect(page).toHaveURL(/\?product=FN4191001-000-WOM/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ветровка Windbreaker Black');
+  const details = page.getByRole('tablist', { name: 'Информация о товаре' });
+  await expect(details.getByRole('tab', { name: 'Характеристики' })).toHaveAttribute('aria-selected', 'true');
+  await details.getByRole('tab', { name: 'Оплата и доставка' }).click();
+  await expect(page.getByRole('tabpanel', { name: 'Оплата и доставка' })).toBeVisible();
+  await details.getByRole('tab', { name: 'Оплата и доставка' }).press('Home');
+  await expect(page.getByRole('tabpanel', { name: 'Характеристики' })).toBeVisible();
   const original = await page.locator('#product-photo').getAttribute('src');
   await page.getByRole('button', { name: 'Фото 2', exact: true }).click();
   await expect(page.locator('#product-photo')).not.toHaveAttribute('src', original!);
