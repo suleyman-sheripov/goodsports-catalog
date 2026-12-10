@@ -19,7 +19,7 @@ h1,h2,h3,p{margin:0}
 .skip:focus{top:8px}
 [data-icon]{display:inline-flex;align-items:center;justify-content:center;flex:none}
 [data-icon] svg{width:21px;height:21px}
-.site-header{background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line)}
+.site-header{position:relative;z-index:4;background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line)}
 .header-top{display:flex;align-items:center;justify-content:space-between;gap:32px;min-height:37px;font-size:13px}
 .phones,.utility{display:flex;align-items:center;gap:clamp(13px,1.9vw,30px)}
 .phones a,.utility summary{display:flex;align-items:center;gap:5px;white-space:nowrap;font-weight:600}
@@ -215,6 +215,14 @@ body:has(dialog[open]){overflow:hidden}
 .browse-item>button:focus-visible{outline-offset:-3px}
 .browse-item.is-open>button,.browse-item>button[aria-current]{border-bottom-color:#778b4d}
 .browse-panel{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:min(calc(100% - var(--gutter)*2),1320px);max-height:calc(100dvh - var(--browse-bottom,172px) - 12px);overflow:auto;overscroll-behavior:contain;background:#fff;border:1px solid #e2e6da;border-top:0;border-radius:0 0 13px 13px;box-shadow:0 20px 36px #20281f25}
+.browse-scrim{display:none}
+@media(min-width:761px){
+  .browse-scrim{display:block;position:fixed;inset:0;z-index:3;background:rgb(17 21 18 / 44%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s ease-out,visibility .16s step-end}
+  body:has(.browse-panel:not([hidden])) .browse-scrim{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .16s ease-out}
+}
+@media(prefers-reduced-motion:reduce){
+  .browse-scrim,body:has(.browse-panel:not([hidden])) .browse-scrim{transition:none}
+}
 .browse-panel-inner{padding:18px 24px 23px}
 .browse-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:13px;border-bottom:1px solid #ebeee5}
 .browse-heading h2{font-size:clamp(23px,3vw,29px);line-height:1.1;letter-spacing:-.03em}

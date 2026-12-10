@@ -50,11 +50,25 @@ test('opens the catalog from the header and sorts a category', async ({ page }, 
     await catalog.getByRole('button', { name: 'Закрыть каталог' }).filter({ visible: true }).tap();
     await expect(catalog).toBeHidden();
   } else {
-    await page.locator('.browse-item[data-browse=men]').hover();
-    await expect(page.locator('#browse-panel')).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Мужчинам', exact: true })).toHaveAttribute('aria-expanded', 'true');
+    const category = page.getByRole('button', { name: 'Мужчинам', exact: true });
+    const panel = page.locator('#browse-panel');
+    const scrim = page.locator('#browse-scrim');
+    await category.hover();
+    await expect(panel).toBeVisible();
+    await expect(scrim).toHaveCSS('opacity', '1');
+    await expect(category).toHaveAttribute('aria-expanded', 'true');
     await expect(page.locator('.browse-items svg')).toHaveCount(0);
     await expect(page.locator('.browse-footer a')).toHaveText('Показать все');
+    await panel.locator('.browse-links a').first().hover();
+    await expect(scrim).toBeVisible();
+    await scrim.click({ position: { x: 4, y: page.viewportSize()!.height - 12 } });
+    await expect(panel).toBeHidden();
+    await expect(scrim).toBeHidden();
+    await category.press('ArrowDown');
+    await expect(scrim).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(scrim).toBeHidden();
+    await expect(category).toBeFocused();
   }
   await page.goto('?category=futzalki');
   await expect(page.locator('.product-grid .card').first()).toBeVisible();

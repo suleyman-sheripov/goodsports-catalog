@@ -262,6 +262,7 @@ export function startStorefront() {
   const browseNav = document.querySelector('#browse-nav');
   const browseItems = document.querySelector('#browse-items');
   const browsePanel = document.querySelector('#browse-panel');
+  const browseScrim = document.querySelector('#browse-scrim');
   const primaryBrands = ['KELME', 'FN', 'Puma', 'Asics', 'Adidas', 'JOGEL'];
   const equipmentBrands = ['Torres', 'Mikasa', 'Head', 'Indigo', 'STARFIT', 'SPEEDO'];
   const mainLinks = [
@@ -432,8 +433,10 @@ export function startStorefront() {
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && activeBrowse) closeBrowse(browseNav.contains(document.activeElement));
     });
+    browseScrim.addEventListener('pointerdown', event => event.preventDefault());
+    browseScrim.addEventListener('click', () => closeBrowse(browseNav.contains(document.activeElement)));
     document.addEventListener('pointerdown', event => {
-      if (!browseNav.contains(event.target)) closeBrowse();
+      if (event.target !== browseScrim && !browseNav.contains(event.target)) closeBrowse();
     });
   }
 
