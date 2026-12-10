@@ -75,7 +75,7 @@ export function HomeBanner({ slides, catalogHref }: { slides: BannerSlide[]; cat
             <div className="hero-copy" key={isActive ? 'active' : `inactive-${campaign.key}`} data-banner={campaign.key} inert={!isActive}>
               {campaign.eyebrow && <a className="hero-eyebrow" id={isActive ? 'hero-collection' : undefined} href={campaign.href}>{campaign.eyebrow}</a>}
               <div className="hero-message tw:min-w-0" aria-live={isActive ? (autoplay && !focused ? 'off' : 'polite') : undefined}>
-                <Heading className="hero-title" id={isActive ? 'hero-title' : undefined}>{campaign.title}</Heading>
+                <Heading className="hero-title" id={isActive ? 'hero-title' : undefined}>{campaign.key === 'dealers' ? <><span className="campaign-long-title">{campaign.title}</span><span className="campaign-short-title">Спорттовары оптом</span></> : campaign.title}</Heading>
                 {campaign.description && <p id={isActive ? 'hero-description' : undefined}>{campaign.description}</p>}
                 {campaign.benefits && <p className="hero-benefits" id={isActive ? 'hero-benefits' : undefined}>{campaign.benefits}</p>}
                 {campaign.offer && <p className="hero-offer" id={isActive ? 'hero-offer' : undefined}>{campaign.offer}</p>}

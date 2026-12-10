@@ -16,7 +16,7 @@ test('loads the home page and changes each campaign with its own image and actio
   ] as const) {
     await slides.nth(index).click();
     await expect(slides.nth(index)).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(image === 'dealers' && testInfo.project.name === 'mobile' ? 'Спорттовары оптом' : title);
     await expect(page.locator('#hero-photo')).toHaveAttribute('src', `media/banner-${image}.webp`);
     await expect.poll(() => page.locator('#hero-photo').evaluate((photo: HTMLImageElement) => photo.naturalWidth)).toBeGreaterThan(0);
     expect(await banner.evaluate(element => element.getBoundingClientRect().height)).toBe(initialHeight);

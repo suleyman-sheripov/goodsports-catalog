@@ -140,7 +140,7 @@ export function startStorefront() {
     document.querySelector('#catalog-title').textContent = tab.name;
     document.querySelector('#catalog-audience').innerHTML = tab.id === 'adults'
       ? ['adults','women','men'].map(context => '<button type="button" data-audience="' + context +
-        '" aria-pressed="' + (audience === context) + '">' + audiences[context] + '</button>').join('') : '';
+        '" aria-pressed="' + (audience === context) + '">' + (context === 'adults' ? 'Все' : audiences[context]) + '</button>').join('') : '';
     tabButtons.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.tab === tab.id)));
 
     const feature = menuFeature(tab.id, audience);
@@ -170,9 +170,9 @@ export function startStorefront() {
     const cap = compact ? 7 : group.items.length;
     const links = group.items.slice(0, cap).map(key =>
       '<a class="catalog-link" href="' + safe(categoryRoute(key, audience, tab)) + '">' + safe(categoryName(key)) + '</a>').join('');
-    return '<div class="catalog-group' + (compact ? '' : ' list-group') + '"><h3><a href="' + safe(path) +
-      '">' + safe(group.title) + '</a></h3>' + links +
-      (group.items.length > cap ? '<a class="catalog-link catalog-more" href="' + safe(path) + '">Смотреть все</a>' : '') + '</div>';
+    return '<section class="catalog-group' + (compact ? '' : ' list-group') + '"><div class="group-heading"><h3>' +
+      safe(group.title) + '</h3><a class="group-all" href="' + safe(path) + '" aria-label="Смотреть все: ' +
+      safe(group.title) + '">Смотреть все</a></div>' + links + '</section>';
   }
 
   function menuFeature(tab, audience) {
@@ -241,7 +241,7 @@ export function startStorefront() {
       showCatalog(catalogById.get(tabButton.dataset.tab));
       if (mobile.matches) {
         dialog.dataset.stage = 'items';
-        document.querySelector('#catalog-back').focus();
+        document.querySelector('#catalog-title').focus({ preventScroll: true });
       }
     }
     if (filter) {

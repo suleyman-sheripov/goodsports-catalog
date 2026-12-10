@@ -760,3 +760,48 @@ body:has(dialog[open]){overflow:hidden}
   .equipment-links .home-tile strong { font-weight: 500; }
   .results-layout .list-actions { border: 0; padding: 0; gap: 8px; margin: 0 0 16px; }
 }
+
+.campaign-short-title { display: none; }
+.group-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px 12px; margin-bottom: 8px; }
+.catalog-group .group-heading h3 { margin: 0; }
+.group-all, .section-head a { display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; background: #f1f2ef; color: #242824; padding: 6px 10px; font-size: 13px; font-weight: 500; text-decoration: none; }
+.group-all:hover, .section-head a:hover { background: #e6e8e2; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width:760px) {
+  .hero-banner { min-height: clamp(250px,70vw,304px); }
+  .hero-copy { padding: 56px 18px 18px; gap: 6px; }
+  .hero-copy .hero-title { font-size: clamp(24px,6.6vw,32px); line-height: 1.08; }
+  .hero-copy .hero-benefits, .hero-copy[data-banner=dealers] #hero-description,
+  .hero-copy[data-banner=dealers] .hero-message > p:not(.hero-offer), .campaign-long-title { display: none; }
+  .campaign-short-title { display: inline; }
+  .hero-copy .hero-offer { font-weight: 500; font-size: 14px; }
+  .hero-controls { top: 0; left: 12px; right: 12px; justify-content: flex-start; }
+  .hero-options { background: transparent; padding: 0; gap: 3px; }
+  .hero-options button { width: 31px; height: 36px; border-radius: 4px; }
+  .hero-options button:focus-visible { outline: 2px solid white; outline-offset: -3px; }
+  .hero-options .hero-progress, .hero-options [aria-pressed=true] .hero-progress { width: 100%; height: 3px; box-shadow: 0 1px 3px #0006; }
+  .hero-banner::before { background: linear-gradient(0deg,#101318ed 0%,#101318b3 33%,#10131810 79%),linear-gradient(180deg,#10131860,transparent 19%); }
+  .catalog-rail .catalog-quick { margin: 20px 0 0; padding: 14px 0 4px; gap: 8px; border-color: var(--line); }
+  .catalog-quick a { display: flex; align-items: center; justify-content: center; min-height: 44px; font-weight: 500; background: #f1f2ef; }
+  .catalog-quick a:first-child { color: white; background: #242824; }
+  .catalog-head { display: grid; grid-template-columns: minmax(0,1fr) 44px; gap: 4px 8px; padding: 6px var(--gutter) 8px; min-height: 58px; }
+  .pane-title { width: auto; margin: 0; gap: 8px; }
+  .pane-title h2 { font-size: 20px; font-weight: 600; }
+  #catalog-title:focus { outline: 0; }
+  .catalog-head .icon-button { min-width: 44px; width: 44px; height: 44px; border: 0; background: transparent; }
+  .catalog-head .close-catalog { grid-area: 1 / 2; }
+  .catalog-head .audience:not(:empty) { grid-column: 1/-1; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); padding: 0; gap: 3px; background: #f3f4f1; border-radius: 8px; }
+  .catalog-head .audience button { min-height: 44px; background: transparent; border-radius: 7px; color: var(--muted); font-weight: 400; }
+  .catalog-head .audience button[aria-pressed=true] { color: white; background: #303430; font-weight: 500; }
+  .catalog-content .catalog-columns { gap: 28px; }
+  .catalog-content .catalog-group { padding: 0; border: 0; }
+  .catalog-group .group-heading { min-height: 44px; margin-bottom: 6px; gap: 4px 10px; }
+  .catalog-group .group-heading h3 { font-size: 17px; line-height: 1.25; font-weight: 600; flex: 1 1 120px; }
+  .group-all, .section-head a { min-height: 36px; padding-inline: 10px; font-size: 12px; white-space: nowrap; }
+  .catalog-group .catalog-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 44px; padding: 9px 2px; border-bottom: 1px solid #eeefec; font-size: 14px; }
+  .catalog-group .catalog-link::after { content: ''; width: 6px; height: 6px; border-top: 1.5px solid #767b76; border-right: 1.5px solid #767b76; transform: rotate(45deg); margin-right: 5px; flex: none; }
+  .catalog-group .catalog-link:active, .group-all:active, .section-head a:active { background: #e6e8e2; }
+}
+@media (prefers-reduced-motion:no-preference) and (max-width:760px) {
+  .catalog-dialog[data-stage="items"] .catalog-content { animation: catalog-arrive .18s ease-out; }
+  @keyframes catalog-arrive { from { opacity: .5; transform: translateX(5px); } to { opacity: 1; transform: translateX(0); } }
+}
