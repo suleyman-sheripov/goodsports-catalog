@@ -549,7 +549,7 @@ export function startStorefront() {
     const slides = store.hero.map((slide, index) => ({
       ...bannerCopy[index], label: slide.label, href: originalOrCategory(slide.url),
     }));
-    const heroHtml = '<section class="hero shell" aria-label="Предложения GOODSPORTS"></section>';
+    const heroHtml = '<section class="hero" aria-label="Предложения GOODSPORTS"></section>';
     const quickTiles = [store.blocks[0].tiles[0], store.blocks[0].tiles[1], store.blocks[1].tiles[0],
       store.blocks[2].tiles[0], store.blocks[3].tiles[0], store.blocks[4].tiles[0]];
     const quick = '<section class="quick-categories"><div class="section-head"><h2>Категории</h2><a href="?section=all">Весь каталог</a></div>' +
@@ -562,16 +562,16 @@ export function startStorefront() {
     const promo = '<section class="home-promo" aria-label="Подборки GoodSports"></section>';
     const brands = '<section class="home-brands"><div class="section-head"><h2>Бренды</h2><a href="?section=brands">Все бренды</a></div>' +
       '<div class="brand-grid">' + [['KELME', '31b84d770194dd'], ['FN', '2750c46b01f9a2']].map(([name, photo]) => '<a class="brand-feature" href="' + safe(route({ brand: name })) + '"><strong>' + name + '</strong><img src="media/' + photo + '.webp" loading="lazy" alt=""></a>').join('') + '</div></section>';
-    main.innerHTML = heroHtml + '<div class="shell home-sections">' + quick +
+    main.innerHTML = '<div class="shell home-lead">' + heroHtml + quick + '</div><div class="shell home-sections">' +
       homeRow('Новинки', store.home.new, 'Новинка', sectionRoute('new')) + coverageHTML + promo +
       '<section class="team-offer"><div><h2>Экипировка команд под ключ</h2><p>Оптовые цены для команд от 30 ед.</p></div>' +
       '<a class="primary" href="' + base + '/contacts">Командам</a><a class="team-dealer" href="' + base + '/partner">Дилерам</a></section>' +
       homeRow('Хиты продаж', store.home.hits, 'Хит продаж') + brands +
       '<section class="home-categories"><div class="section-head"><h2>Каталог экипировки</h2><a href="?section=all">Все товары</a></div><div class="home-group-grid">' +
-      store.blocks.map(block => '<article class="home-group"><h3><a href="' + safe(originalOrCategory(block.url)) + '">' + safe(block.label) +
-        '</a></h3>' + block.tiles.map(tile => '<a class="home-tile" href="' + safe(originalOrCategory(tile.url)) +
+      store.blocks.map(block => '<details class="equipment-group"><summary>' + safe(block.label) + '</summary><div class="equipment-links"><a class="equipment-all" href="' +
+        safe(originalOrCategory(block.url)) + '">Весь раздел</a>' + block.tiles.map(tile => '<a class="home-tile" href="' + safe(originalOrCategory(tile.url)) +
           '"><img src="' + safe(tile.image) + '" alt="" loading="lazy" width="78" height="66"><div><strong>' +
-          safe(tile.label) + '</strong><span>' + safe(tile.detail) + '</span></div></a>').join('') + '</article>').join('') +
+          safe(tile.label) + '</strong><span>' + safe(tile.detail) + '</span></div></a>').join('') + '</div></details>').join('') +
       '</div></section><section class="service-section"><h2>Покупателям</h2><div class="service-links">' +
       [['pay', 'Оплата', 'Картой, наличными или по безналу', '/info/dostavka-i-oplata'],
        ['truck', 'Доставка по Беларуси', 'Сроки и стоимость', '/info/dostavka-i-oplata'],
@@ -614,12 +614,12 @@ export function startStorefront() {
   function listProducts(ids) {
     if (!ids.length) return '';
     const brands = [...new Set(ids.map(sku => store.products[sku].brand).filter(Boolean))].sort();
-    return '<div class="list-actions"><span class="product-count" id="product-count" aria-live="polite"></span>' +
+    return '<div class="results-layout"><div class="list-actions"><span class="product-count" id="product-count" aria-live="polite"></span>' +
       '<div class="filter-controls"><label>Бренд <select id="brand-filter"><option value="">Все</option>' +
       brands.map(brand => '<option>' + safe(brand) + '</option>').join('') +
       '</select></label><label>Сортировка <select id="sort-products"><option value="">По умолчанию</option><option value="low">Сначала дешевле</option>' +
       '<option value="high">Сначала дороже</option></select></label></div></div>' +
-      '<div id="product-list" class="product-grid"></div><div id="more-products" class="end-link" hidden><button type="button" class="store-link">Показать ещё</button></div>';
+      '<div id="product-list" class="product-grid"></div><div id="more-products" class="end-link" hidden><button type="button" class="store-link">Показать ещё</button></div></div>';
   }
 
   function bindList(ids, displayLimit = 32) {
@@ -761,8 +761,8 @@ export function startStorefront() {
       id === 'new' ? store.home.new : [...new Set([...store.home.new, ...store.home.hits, ...Object.keys(store.products)])];
     const menu = selected ? '<div class="list-groups">' +
       selected.groups.map(group => groupHTML(group, audience, selected.id, true)).join('') + '</div>' :
-      id === 'new' ? '' : '<div class="category-links">' + tabs.map(tab => '<a href="' +
-        safe(sectionRoute(tab.id, tab.audience)) + '" class="category-chip">' + safe(tab.name) + icon('chevron-right') + '</a>').join('') + '</div>';
+      id === 'new' ? '' : '<nav class="department-index" aria-label="Разделы каталога">' + tabs.map(tab => '<a href="' +
+        safe(sectionRoute(tab.id, tab.audience)) + '"><img src="media/guide/' + tab.id + '.webp" width="72" height="72" loading="lazy" alt=""><span>' + safe(tab.name) + '</span></a>').join('') + '</nav>';
     const description = id === 'premium' ? '<p class="page-description">Подборка моделей из верхнего ценового сегмента каталога.</p>' : '';
     page(title, [[title, '']], description + menu + (id === 'new' ? '' : '<h2 class="list-heading">Подборка товаров</h2>') + listProducts(ids) +
       externalLink(id === 'new' ? base + '/new' : selected?.landing ? store.categories[selected.landing].url : base + '/products',

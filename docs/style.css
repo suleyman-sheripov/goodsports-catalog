@@ -672,15 +672,15 @@ body:has(dialog[open]){overflow:hidden}
   .promo-banner .campaign-photo img { object-position: center 40%; }
   .product-page { padding-top: 0; }
   .product-page .breadcrumb { display: none; }
-  .product-back { display: inline-flex; gap: 6px; align-items: center; min-height: 42px; font-size: 14px; font-weight: 600; }
+  .product-back { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; font-size: 14px; font-weight: 400; color: var(--muted); }
   .product-back span { font-size: 24px; line-height: 1; }
-  .product-media { width: 100%; }
-  .product-photo { aspect-ratio: auto; height: clamp(145px,min(62vw,33svh),288px); }
+  .product-media { width: min(100%, 460px); }
+  .product-photo { aspect-ratio: 4 / 5; height: auto; }
   .product-gallery { gap: 0; }
   .product-thumbs { margin-top: 1px; }
   .product-thumbs button { height: 25px; }
   .product-layout { gap: 9px; }
-  .product-intro h1 { font-size: clamp(20px,5.6vw,24px); margin-block: 4px; }
+  .product-intro h1 { font-size: clamp(19px,5vw,22px); font-weight: 500; line-height: 1.24; letter-spacing: -.025em; margin-block: 6px; }
   .product-size-head { margin-top: 10px; }
   .product-sizes { grid-template-columns: repeat(auto-fit,minmax(45px,1fr)); gap: 5px; }
   .product-colors > div { gap: 8px; }
@@ -690,4 +690,73 @@ body:has(dialog[open]){overflow:hidden}
 @media (max-width:760px) {
   .product-choices > .product-receipt { display: none; }
   .product-details { margin-top: 18px; }
+}
+
+@media (max-width:760px) {
+  .product-media .product-save, .product-media .product-share {
+    top: -44px; bottom: auto; right: 0; width: 44px; height: 44px;
+    display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #505456;
+  }
+  .product-media .product-save { right: 48px; }
+  .product-share svg { width: 18px; height: 18px; }
+  .product-share span { display: none; }
+  .product-meta strong, .product-detail-tabs button[aria-selected=true] { font-weight: 500; }
+  .product-detail-tabs button[aria-selected=true] { border-bottom-color: #55595a; }
+  .product-size-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-size: 14px; }
+  .product-bottom strong { font-size: 18px; font-weight: 600; }
+  .product-bottom .product-cta { background: #222; font-weight: 500; }
+  .product-colors strong, .product-size-head strong, .product-receipt strong { font-weight: 500; }
+  .product-receipt { background: var(--soft); }
+  .home-sections .section-head h2, .product-related .section-head h2 { font-size: 21px; }
+  .card-badge[data-label="Хит продаж"] { background: #bc4005; }
+}
+
+.home-lead { display: grid; align-items: start; gap: 20px; margin-top: 16px; }
+.home-lead .hero { min-width: 0; margin: 0; }
+.home-lead .quick-categories { min-width: 0; }
+.home-lead .section-head h2, .home-sections .section-head h2, .list-page .list-heading {
+  font: 500 clamp(20px,2.1vw,30px)/1.18 Inter, sans-serif; letter-spacing: -.035em;
+}
+.home-lead .quick-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.home-lead .quick-grid img { aspect-ratio: 1.8; }
+.home-sections .home-group-grid { display: block; columns: 2; column-gap: 40px; }
+.equipment-group { break-inside: avoid; border-bottom: 1px solid var(--line); }
+.equipment-group summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; cursor: pointer; list-style: none; font-size: 17px; }
+.equipment-group summary::-webkit-details-marker { display:none; }
+.equipment-group summary::after { content: '+'; color: var(--muted); font-weight: 400; }
+.equipment-group[open] summary::after { content: '−'; }
+.equipment-links { padding-bottom: 14px; }
+.equipment-all { display: inline-flex; align-items:center; min-height: 44px; font-size: 14px; text-decoration: underline; }
+.department-index { display: grid; grid-template-columns: repeat(auto-fit,minmax(105px,1fr)); gap: 8px; }
+.department-index a { display: grid; grid-template-rows: 72px auto; align-items: start; justify-items: center; gap: 8px; padding: 8px 4px; font-size: 13px; line-height: 1.25; text-align:center; }
+.department-index img { object-fit: contain; }
+.department-index a:hover span { text-decoration: underline; }
+.list-page .page-title { font-weight: 500; }
+.results-layout { margin: 20px 0; }
+.results-layout .filter-controls select { background: var(--soft); border: none; }
+@media (min-width:1000px) {
+  .home-lead { grid-template-columns: minmax(0,1.8fr) minmax(0,1fr); align-items: center; gap: clamp(24px,3vw,48px); }
+  .home-lead .hero-copy { width: 68%; }
+  .home-sections { padding-top: 40px; }
+  .results-layout { display: grid; grid-template-columns: 186px minmax(0,1fr); align-items: start; gap: 18px 30px; }
+  .results-layout .list-actions { margin: 0; display: grid; gap: 20px; padding: 8px 0; border: 0; position: sticky; top: 16px; }
+  .results-layout .filter-controls, .results-layout .filter-controls label { display: grid; gap: 7px; }
+  .results-layout .filter-controls { gap: 15px; }
+  .results-layout select { margin: 0; min-height: 44px; width: 100%; }
+  .results-layout .product-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .results-layout .end-link { grid-column: 2; }
+}
+@media (max-width:999px) {
+  .home-lead .quick-grid, .department-index { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: minmax(88px,15%); gap: 10px; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x proximity; scrollbar-width: thin; padding-bottom: 6px; }
+  .home-lead .quick-grid a, .department-index a { scroll-snap-align: start; }
+  .home-lead .quick-grid img { aspect-ratio: 1.3; }
+}
+@media (max-width:760px) {
+  .home-lead { margin-top: 10px; gap: 22px; }
+  .home-lead .quick-grid strong { font-weight: 500; }
+  .home-sections .home-group-grid { columns: 1; }
+  .equipment-links .home-tile { flex-direction: row; align-items: center; min-height: 48px; gap: 12px; }
+  .equipment-links .home-tile img { width: 54px; height: 45px; }
+  .equipment-links .home-tile strong { font-weight: 500; }
+  .results-layout .list-actions { border: 0; padding: 0; gap: 8px; margin: 0 0 16px; }
 }

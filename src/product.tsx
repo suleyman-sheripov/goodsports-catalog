@@ -155,7 +155,7 @@ export function ProductPage({ product, price, favorites, category, photos, varia
             </a>
             {isNew && <span className="product-tag">Новинка</span>}
             <FavoriteButton className="product-save" product={product} favorites={favorites} />
-            <button type="button" className="product-share" data-share onClick={share}><Icon name="share" />Поделиться</button>
+            <button type="button" className="product-share" data-share onClick={share} aria-label="Поделиться"><Icon name="share" /><span>Поделиться</span></button>
           </div>
           {photos.length > 1 && <div className="product-thumbs tw:flex tw:flex-wrap" aria-label="Фотографии товара">
             {photos.map((photo, index) => (
@@ -190,7 +190,7 @@ export function ProductPage({ product, price, favorites, category, photos, varia
                 }}>{label}</button>
               ))}
             </div>
-          </> : <a className="product-size-link" href={product.url}>Проверить размеры и наличие в магазине</a>}
+          </> : <a className="product-size-link" href={product.url}>Проверить размеры и наличие</a>}
           {kidsHref && <a className="kids-version" href={kidsHref}>Детский вариант</a>}
           <div className="product-buy"><PurchaseLink href={product.url} /></div>
           <div className="product-status" role="status">{status}</div>
