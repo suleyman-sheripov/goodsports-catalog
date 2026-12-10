@@ -554,15 +554,42 @@
     }
   });
 
+  const bannerCopy = [
+    {
+      key: 'football', title: 'Играй в своём', eyebrow: 'KELME · Leave Your Mark',
+      description: 'Спортивная форма, обувь, экипировка оптом и в розницу', action: 'Смотреть каталог',
+    },
+    {
+      key: 'futsal', title: 'Футзалки', description: 'Для точных пасов и молниеносных ударов', action: 'Выбрать модель',
+    },
+    {
+      key: 'dealers', title: 'Ищете надёжного поставщика?', description: 'Давайте расти вместе!', action: 'Стать дилером',
+      benefits: 'Сертифицированный продукт · Персональный менеджер · Стабильные поставки точно в срок',
+      offer: 'Скидка 50% на первый заказ',
+    },
+    {
+      key: 'teams', title: 'Экипировка команд под ключ', action: 'Получить расчёт',
+      benefits: 'Разработка дизайна · Более 500 000 ед. в наличии · Нанесение за 5–7 дней · Размеры от 110 до 14XL',
+      offer: 'Скидка до 50% при заказе оптом',
+    },
+  ];
+
+  function bannerImage(slide) {
+    return 'media/banner-' + slide.key + '.webp';
+  }
+
   function renderHome() {
+    const slides = store.hero.map((slide, index) => ({ ...slide, ...bannerCopy[index] }));
+    const first = slides[0];
     const heroHtml = '<section class="hero shell" aria-label="Предложения GOODSPORTS">' +
-      '<div class="hero-banner"><div class="hero-copy"><h1>Играй в своём</h1>' +
-      '<p>Спортивная форма, обувь, экипировка оптом и в розницу</p>' +
-      '<a class="primary" id="hero-action" href="?section=all">Смотреть каталог</a></div>' +
-      '<a id="hero-link" class="hero-link" href="' + safe(store.hero[0].url) + '"><picture><source id="hero-mobile" media="(max-width: 760px)">' +
-      '<img id="hero-photo" width="1920" height="700" fetchpriority="high" src="' + safe(store.hero[0].image) + '" alt=""></picture></a></div>' +
-      '<div class="hero-options" aria-label="Выбрать предложение">' + store.hero.map((slide, index) =>
-        '<button type="button" data-slide="' + index + '">' + safe(slide.label) + '</button>').join('') + '</div></section>';
+      '<div class="hero-banner" data-banner="' + first.key + '">' +
+      '<img id="hero-photo" width="1440" height="480" fetchpriority="high" src="' + bannerImage(first) + '" alt="">' +
+      '<div class="hero-copy"><a class="hero-eyebrow" id="hero-collection" href="' + safe(first.url) + '">' + safe(first.eyebrow) + '</a>' +
+      '<div class="hero-message" aria-live="polite"><h1 id="hero-title">' + safe(first.title) + '</h1>' +
+      '<p id="hero-description">' + safe(first.description) + '</p><p id="hero-benefits" hidden></p><p id="hero-offer" hidden></p></div>' +
+      '<a class="primary" id="hero-action" href="?section=all">' + safe(first.action) + '</a></div></div>' +
+      '<div class="hero-options" aria-label="Выбрать предложение">' + slides.map((slide, index) =>
+        '<button type="button" data-slide="' + index + '" aria-pressed="' + (index === 0) + '">' + safe(slide.label) + '</button>').join('') + '</div></section>';
     const quickTiles = [store.blocks[0].tiles[0], store.blocks[0].tiles[1], store.blocks[1].tiles[0],
       store.blocks[2].tiles[0], store.blocks[3].tiles[0], store.blocks[4].tiles[0]];
     const quick = '<section class="quick-categories"><div class="section-head"><h2>Выберите свой спорт</h2><a href="?section=sports">Все виды спорта</a></div>' +
@@ -572,9 +599,11 @@
       ['TF', 'Короткий ворс', 'shipovki'], ['IN', 'Спортивный зал', 'futzalki']];
     const coverageHTML = '<section class="home-coverage"><div class="section-head"><h2>Подберите бутсы по покрытию</h2></div><div class="coverage-grid">' +
       coverage.map(([code, label, key]) => '<a href="' + safe(route({ category: key, sole: code })) + '"><strong>' + code + '</strong><span>' + label + '</span></a>').join('') + '</div></section>';
-    const promo = '<section class="home-promo" aria-label="Подборки KELME">' + store.hero.slice(1,3).map(slide =>
-      '<a href="' + safe(originalOrCategory(slide.url)) + '"><img src="' + safe(slide.image) + '" alt="' + safe(slide.label) +
-      '" width="1920" height="700" loading="lazy"></a>').join('') + '</section>';
+    const promo = '<section class="home-promo" aria-label="Подборки GoodSports">' + slides.slice(1,3).map(slide =>
+      '<a class="promo-banner" data-banner="' + slide.key + '" href="' + safe(originalOrCategory(slide.url)) + '">' +
+      '<img src="' + bannerImage(slide) + '" alt="" width="1440" height="480" loading="lazy">' +
+      '<span class="promo-copy"><strong>' + safe(slide.title) + '</strong><span>' + safe(slide.offer || slide.description) +
+      '</span><span class="promo-action">' + safe(slide.action) + '</span></span></a>').join('') + '</section>';
     const facts = '<div class="home-facts"><a href="' + base + '/info/dostavka-i-oplata">Оплата и доставка</a>' +
       '<a href="' + base + '/contacts">Самовывоз и магазины</a><a href="' + base + '/info/garantiya">Гарантия и возврат</a></div>';
     const brands = '<section class="home-brands"><div class="section-head"><h2>Бренды</h2><a href="?section=brands">Все бренды</a></div>' +
@@ -594,23 +623,30 @@
       '<div><a href="' + base + '/contacts">Наши магазины</a><p>Адреса и время работы</p></div></div></div>';
 
     const hero = main.querySelector('.hero');
-    const photo = main.querySelector('#hero-photo');
-    const mobileSource = main.querySelector('#hero-mobile');
-    const photoLink = main.querySelector('#hero-link');
-    const heroAction = main.querySelector('#hero-action');
+    const banner = hero.querySelector('.hero-banner');
+    const photo = hero.querySelector('#hero-photo');
+    const collection = hero.querySelector('#hero-collection');
+    const action = hero.querySelector('#hero-action');
+    const copyFields = ['title', 'description', 'benefits', 'offer'].map(field => [field, hero.querySelector('#hero-' + field)]);
     const heroButtons = [...hero.querySelectorAll('[data-slide]')];
+
     function setSlide(index) {
-      const slide = store.hero[index];
-      photoLink.href = originalOrCategory(slide.url);
-      heroAction.href = index === 0 ? sectionRoute('all') : photoLink.href;
-      heroAction.textContent = index === 0 ? 'Смотреть каталог' : slide.label;
-      photo.alt = slide.label;
-      photo.src = slide.image;
-      mobileSource.srcset = slide.mobile;
+      const slide = slides[index];
+      banner.dataset.banner = slide.key;
+      photo.src = bannerImage(slide);
+      collection.hidden = !slide.eyebrow;
+      collection.textContent = slide.eyebrow || '';
+      collection.href = originalOrCategory(slide.url);
+      for (const [field, node] of copyFields) {
+        node.textContent = slide[field] || '';
+        node.hidden = !slide[field];
+      }
+      action.href = index === 0 ? sectionRoute('all') : originalOrCategory(slide.url);
+      action.textContent = slide.action;
       heroButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
     }
+
     heroButtons.forEach((button, index) => button.addEventListener('click', () => setSlide(index)));
-    setSlide(0);
   }
 
   function homeRow(title, ids, badge, more) {
