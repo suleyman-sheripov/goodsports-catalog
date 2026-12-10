@@ -22,18 +22,24 @@ export function HomeBanner({ slides, catalogHref }: { slides: BannerSlide[]; cat
 
   return (
     <>
-      <div className="hero-banner tw:flex tw:items-center" data-banner={slide.key}>
+      <div className="hero-banner" data-banner={slide.key}>
         <img id="hero-photo" width={1440} height={480} fetchPriority="high" src={bannerImage(slide)} alt="" />
-        <div className="hero-copy">
-          {slide.eyebrow && <a className="hero-eyebrow" id="hero-collection" href={slide.href}>{slide.eyebrow}</a>}
-          <div className="hero-message tw:min-w-0" aria-live="polite">
-            <h1 id="hero-title">{slide.title}</h1>
-            {slide.description && <p id="hero-description">{slide.description}</p>}
-            {slide.benefits && <p id="hero-benefits">{slide.benefits}</p>}
-            {slide.offer && <p id="hero-offer">{slide.offer}</p>}
-          </div>
-          <a className="primary" id="hero-action" href={active === 0 ? catalogHref : slide.href}>{slide.action}</a>
-        </div>
+        {slides.map((campaign, index) => {
+          const isActive = index === active;
+          const Heading = isActive ? 'h1' : 'div';
+          return (
+            <div className="hero-copy" key={isActive ? 'active' : `inactive-${campaign.key}`} data-banner={campaign.key} inert={!isActive}>
+              {campaign.eyebrow && <a className="hero-eyebrow" id={isActive ? 'hero-collection' : undefined} href={campaign.href}>{campaign.eyebrow}</a>}
+              <div className="hero-message tw:min-w-0" aria-live={isActive ? 'polite' : undefined}>
+                <Heading className="hero-title" id={isActive ? 'hero-title' : undefined}>{campaign.title}</Heading>
+                {campaign.description && <p id={isActive ? 'hero-description' : undefined}>{campaign.description}</p>}
+                {campaign.benefits && <p className="hero-benefits" id={isActive ? 'hero-benefits' : undefined}>{campaign.benefits}</p>}
+                {campaign.offer && <p className="hero-offer" id={isActive ? 'hero-offer' : undefined}>{campaign.offer}</p>}
+              </div>
+              <a className="primary" id={isActive ? 'hero-action' : undefined} href={index === 0 ? catalogHref : campaign.href}>{campaign.action}</a>
+            </div>
+          );
+        })}
       </div>
       <div className="hero-options" aria-label="Выбрать предложение">
         {slides.map(({ key, label }, index) => (
