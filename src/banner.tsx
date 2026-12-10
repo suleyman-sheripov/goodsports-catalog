@@ -35,7 +35,7 @@ export function HomeBanner({ slides, catalogHref }: { slides: BannerSlide[]; cat
     if (!root) return;
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.intersectionRatio >= 0.35), { threshold: 0.35 });
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const onMotion = () => { if (motion.matches) setAutoplay(false); };
+    const onMotion = () => { setAutoplay(!motion.matches); };
     const onVisibility = () => setPageVisible(!document.hidden);
     observer.observe(root);
     motion.addEventListener('change', onMotion);
@@ -91,10 +91,6 @@ export function HomeBanner({ slides, catalogHref }: { slides: BannerSlide[]; cat
             </button>
           ))}
         </div>
-        <button type="button" className="hero-playback" aria-label={autoplay ? 'Приостановить автопоказ' : 'Включить автопоказ'}
-          aria-controls="hero-banner" onClick={() => setAutoplay(value => !value)}>
-          <span className={autoplay ? 'hero-pause-icon' : 'hero-play-icon'} aria-hidden="true" />
-        </button>
       </div>}
     </div>
   );

@@ -7,7 +7,7 @@ test('loads the home page and changes each campaign with its own image and actio
   await expect(slides).toHaveCount(4);
   await page.evaluate(() => document.fonts.ready);
   const initialHeight = await banner.evaluate(element => element.getBoundingClientRect().height);
-  expect(initialHeight).toBeLessThan(testInfo.project.name === 'desktop' ? 270 : 420);
+  expect(initialHeight).toBeLessThan(testInfo.project.name === 'desktop' ? 325 : 465);
   for (const [index, title, image] of [
     [0, 'Играй в своём', 'football'],
     [1, 'Футзалки', 'futsal'],
@@ -25,7 +25,7 @@ test('loads the home page and changes each campaign with its own image and actio
   await expect(page.locator('.product-row .card')).toHaveCount(13);
 });
 
-test('advances to the next campaign automatically and keeps the selected one when paused', async ({ page }) => {
+test('advances to the next campaign automatically and keeps a manually selected campaign while focused', async ({ page }) => {
   await page.clock.install();
   await page.goto('./');
   const heading = page.getByRole('heading', { level: 1 });
@@ -33,10 +33,10 @@ test('advances to the next campaign automatically and keeps the selected one whe
   await expect(page.locator('.hero-progress-fill')).toHaveCount(1);
   await page.clock.fastForward(6500);
   await expect(heading).toHaveText('Футзалки');
-  await page.getByRole('button', { name: 'Приостановить автопоказ' }).click();
-  await expect(page.getByRole('button', { name: 'Включить автопоказ' })).toBeVisible();
+  await page.locator('.hero-options button').nth(3).focus();
+  await page.keyboard.press('Enter');
   await page.clock.fastForward(13000);
-  await expect(heading).toHaveText('Футзалки');
+  await expect(heading).toHaveText('Экипировка команд под ключ');
 });
 
 test('opens the catalog from the header and sorts a category', async ({ page }, testInfo) => {

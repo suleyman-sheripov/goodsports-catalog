@@ -548,12 +548,9 @@ export function startStorefront() {
     const coverageHTML = '<section class="home-coverage"><div class="section-head"><h2>Подберите бутсы по покрытию</h2></div><div class="coverage-grid">' +
       coverage.map(([code, label, key]) => '<a href="' + safe(route({ category: key, sole: code })) + '"><strong>' + code + '</strong><span>' + label + '</span></a>').join('') + '</div></section>';
     const promo = '<section class="home-promo" aria-label="Подборки GoodSports"></section>';
-    const facts = '<div class="home-facts" role="group" aria-labelledby="home-fulfillment"><h2 id="home-fulfillment">Как получить заказ</h2>' +
-      '<a href="' + base + '/info/dostavka-i-oplata">' + icon('truck') + '<span><strong>Доставка по Беларуси</strong><small>Сроки, стоимость и оплата</small></span></a>' +
-      '<a href="' + base + '/contacts">' + icon('store') + '<span><strong>Самовывоз в Минске</strong><small>Адреса и часы работы</small></span></a></div>';
     const brands = '<section class="home-brands"><div class="section-head"><h2>Бренды</h2><a href="?section=brands">Все бренды</a></div>' +
       '<div class="brand-grid">' + ['KELME', 'FN'].map(name => '<a class="category-chip" href="' + safe(route({ brand: name })) + '">' + name + '</a>').join('') + '</div></section>';
-    main.innerHTML = heroHtml + '<div class="shell home-sections">' + facts + quick +
+    main.innerHTML = heroHtml + '<div class="shell home-sections">' + quick +
       homeRow('Новинки', store.home.new, 'Новинка', sectionRoute('new')) + coverageHTML + promo +
       '<section class="team-offer"><div><h2>Экипировка команд под ключ</h2><p>Оптовые цены для команд от 30 ед.</p></div>' +
       '<a class="primary" href="' + base + '/contacts">Командам</a><a class="team-dealer" href="' + base + '/partner">Дилерам</a></section>' +
@@ -564,8 +561,8 @@ export function startStorefront() {
           '"><img src="' + safe(tile.image) + '" alt="" loading="lazy" width="78" height="66"><div><strong>' +
           safe(tile.label) + '</strong><span>' + safe(tile.detail) + '</span></div></a>').join('') + '</article>').join('') +
       '</div></section><div class="home-info"><div><a href="' + base + '/info/dostavka-i-oplata">Оплата</a><p>Наличными, картой или безналичным расчётом</p></div>' +
-      '<div><a href="' + base + '/info/dostavka-i-oplata">Доставка</a><p>Курьером и самовывоз</p></div>' +
-      '<div><a href="' + base + '/contacts">Наши магазины</a><p>Адреса и время работы</p></div></div></div>';
+      '<div><a href="' + base + '/info/dostavka-i-oplata">Доставка по Беларуси</a><p>Курьером · Сроки и стоимость</p></div>' +
+      '<div><a href="' + base + '/contacts">Самовывоз в Минске</a><p>Адреса магазинов и часы работы</p></div></div></div>';
 
     mountHomeBanner(main.querySelector('.hero'), { slides, catalogHref: sectionRoute('all') });
     mountPromoBanners(main.querySelector('.home-promo'), { slides: slides.slice(1, 3) });

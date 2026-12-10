@@ -282,8 +282,8 @@ body:has(dialog[open]){overflow:hidden}
   --ember: #bf4a13;
 }
 :focus-visible { outline-color: #58742c; }
-.primary { background: linear-gradient(115deg, var(--ember), #ac3e10); color: white; min-height: 44px; padding-inline: 18px; }
-.primary:hover { background: #9c330c; }
+.primary { background: #202720; color: white; min-height: 44px; padding-inline: 18px; }
+.primary:hover { background: #364333; }
 .catalog-trigger { background: #30302e; color: white; font-weight: 600; }
 .catalog-trigger:hover, .catalog-trigger[aria-expanded=true] { background: #42423f; }
 .account a:hover, .utility a:hover, .utility summary:hover { color: var(--ink); text-decoration: underline; }
@@ -300,12 +300,12 @@ body:has(dialog[open]){overflow:hidden}
 
 .hero { margin-top: 16px; }
 .hero-banner, .promo-banner { position: relative; isolation: isolate; overflow: hidden; border-radius: 12px; background: #1b1c19; color: white; }
-.hero-banner { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; min-height: clamp(210px, 16.7vw, 244px); }
+.hero-banner { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; min-height: clamp(280px, 23vw, 310px); }
 .hero-banner img, .promo-banner img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 69% 50%; }
 .hero-banner img { animation: hero-reveal .38s ease-out; }
 .hero-banner::before, .promo-banner::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #111315f5 0%, #111315cb 33%, #11131553 57%, transparent 76%); }
 /* The tallest copy sets the height of the shared grid cell. */
-.hero-copy { grid-area: 1 / 1; display: grid; justify-items: start; gap: 6px; width: min(57%, 590px); padding: 14px clamp(18px,3vw,42px); overflow-wrap: anywhere; }
+.hero-copy { grid-area: 1 / 1; display: grid; justify-items: start; gap: 6px; width: min(57%, 590px); padding: 24px clamp(24px,3.8vw,54px); overflow-wrap: anywhere; }
 .hero-copy[inert] { visibility: hidden; }
 .hero-title { font: 700 clamp(28px,3.4vw,47px)/1.08 "Exo 2", Inter, sans-serif; letter-spacing: -.025em; }
 .hero-copy:is([data-banner=dealers],[data-banner=teams]) .hero-title { font-size: clamp(24px,2.7vw,38px); }
@@ -316,23 +316,23 @@ body:has(dialog[open]){overflow:hidden}
 .hero-copy .hero-offer { font-weight: 700; }
 .hero-copy .primary { margin-top: 3px; padding-inline: 18px; border-radius: 6px; }
 .hero-controls, .hero-options { display: flex; align-items: center; }
-.hero-controls { justify-content: center; }
-.hero-options button, .hero-playback { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: transparent; border: 0; border-radius: 8px; }
-.hero-options button:hover, .hero-playback:hover { background: var(--soft); }
-.hero-progress { width: 14px; height: 4px; background: #b6b8b2; border-radius: 5px; overflow: hidden; transition: width .22s ease-out; }
-.hero-options [aria-pressed=true] .hero-progress { width: 30px; background: var(--ink); }
-.hero-options [aria-pressed=true] .hero-progress:has(.hero-progress-fill) { background: #c9cac4; }
-.hero-progress-fill { display: block; width: 100%; height: 100%; background: var(--ink); transform-origin: left; animation: hero-progress var(--slide-duration) linear both; }
-.hero-playback { color: var(--muted); }
-.hero-pause-icon { width: 9px; height: 12px; border-inline: 2px solid currentColor; }
-.hero-play-icon { width: 0; height: 0; border-block: 5px solid transparent; border-left: 8px solid currentColor; }
+.hero-carousel { position: relative; }
+.hero-controls { position: absolute; right: 12px; bottom: 10px; }
+.hero-options { padding-inline: 5px; background: #14201dd9; border-radius: 30px; }
+.hero-options button { display: grid; place-items: center; width: 29px; height: 30px; padding: 0; background: transparent; border: 0; border-radius: 50%; }
+.hero-progress { width: 5px; height: 5px; background: #ffffff9e; border-radius: 5px; overflow: hidden; transition: width .22s ease-out; }
+.hero-options [aria-pressed=true] .hero-progress { width: 21px; background: white; }
+.hero-options [aria-pressed=true] .hero-progress:has(.hero-progress-fill) { background: #ffffff52; }
+.hero-progress-fill { display: block; width: 100%; height: 100%; background: white; transform-origin: left; animation: hero-progress var(--slide-duration) linear both; }
+.hero-copy .primary, .team-offer .primary { background: #f3f5eb; color: #19221f; }
+.hero-copy .primary:hover, .team-offer .primary:hover { background: #dee8d3; }
 @keyframes hero-reveal { from { opacity: .42; } to { opacity: 1; } }
 @keyframes hero-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) {
   .hero-banner img, .hero-progress-fill { animation: none; }
   .hero-progress { transition: none; }
 }
-.home-sections { padding-top: 11px; }
+.home-sections { padding-top: 26px; }
 .home-sections section+section { margin-top: 44px; }
 .section-head h2, .team-offer h2 { font: 700 clamp(22px,2.4vw,36px)/1.14 "Exo 2", Inter, sans-serif; letter-spacing: -.025em; }
 .section-head a { flex-shrink: 0; font-size: 14px; text-underline-offset: 3px; }
@@ -424,19 +424,20 @@ body:has(dialog[open]){overflow:hidden}
   .browse-items { gap: 10px; }
   .browse-item { min-height: 42px; }
   .hero { margin-top: 12px; }
-  .hero-banner { gap: 10px; min-height: 0; overflow: visible; background: transparent; color: var(--ink); }
+  .hero-controls { top: 10px; bottom: auto; right: 10px; }
+  .hero-banner { align-items: start; min-height: 0; background: #19221f; }
   .hero-banner::before { display: none; }
-  .hero-banner img { grid-area: 1 / 1; position: static; z-index: auto; height: auto; aspect-ratio: 2 / 1; max-height: 228px; border-radius: 8px; }
+  .hero-banner img { position: relative; grid-area: 1 / 1; height: clamp(150px, 43vw, 220px); object-position: 70% center; mask-image: linear-gradient(black 66%, transparent); }
   .promo-banner::before { background: linear-gradient(90deg,#121410f5 0%,#121410c9 46%,#12141035 78%,transparent); }
   .promo-banner img { object-position: 73% 50%; }
-  .hero-copy { grid-area: 2 / 1; display: flex; flex-direction: column; align-items: flex-start; align-self: stretch; width: 100%; padding: 0; gap: 5px; }
-  .hero-title { font-size: clamp(25px,7vw,34px); }
-  .hero-copy:is([data-banner=dealers],[data-banner=teams]) .hero-title { font-size: clamp(22px,6.2vw,29px); }
-  .hero-copy p { color: var(--ink); font-size: 13px; }
-  .hero-eyebrow { color: var(--muted); font-size: 11px; }
-  .hero-copy .hero-benefits { font-size: 12px; }
-  .hero-copy .primary { margin-top: auto; padding-inline: 16px; }
-  .home-sections { padding-top: 8px; }
+  .hero-copy { grid-area: 2 / 1; width: 100%; align-self: center; padding: 4px clamp(16px,5vw,28px) 20px; gap: 8px; }
+  .hero-title { font-size: clamp(29px,7.8vw,38px); text-wrap: balance; }
+  .hero-copy:is([data-banner=dealers],[data-banner=teams]) .hero-title { font-size: clamp(25px,6.8vw,33px); }
+  .hero-copy p { font-size: 13px; }
+  .hero-eyebrow { font-size: 11px; }
+  .hero-copy .hero-benefits { font-size: 12px; line-height: 1.45; color: #e3e7e2; }
+  .hero-copy .primary { margin-top: 3px; }
+  .home-sections { padding-top: 22px; }
   .home-sections section+section { margin-top: 30px; }
   .section-head { gap: 8px; margin-bottom: 11px; }
   .section-head a { font-size: 12px; }
@@ -469,12 +470,6 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media (prefers-reduced-motion: reduce) { .card-image img { transition: none; } }
 
-.home-facts { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr); align-items: center; gap: 12px 18px; margin-bottom: 24px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; background: linear-gradient(115deg, #f8f6f1, #fcfcfa 68%); }
-.home-facts h2 { font-size: 15px; }
-.home-facts a { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 44px; font-size: 13px; }
-.home-facts a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
-.home-facts svg { width: 22px; height: 22px; flex: none; color: #656d51; }
-.home-facts small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
 .home-promo { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
 .promo-banner { min-height: clamp(135px,17vw,205px); display: flex; align-items: center; }
 .promo-copy { display: grid; gap: 6px; padding: 14px clamp(12px,2vw,24px); max-width: 76%; font-size: 14px; }
@@ -537,11 +532,6 @@ body:has(dialog[open]){overflow:hidden}
   .filter-controls { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: end; gap: 8px; }
   .filter-controls label { display: grid; gap: 5px; font-size: 13px; min-width: 0; }
   .filter-controls select { min-width: 0; min-height: 44px; margin: 0; padding-inline: 8px; }
-  .home-facts { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px 10px; padding: 10px 12px; margin-bottom: 18px; }
-  .home-facts h2 { grid-column: 1 / -1; }
-  .home-facts a { font-size: 12px; gap: 6px; }
-  .home-facts small { font-size: 11px; line-height: 1.25; }
-  .home-facts svg { width: 18px; height: 18px; }
   .home-promo { grid-template-columns: 1fr; gap: 8px; }
   .promo-banner { min-height: 118px; }
   .promo-copy { font-size: 12px; }
@@ -588,4 +578,14 @@ body:has(dialog[open]){overflow:hidden}
   .header-top { flex-wrap: wrap; gap: 5px 16px; padding-block: 5px; }
   .browse-items { overflow-x: auto; scrollbar-width: thin; }
   .browse-item { flex: none; }
+}
+
+.coverage-grid a, .category-chip, .catalog-tab, .audience button, .pill, .store-link {
+  border: 0;
+  background-color: var(--soft);
+}
+.coverage-grid a:hover, .store-link:hover { background-color: #e9ede4; }
+.card-badge, .favorite, .home-group, .sport-tile, .list-group, .kids-version { border: 0; }
+@media (max-width: 760px) {
+  .home-info { grid-template-columns: 1fr; gap: 16px; }
 }
