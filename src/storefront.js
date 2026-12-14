@@ -204,7 +204,8 @@ export function startStorefront() {
       price: priceFor(product),
       favorites: favoriteStore,
       category: categoryContext,
-      photos: [...new Set([product.image, ...(detail.photos || [])])].filter(Boolean),
+      // The store gallery already starts with the full-resolution cover.
+      photos: detail.photos?.length ? [...new Set(detail.photos)] : [product.image],
       variants: (detail.variants || []).map(variant => ({
         sku: variant.sku,
         href: productHref(variant.sku),

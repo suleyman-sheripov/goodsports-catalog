@@ -152,7 +152,7 @@ export function ProductPage({ product, price, favorites, category, photos, varia
         <div className="product-gallery tw:min-w-0">
           <div className="product-media tw:relative">
             <a className="product-photo" href={photos[activePhoto]} aria-label="Открыть фотографию товара">
-              <img id="product-photo" src={photos[activePhoto]} alt={product.title} fetchPriority="high" />
+              <img id="product-photo" src={activePhoto === 0 ? product.image : photos[activePhoto]} alt={product.title} fetchPriority="high" />
             </a>
             {isNew && <span className="product-tag">Новинка</span>}
             <FavoriteButton className="product-save" product={product} favorites={favorites} />
@@ -161,7 +161,7 @@ export function ProductPage({ product, price, favorites, category, photos, varia
           {photos.length > 1 && <div className="product-thumbs tw:flex tw:flex-wrap" aria-label="Фотографии товара">
             {photos.map((photo, index) => (
               <button key={photo} type="button" aria-label={`Фото ${index + 1}`} aria-pressed={index === activePhoto} onClick={() => setActivePhoto(index)}>
-                <img src={photo} alt="" loading="lazy" />
+                <img src={index === 0 ? product.image : photo} alt="" loading="lazy" />
               </button>
             ))}
           </div>}

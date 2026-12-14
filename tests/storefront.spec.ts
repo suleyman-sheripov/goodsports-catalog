@@ -302,3 +302,32 @@ test('the header, campaigns, product rows and footer share the storefront grid',
     else expect(grid.controls).toBe(0);
   }
 });
+
+test('category shortcuts have complete rows and the product gallery has one cover', async ({page}, testInfo) => {
+  const mobile = testInfo.project.name === 'mobile';
+  await page.goto('./');
+  await page.locator('.quick-grid a').first().waitFor();
+  for (const width of mobile ? [320, 390, 600] : [768, 999, 1000, 1161, 1440]) {
+    await page.setViewportSize({width,height:844});
+    const rows = await page.evaluate(async () => {
+      await document.fonts.ready;
+      const counts: Record<string,number> = {};
+      for (const el of document.querySelectorAll('.quick-grid a')) {
+        const top = String(Math.round(el.getBoundingClientRect().top));
+        counts[top] = (counts[top] || 0) + 1;
+      }
+      return Object.values(counts);
+    });
+    expect(rows).toEqual(mobile ? [3,3] : width < 1000 ? [6] : [2,2,2]);
+  }
+  await page.goto('?product=FN4191001-000-WOM');
+  await expect(page.locator('.product-photo')).toHaveAttribute('href', /^https:\/\/goodsports.by\//);
+  await expect(page.locator('.product-thumbs button')).toHaveCount(10);
+  const gallery = await page.evaluate(() => {
+    const rect = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
+    const image = rect('.product-photo'), save = rect('.product-save'), share = rect('.product-share');
+    return [image.height, [save,share].every(r=>r.left>=image.left && r.right<=image.right && r.top>=image.top && r.bottom<=image.bottom)];
+  });
+  expect(gallery[1]).toBe(true);
+  if (mobile) expect(gallery[0]).toBeLessThanOrEqual(844 * 0.56 + 1);
+});
