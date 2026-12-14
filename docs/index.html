@@ -14,7 +14,7 @@
   <meta name="description" content="Спортивная форма, обувь и экипировка GOODSPORTS. Каталог для взрослых и детей.">
   <title>GOODSPORTS.BY — спортивная форма, обувь и экипировка</title>
   <noscript><style>.storefront-loading{display:none}</style></noscript>
-  <script type="module" crossorigin src="/goodsports-catalog/assets/index-CmxQECIq.js"></script>
+  <script type="module" crossorigin src="/goodsports-catalog/assets/index-Ds49laFm.js"></script>
   <link rel="stylesheet" crossorigin href="/goodsports-catalog/assets/index-DFNWwwe7.css">
 </head>
 <body>
@@ -83,6 +83,21 @@
   </dialog>
 
   <dialog id="catalog-dialog" class="catalog-dialog tree-picker" aria-labelledby="catalog-title">
+    <div class="catalog-frame desktop-catalog-frame" hidden>
+      <nav class="catalog-rail" aria-label="Разделы каталога">
+        <div class="catalog-rail-head"><strong>Каталог</strong></div>
+        <div id="catalog-tabs" class="catalog-tabs"></div>
+        <div class="catalog-quick"><a href="?section=all">Все товары</a><a href="?section=new">Новинки</a></div>
+      </nav>
+      <div class="catalog-pane">
+        <div class="catalog-head">
+          <div class="pane-title"><h2 id="desktop-catalog-title" tabindex="-1"></h2></div>
+          <div id="catalog-audience" class="audience"></div>
+          <button class="icon-button close-catalog" data-close-menu aria-label="Закрыть каталог"><span data-icon="close"></span></button>
+        </div>
+        <div id="desktop-catalog-content" class="catalog-content"></div>
+      </div>
+    </div>
     <div class="tree-picker-frame">
       <div class="tree-picker-head">
         <button class="tree-back" id="catalog-back" type="button" aria-label="Назад" hidden><span data-icon="chevron-left"></span><span>Назад</span></button>

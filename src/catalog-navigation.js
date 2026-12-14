@@ -4,18 +4,18 @@ export { tree };
 export const treeSections = new Map(tree.map(section => [section.id, section]));
 export const treeGroups = new Map(tree.flatMap(section => section.groups.map(group => [group.id, { section, group }])));
 export const mapUrl = 'https://suleyman-goodsports-catalog-map.kilus.chatgpt.site/';
-export const sectionHref = section => '?catalog-section=' + encodeURIComponent(section.id);
-export const groupHref = group => '?catalog-group=' + encodeURIComponent(group.id);
+export const sectionHref = (section, audience = '') => '?catalog-section=' + encodeURIComponent(section.id) + (audience ? '&audience=' + encodeURIComponent(audience) : '');
+export const groupHref = (group, audience = '') => '?catalog-group=' + encodeURIComponent(group.id) + (audience ? '&audience=' + encodeURIComponent(audience) : '');
 export function leafKey(leaf, store) {
   if (store.categories[leaf.key]) return leaf.key;
   const baseKey = leaf.key.replace(/\/detskie$/, '');
   return store.categories[baseKey] ? baseKey : '';
 }
 export function leafAudience(section) { return section.id === 'kids' ? 'kids' : section.id === 'adults' ? 'adults' : ''; }
-export function leafHref(section, group, leaf, store) {
+export function leafHref(section, group, leaf, store, selectedAudience = '') {
   if (!leaf.url) return '';
   const key = leafKey(leaf, store);
-  const audience = leafAudience(section);
+  const audience = selectedAudience || leafAudience(section);
   const hasProducts = key && store.categories[key].products?.some(sku => {
     const tags = store.products[sku]?.audience || [];
     return !audience || !tags.length || (audience === 'adults' ? tags.includes('men') || tags.includes('women') : tags.includes(audience));
@@ -25,8 +25,8 @@ export function leafHref(section, group, leaf, store) {
   if (!hasProducts) return leaf.url;
   return '?' + new URLSearchParams({ category: key, from: section.id, ...(audience ? { audience } : {}), 'catalog-path': group.id + ':' + group.leaves.indexOf(leaf) });
 }
-export function leafMarkup(section, group, leaf, store, safe) {
-  const href = leafHref(section, group, leaf, store);
+export function leafMarkup(section, group, leaf, store, safe, selectedAudience = '') {
+  const href = leafHref(section, group, leaf, store, selectedAudience);
   return href ? '<a class="tree-leaf" data-store-url="' + safe(leaf.url) + '" href="' + safe(href) + '">' + safe(leaf.name) + '</a>' :
     '<span class="tree-leaf tree-unavailable" aria-disabled="true">' + safe(leaf.name) + '<small>Пока недоступно</small></span>';
 }
@@ -111,7 +111,93 @@ export function initCatalogNavigation({ store, safe, icon, header, dialog, mobil
   scrim.addEventListener('pointerdown',e=>e.preventDefault());
   scrim.addEventListener('click',()=>closeBrowse(true));
   document.addEventListener('pointerdown',e=>{if(active&&e.target!==scrim&&!browseNav.contains(e.target))closeBrowse();});
-  // The same picker works with the desktop Catalog button and on narrow screens.
+  // Restore the former desktop rail-and-columns menu, while using the approved
+  // tree as the only source of section, group and category names and URLs.
+  const desktopFrame = dialog.querySelector('.desktop-catalog-frame');
+  const mobileFrame = dialog.querySelector('.tree-picker-frame');
+  const desktopTabs = dialog.querySelector('#catalog-tabs');
+  const desktopTitle = dialog.querySelector('#desktop-catalog-title');
+  const desktopContent = dialog.querySelector('#desktop-catalog-content');
+  const desktopFilters = dialog.querySelector('#catalog-audience');
+  const sectionIcons = { adults:'users', kids:'kids', sports:'trophy', clothing:'shirt', shoes:'shoe', accessories:'bag', inventory:'cones', balls:'ball', fitness:'dumbbell', outdoor:'mountain', recovery:'activity' };
+  let desktopSection = treeSections.get(current) || tree[0];
+  let desktopAudience = desktopSection.id === 'adults' && ['women','men'].includes(query.get('audience')) ? query.get('audience') : '';
+  let desktopHoverTimer;
+  desktopTabs.innerHTML = tree.map(s=>'<button class="catalog-tab" type="button" data-desktop-section="'+s.id+'" aria-controls="desktop-catalog-content" aria-pressed="false">'+icon(sectionIcons[s.id])+'<span>'+safe(s.name)+'</span></button>').join('');
+  function desktopFeature(s) {
+    const key=({adults:'futbolnaia-forma',kids:'futbolnaia-forma/detskaya',shoes:'futzalki',clothing:'sportivnye-kostiumy',sports:'basketbolnaia-forma',balls:'miach-dlia-futbola'})[s.id];
+    if(!key)return '';
+    const tile=store.blocks.flatMap(b=>b.tiles).find(t=>t.url==='https://goodsports.by/'+key);
+    const g=s.groups.find(g=>g.leaves.some(l=>l.key===key));
+    const leaf=g?.leaves.find(l=>l.key===key);
+    if(!tile||!leaf)return '';
+    const href=leafHref(s,g,leaf,store,desktopAudience);
+    return href?'<a class="menu-feature" href="'+safe(href)+'"><img src="'+safe(tile.image)+'" alt="" width="270" height="135"><span>'+safe(tile.label)+'</span></a>':'';
+  }
+  function renderDesktop(s=desktopSection) {
+    if(s!==desktopSection) desktopAudience='';
+    desktopSection=s;
+    desktopTitle.textContent=s.name;
+    desktopTabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.desktopSection===s.id)));
+    desktopFilters.innerHTML=s.id==='adults'?[['','Все'],['women','Женщинам'],['men','Мужчинам']].map(([value,label])=>'<button type="button" data-desktop-audience="'+value+'" aria-pressed="'+String(desktopAudience===value)+'">'+label+'</button>').join(''):'';
+    const columns=[[],[],[]], weight=[0,0,0];
+    s.groups.forEach((g,index)=>{
+      const i=index<3?index:weight.indexOf(Math.min(...weight));
+      const links=g.leaves.slice(0,7).map(l=>leafMarkup(s,g,l,store,safe,desktopAudience).replace('class="tree-leaf','class="catalog-link tree-leaf')).join('');
+      columns[i].push('<section class="catalog-group"><div class="group-heading"><h3>'+safe(g.name)+'</h3><a class="group-all" href="'+safe(groupHref(g,desktopAudience))+'" aria-label="Смотреть все: '+safe(g.name)+'">Смотреть все</a></div>'+links+'</section>');
+      weight[i]+=Math.min(g.leaves.length,7)+2;
+    });
+    const feature=desktopFeature(s);
+    if(feature)columns[weight.indexOf(Math.min(...weight))].push(feature);
+    desktopContent.innerHTML='<div class="catalog-columns">'+columns.map(items=>'<div class="catalog-column">'+items.join('')+'</div>').join('')+'</div><div class="end-link"><a class="store-link" href="'+safe(sectionHref(s,desktopAudience))+'">Весь раздел</a> <a class="tree-map-link" href="'+mapUrl+'">Полная карта каталога</a></div>';
+    desktopContent.scrollTop=0;
+  }
+  function openDesktop(event, initialSection) {
+    if(dialog.open){dialog.close();return;}
+    closeBrowse();
+    trigger=event?.currentTarget||desktopTrigger;
+    if(initialSection)desktopSection=initialSection;
+    if(desktopSection.id!=='adults')desktopAudience='';
+    header.removeAttribute('data-scroll-hidden');
+    dialog.classList.remove('tree-picker');
+    desktopFrame.hidden=false;mobileFrame.hidden=true;
+    dialog.setAttribute('aria-labelledby','desktop-catalog-title');
+    if(header.getBoundingClientRect().bottom<header.offsetHeight/2)window.scrollTo(0,0);
+    dialog.style.setProperty('--dialog-top',Math.max(0,header.getBoundingClientRect().bottom)+'px');
+    desktopTrigger.setAttribute('aria-expanded','true');
+    desktopTrigger.querySelector('[data-icon]').innerHTML=icon('close');
+    renderDesktop();
+    dialog.showModal();
+    desktopTabs.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+  }
+  desktopTabs.addEventListener('click',e=>{
+    const button=e.target.closest('[data-desktop-section]');
+    if(button){clearTimeout(desktopHoverTimer);renderDesktop(treeSections.get(button.dataset.desktopSection));}
+  });
+  desktopTabs.addEventListener('pointerover',e=>{
+    const button=e.target.closest('[data-desktop-section]');
+    if(e.pointerType!=='mouse'||!button||button.contains(e.relatedTarget))return;
+    clearTimeout(desktopHoverTimer);
+    desktopHoverTimer=setTimeout(()=>{if(dialog.open&&!mobile.matches)renderDesktop(treeSections.get(button.dataset.desktopSection));},140);
+  });
+  desktopTabs.addEventListener('pointerleave',()=>clearTimeout(desktopHoverTimer));
+  desktopTabs.addEventListener('keydown',e=>{
+    const button=e.target.closest('[data-desktop-section]');
+    if(!button||!['ArrowUp','ArrowDown','Home','End'].includes(e.key))return;
+    e.preventDefault();
+    clearTimeout(desktopHoverTimer);
+    const i=tree.findIndex(s=>s.id===button.dataset.desktopSection);
+    const next=e.key==='Home'?0:e.key==='End'?tree.length-1:(i+(e.key==='ArrowDown'?1:-1)+tree.length)%tree.length;
+    renderDesktop(tree[next]);desktopTabs.children[next].focus();
+  });
+  desktopFilters.addEventListener('click',e=>{
+    const button=e.target.closest('[data-desktop-audience]');
+    if(!button)return;
+    desktopAudience=button.dataset.desktopAudience;
+    renderDesktop();
+    desktopFilters.querySelector('[aria-pressed="true"]')?.focus();
+  });
+  // Illustrated, sequential picker for mobile only.
   const positionKey=()=>group?.id||section?.id||'root';
   const remember=()=>positions.set(positionKey(),content.scrollTop);
   const quick='<nav class="tree-quick" aria-label="Другие подборки"><a href="?section=all">Все товары</a><a href="?section=new">Новинки</a><a href="?section=adults&amp;audience=women">Женщинам</a><a href="?section=adults&amp;audience=men">Мужчинам</a><a href="?section=brands">Бренды</a><a href="?section=premium">Премиум</a><a href="?section=style">Стиль</a></nav>';
@@ -137,9 +223,13 @@ export function initCatalogNavigation({ store, safe, icon, header, dialog, mobil
     }
   }
   function openPicker(event, initialSection=null){
+    if(!mobile.matches){openDesktop(event,initialSection);return;}
     if(dialog.open){dialog.close();return;}
     closeBrowse();
-    trigger=event?.currentTarget|| (mobile.matches?mobileTrigger:desktopTrigger);
+    trigger=event?.currentTarget||mobileTrigger;
+    dialog.classList.add('tree-picker');
+    desktopFrame.hidden=true;mobileFrame.hidden=false;
+    dialog.setAttribute('aria-labelledby','catalog-title');
     section=initialSection;group=null;positions.clear();restoreIndex='';
     header.removeAttribute('data-scroll-hidden');
     dialog.style.setProperty('--tree-top',(mobile.matches ? header.offsetHeight : Math.max(0, header.getBoundingClientRect().bottom))+'px');
@@ -147,11 +237,9 @@ export function initCatalogNavigation({ store, safe, icon, header, dialog, mobil
     previousCurrent=document.querySelector('.mobile-nav [aria-current]');
     if(previousCurrent && previousCurrent!==mobileTrigger)previousCurrent.removeAttribute('aria-current');
     mobileTrigger.setAttribute('aria-current','true');
-    if(mobile.matches){
-      // Non-modal so header search and bottom navigation stay reachable.
-      dialog.show();
-      main.inert=true;footer.inert=true;
-    }else { if(header.getBoundingClientRect().bottom < 50) { window.scrollTo(0,0); dialog.style.setProperty('--dialog-top',header.offsetHeight+'px'); } else dialog.style.setProperty('--dialog-top',Math.max(0,header.getBoundingClientRect().bottom)+'px'); dialog.showModal(); }
+    // Non-modal so header search and bottom navigation stay reachable.
+    dialog.show();
+    main.inert=true;footer.inert=true;
     renderPicker();
   }
   desktopTrigger.addEventListener('click',openPicker);
@@ -168,13 +256,18 @@ export function initCatalogNavigation({ store, safe, icon, header, dialog, mobil
   back.addEventListener('click',()=>{
     remember();restoreIndex=group?.id||section?.id||'';if(group)group=null;else section=null;renderPicker();
   });
-  dialog.querySelector('[data-close-menu]').addEventListener('click',()=>dialog.close());
+  dialog.querySelectorAll('[data-close-menu]').forEach(button=>button.addEventListener('click',()=>dialog.close()));
   dialog.addEventListener('click',e=>{if(e.target===dialog&&!mobile.matches)dialog.close();});
   dialog.addEventListener('close',()=>{
+    clearTimeout(desktopHoverTimer);
     main.inert=false;footer.inert=false;
+    desktopTrigger.querySelector('[data-icon]').innerHTML=icon('menu');
     desktopTrigger.setAttribute('aria-expanded','false');mobileTrigger.setAttribute('aria-expanded','false');
-    mobileTrigger.removeAttribute('aria-current');
-    if(previousCurrent)previousCurrent.setAttribute('aria-current', previousCurrent===mobileTrigger?'true':'page');
+    if(!mobileFrame.hidden){
+      mobileTrigger.removeAttribute('aria-current');
+      if(previousCurrent)previousCurrent.setAttribute('aria-current', previousCurrent===mobileTrigger?'true':'page');
+      previousCurrent=null;
+    }
     trigger?.focus({preventScroll:true});
   });
   document.addEventListener('keydown',e=>{
@@ -190,6 +283,7 @@ export function initCatalogNavigation({ store, safe, icon, header, dialog, mobil
     if (!saved || (!e.persisted && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward')) return;
     const {gsCatalogReturn, ...rest} = history.state;
     history.replaceState(rest,'');
+    if(!mobile.matches){if(!dialog.open)openDesktop(null,treeSections.get(saved.section)||null);return;}
     if(!dialog.open)openPicker(null,treeSections.get(saved.section)||null);
     section=treeSections.get(saved.section)||null;
     group=treeGroups.get(saved.group)?.group||null;

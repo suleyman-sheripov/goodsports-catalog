@@ -435,14 +435,15 @@ export function startStorefront() {
     bindList(ids);
   }
 
-  function renderTreeLanding(section, group) {
+  function renderTreeLanding(section, group, selectedAudience = '') {
+    const audience = section.id === 'adults' && ['women','men'].includes(selectedAudience) ? selectedAudience : '';
     const groups = group ? [group] : section.groups;
     const keys = groups.flatMap(g => g.leaves.filter(l => l.url).map(l => leafKey(l, store))).filter(Boolean);
-    const ids = idsFor(keys, leafAudience(section));
+    const ids = idsFor(keys, audience || leafAudience(section));
     const title = group?.name || section.name;
-    const crumbs = [['Каталог', '?menu=all'], [section.name, group ? sectionHref(section) : '']];
+    const crumbs = [['Каталог', '?menu=all'], [section.name, group ? sectionHref(section, audience) : '']];
     if (group) crumbs.push([group.name, '']);
-    const menu = groups.map(g => '<section class="tree-landing-group"><h2>' + safe(g.name) + '</h2><div class="tree-landing-leaves">' + g.leaves.map(l => leafMarkup(section, g, l, store, safe)).join('') + '</div>' + (group ? '' : '<a class="tree-all" href="' + safe(groupHref(g)) + '">Смотреть все</a>') + '</section>').join('');
+    const menu = groups.map(g => '<section class="tree-landing-group"><h2>' + safe(g.name) + '</h2><div class="tree-landing-leaves">' + g.leaves.map(l => leafMarkup(section, g, l, store, safe, audience)).join('') + '</div>' + (group ? '' : '<a class="tree-all" href="' + safe(groupHref(g, audience)) + '">Смотреть все</a>') + '</section>').join('');
     page(title, crumbs, '<div class="tree-landing-grid">' + menu + '</div>' + (ids.length ? '<h2 class="list-heading">Подборка товаров</h2>' + listProducts(ids) : '') + '<a class="tree-map-link" href="' + mapUrl + '">Полная карта каталога</a>');
     bindList(ids);
   }
@@ -532,8 +533,8 @@ export function startStorefront() {
     const path = findPath(query.get('catalog-path'));
     renderCategory(category, audience, query.get('from'), path && leafKey(path.leaf, store) === category && path.leaf.url ? path : null);
   }
-  else if (treeGroups.has(query.get('catalog-group'))) { const entry = treeGroups.get(query.get('catalog-group')); renderTreeLanding(entry.section, entry.group); }
-  else if (treeSections.has(query.get('catalog-section'))) renderTreeLanding(treeSections.get(query.get('catalog-section')));
+  else if (treeGroups.has(query.get('catalog-group'))) { const entry = treeGroups.get(query.get('catalog-group')); renderTreeLanding(entry.section, entry.group, audience); }
+  else if (treeSections.has(query.get('catalog-section'))) renderTreeLanding(treeSections.get(query.get('catalog-section')), undefined, audience);
   else if (group && treeGroups.has(group.group.id) && !['women','men'].includes(audience)) { const entry = treeGroups.get(group.group.id); renderTreeLanding(entry.section, entry.group); }
   else if (group) renderGroup(group.group, group.tab, audience || group.tab.audience);
   else if (query.has('brand')) renderBrands(query.get('brand'));

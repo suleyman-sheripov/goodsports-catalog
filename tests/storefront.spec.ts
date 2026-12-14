@@ -198,3 +198,32 @@ test('opens category, product, browser back and direct group routes', async ({ p
   await page.reload();
   await expect(page.getByRole('heading',{level:1})).toHaveText('Одежда');
 });
+
+test('desktop Catalog restores the sidebar menu; illustrated cards stay mobile-only', async ({ page }, testInfo) => {
+  await page.goto('./');
+  const dialog=page.locator('#catalog-dialog');
+  if(testInfo.project.name==='mobile'){
+    await page.locator('[data-mobile-catalog]').click();
+    await expect(dialog.locator('.tree-section-card')).toHaveCount(11);
+    await expect(dialog.locator('.desktop-catalog-frame')).toBeHidden();
+    await dialog.locator('[data-select-section="shoes"]').click();
+    await expect(dialog.locator('.tree-group-row').first()).toBeVisible();
+    return;
+  }
+  await page.locator('#catalog-trigger').click();
+  await expect(dialog.locator('.desktop-catalog-frame')).toBeVisible();
+  await expect(dialog.locator('.tree-picker-frame')).toBeHidden();
+  await expect(dialog.locator('.catalog-tab')).toHaveCount(11);
+  await expect(dialog.locator('.catalog-column')).toHaveCount(3);
+  await expect(dialog.locator('#desktop-catalog-title')).toHaveText('Взрослым');
+  await dialog.locator('[data-desktop-audience="women"]').click();
+  await expect(dialog.locator('.catalog-link[href*="audience=women"]').first()).toBeVisible();
+  await dialog.locator('[data-desktop-section="shoes"]').hover();
+  await expect(dialog.locator('#desktop-catalog-title')).toHaveText('Обувь');
+  await expect(dialog.locator('.catalog-link').first()).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(page.locator('#catalog-trigger')).toBeFocused();
+  await page.locator('[data-tree-section="shoes"]').hover();
+  await expect(page.locator('#browse-panel')).toBeVisible();
+});
