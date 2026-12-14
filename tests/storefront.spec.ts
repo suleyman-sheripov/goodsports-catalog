@@ -61,7 +61,8 @@ test('opens the catalog from the header and sorts a category', async ({ page }, 
     await expect(scrim).toHaveCSS('opacity', '1');
     await expect(category).toHaveAttribute('aria-expanded', 'true');
     await expect(page.locator('.browse-items svg')).toHaveCount(0);
-    await expect(page.locator('.browse-footer a')).toContainText('Смотреть все');
+    await expect(panel.getByRole('link', {name: /Смотреть все/})).toHaveCount(1);
+    await expect(panel.locator('.browse-heading .tree-all')).toContainText('Смотреть все');
     await panel.locator('.browse-links a').first().hover();
     await expect(scrim).toBeVisible();
     await scrim.click({ position: { x: 4, y: page.viewportSize()!.height - 12 } });
@@ -378,4 +379,39 @@ test('group shortcuts expand, collapse and navigate, and model fit filters survi
   await expect(products).toHaveCount(11);
   await page.locator('[data-fit=""]').click();
   await expect(products).toHaveCount(16);
+});
+
+test('home previews, shoe filters, logo destinations and support', async ({page},testInfo) => {
+  await page.goto('./');
+  const previews = page.locator('[data-home-row]');
+  for (const row of await previews.all()) {
+    await expect(row.locator('.card:visible')).toHaveCount(testInfo.project.name === 'mobile' ? 4 : 5);
+    expect(await row.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+  }
+  const stories = page.locator('.home-promo .story');
+  await expect(stories).toHaveCount(3);
+  await expect(stories.first().locator('a')).toHaveAttribute('href','?category=futzalki');
+  await expect(stories.nth(1).locator('a')).toHaveAttribute('href','https://goodsports.by/info/dileram');
+  await expect(stories.last().locator('a')).toHaveText(['Командам','Дилерам']);
+  await expect(page.locator('.site-footer .customer-help a')).toHaveCount(3);
+  await expect(page.getByRole('heading',{name:'Покупателям'})).toHaveCount(1);
+  await expect(page.locator('.brand-marks img')).toHaveCount(6);
+  await expect(page.locator('.equipment-group')).toHaveCount(6);
+  for (const group of await page.locator('.equipment-group').all()) {
+    await group.locator('summary').click();
+    await expect(group.locator('.equipment-all')).toBeVisible();
+    await group.locator('summary').click();
+  }
+  const links = await page.locator('.brand-marks a, [data-pitch], .section-head a:is([href="?section=new"],[href="?section=hits"])').evaluateAll(nodes =>
+    nodes.map(el => el.getAttribute('href')!));
+  expect(links).toHaveLength(12);
+  for (const link of links) {
+    await page.goto(link, {waitUntil:'domcontentloaded'});
+    const items = page.locator('.product-grid .card');
+    await expect(items.first()).toBeVisible();
+    const params = new URLSearchParams(link);
+    if (params.has('brand')) await expect(items.first().locator('.card-brand')).toHaveText(params.get('brand')!);
+    if (params.has('sole')) await expect(page.locator('.page-description')).toContainText('Подошва ' + params.get('sole'));
+    if (params.has('section')) await expect(items).toHaveCount(params.get('section') === 'new' ? 8 : 5);
+  }
 });

@@ -99,15 +99,19 @@ export function HomeBanner({ slides, catalogHref }: { slides: BannerSlide[]; cat
   );
 }
 
-export function PromoBanners({ slides }: { slides: BannerSlide[] }) {
-  return slides.map(slide => (
-    <a key={slide.key} className="promo-banner" data-banner={slide.key} href={slide.href}>
-      <picture className="campaign-photo"><source media="(max-width: 760px)" srcSet={bannerImage(slide, true)} /><img src={bannerImage(slide)} alt="" width={1440} height={480} loading="lazy" /></picture>
-      <span className="promo-copy tw:min-w-0">
-        <strong>{slide.title}</strong>
-        <span>{slide.offer || slide.description}</span>
-        <span className="promo-action">{slide.action}</span>
-      </span>
-    </a>
-  ));
+export function PromoBanners({ slides, storeUrl }: { slides: BannerSlide[]; storeUrl: string }) {
+  return slides.map(slide => {
+    const team = slide.key === 'teams';
+    return (
+      <article key={slide.key} className="story" data-banner={slide.key}>
+        <img src={bannerImage(slide, true)} alt="" width={720} height={720} loading="lazy" />
+        <h2>{slide.title}</h2>
+        <p>{team ? 'Оптовые цены для команд от 30 ед.' : slide.offer || slide.description}</p>
+        <div>
+          <a href={team ? storeUrl + '/contacts' : slide.href}>{team ? 'Командам' : slide.action}</a>
+          {team && <a href={storeUrl + '/partner'}>Дилерам</a>}
+        </div>
+      </article>
+    );
+  });
 }
