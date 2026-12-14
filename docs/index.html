@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <link rel="icon" href="./media/mobileLogo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=17">
+  <link rel="stylesheet" href="./style.css?v=18">
   <script src="./store-data.js" defer></script>
   <script src="./catalog.js" defer></script>
   <script src="./product-details.js" defer></script>
@@ -14,7 +14,7 @@
   <meta name="description" content="Спортивная форма, обувь и экипировка GOODSPORTS. Каталог для взрослых и детей.">
   <title>GOODSPORTS.BY — спортивная форма, обувь и экипировка</title>
   <noscript><style>.storefront-loading{display:none}</style></noscript>
-  <script type="module" crossorigin src="/goodsports-catalog/assets/index-D30aHxnp.js"></script>
+  <script type="module" crossorigin src="/goodsports-catalog/assets/index-CmxQECIq.js"></script>
   <link rel="stylesheet" crossorigin href="/goodsports-catalog/assets/index-DFNWwwe7.css">
 </head>
 <body>
@@ -82,23 +82,14 @@
     <a class="shop-phone" href="tel:+375257977777">+375 (25) 797-77-77</a>
   </dialog>
 
-  <dialog id="catalog-dialog" class="catalog-dialog" aria-labelledby="catalog-title">
-    <div class="catalog-frame">
-      <nav class="catalog-rail" aria-label="Разделы каталога">
-        <div class="catalog-rail-head"><strong>Каталог</strong><button class="icon-button mobile-close" data-close-menu aria-label="Закрыть каталог"><span data-icon="close"></span></button></div>
-        <div id="catalog-tabs" class="catalog-tabs"></div>
-        <div class="catalog-quick">
-          <a href="?section=all">Все товары</a><a href="?section=new">Новинки</a>
-        </div>
-      </nav>
-      <div class="catalog-pane">
-        <div class="catalog-head">
-          <div class="pane-title"><button class="icon-button mobile-back" id="catalog-back" aria-label="К разделам каталога"><span data-icon="chevron-left"></span></button><h2 id="catalog-title" tabindex="-1"></h2></div>
-          <div id="catalog-audience" class="audience"></div>
-          <button class="icon-button close-catalog" data-close-menu aria-label="Закрыть каталог"><span data-icon="close"></span></button>
-        </div>
-        <div id="catalog-content" class="catalog-content"></div>
+  <dialog id="catalog-dialog" class="catalog-dialog tree-picker" aria-labelledby="catalog-title">
+    <div class="tree-picker-frame">
+      <div class="tree-picker-head">
+        <button class="tree-back" id="catalog-back" type="button" aria-label="Назад" hidden><span data-icon="chevron-left"></span><span>Назад</span></button>
+        <div class="tree-picker-heading"><p id="tree-path" hidden></p><h2 id="catalog-title" tabindex="-1">Каталог</h2></div>
+        <button class="icon-button tree-close" type="button" data-close-menu aria-label="Закрыть каталог"><span data-icon="close"></span></button>
       </div>
+      <div id="catalog-content" class="tree-picker-content"></div>
     </div>
   </dialog>
 

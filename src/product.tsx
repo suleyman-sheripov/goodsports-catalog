@@ -112,9 +112,9 @@ export function ProductPage({ product, price, favorites, category, photos, varia
       <div key={`${name}-${index}`}><dt>{name}</dt><dd>{value}</dd></div>
     ))}</dl>,
   }];
+  detailTabs.push({ id: 'delivery', label: 'Оплата и доставка', content: <ProductReceipt href={deliveryHref} /> });
   if (description) detailTabs.push({ id: 'description', label: 'Описание', content: <p>{description}</p> });
   detailTabs.push(
-    { id: 'delivery', label: 'Оплата и доставка', content: <ProductReceipt href={deliveryHref} /> },
     { id: 'warranty', label: 'Гарантия и возврат', content: <p><a href={warrantyHref}>Условия гарантии и возврата</a></p> },
   );
   if (reviews) detailTabs.push({ id: 'reviews', label: reviews, content: <p><a href={`${product.url}#pdp-tab-reviews`}>Читать отзывы в магазине</a></p> });
@@ -166,7 +166,7 @@ export function ProductPage({ product, price, favorites, category, photos, varia
           </div>}
         </div>
         <div className="product-intro">
-          {rating && <div className="product-rating">{reviews ? <a href="#product-information" onClick={() =>  { setDetailTab('reviews'); const row = document.querySelector<HTMLDetailsElement>('#mobile-reviews'); if (row) row.open = true; }}>
+          {rating && <div className="product-rating">{reviews ? <a href="#product-information" onClick={() =>  { setDetailTab('reviews'); const row = document.querySelector<HTMLDetailsElement>('#product-reviews'); if (row) row.open = true; }}>
             <span aria-hidden="true">★</span> {rating} · {reviews}</a> : <span>Оценка {rating}</span>}</div>}
           <h1>{product.title}</h1><div className="product-meta"><strong>{product.brand}</strong><span>Арт. {product.sku}</span></div>
           <div className="product-price">{price}</div>
@@ -215,13 +215,6 @@ export function ProductPage({ product, price, favorites, category, photos, varia
         </div>
         {detailTabs.map(({ id, content }) => <div key={id} className="product-detail-panel" role="tabpanel" id={`product-${id}`}
           aria-labelledby={`product-tab-${id}`} hidden={detailTab !== id} tabIndex={0}>{content}</div>)}
-      </div>
-      <div className="mobile-detail-rows">
-        {detailTabs.filter(tab => tab.id !== 'delivery').map(tab => (
-          <details key={tab.id} id={`mobile-${tab.id}`} open={tab.id === 'reviews' && location.hash === '#product-reviews' || undefined}>
-            <summary>{tab.label}</summary><div className="product-detail-panel">{tab.content}</div>
-          </details>
-        ))}
       </div>
       {children}
       <div className="product-bottom"><strong>{price}</strong><PurchaseLink href={product.url} /></div>

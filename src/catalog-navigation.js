@@ -1,0 +1,200 @@
+// Approved catalog, shared by the header, the mobile picker and landing pages.
+import tree from './catalog-tree.json';
+export { tree };
+export const treeSections = new Map(tree.map(section => [section.id, section]));
+export const treeGroups = new Map(tree.flatMap(section => section.groups.map(group => [group.id, { section, group }])));
+export const mapUrl = 'https://suleyman-goodsports-catalog-map.kilus.chatgpt.site/';
+export const sectionHref = section => '?catalog-section=' + encodeURIComponent(section.id);
+export const groupHref = group => '?catalog-group=' + encodeURIComponent(group.id);
+export function leafKey(leaf, store) {
+  if (store.categories[leaf.key]) return leaf.key;
+  const baseKey = leaf.key.replace(/\/detskie$/, '');
+  return store.categories[baseKey] ? baseKey : '';
+}
+export function leafAudience(section) { return section.id === 'kids' ? 'kids' : section.id === 'adults' ? 'adults' : ''; }
+export function leafHref(section, group, leaf, store) {
+  if (!leaf.url) return '';
+  const key = leafKey(leaf, store);
+  const audience = leafAudience(section);
+  const hasProducts = key && store.categories[key].products?.some(sku => {
+    const tags = store.products[sku]?.audience || [];
+    return !audience || !tags.length || (audience === 'adults' ? tags.includes('men') || tags.includes('women') : tags.includes(audience));
+  });
+  // Keep real product cards where a matching local assortment exists, otherwise
+  // go straight to the verified destination rather than showing an empty list.
+  if (!hasProducts) return leaf.url;
+  return '?' + new URLSearchParams({ category: key, from: section.id, ...(audience ? { audience } : {}), 'catalog-path': group.id + ':' + group.leaves.indexOf(leaf) });
+}
+export function leafMarkup(section, group, leaf, store, safe) {
+  const href = leafHref(section, group, leaf, store);
+  return href ? '<a class="tree-leaf" data-store-url="' + safe(leaf.url) + '" href="' + safe(href) + '">' + safe(leaf.name) + '</a>' :
+    '<span class="tree-leaf tree-unavailable" aria-disabled="true">' + safe(leaf.name) + '<small>Пока недоступно</small></span>';
+}
+export function findPath(value) {
+  const [groupId, index] = (value || '').split(':');
+  const entry = treeGroups.get(groupId);
+  const leaf = entry?.group.leaves[Number(index)];
+  return leaf ? { ...entry, leaf } : null;
+}
+export function initCatalogNavigation({ store, safe, icon, header, dialog, mobile, query }) {
+  const desktopTrigger = document.querySelector('#catalog-trigger');
+  const mobileTrigger = document.querySelector('[data-mobile-catalog]');
+  const browseNav = document.querySelector('#browse-nav');
+  const strip = document.querySelector('#browse-items');
+  const panel = document.querySelector('#browse-panel');
+  const scrim = document.querySelector('#browse-scrim');
+  const title = dialog.querySelector('#catalog-title');
+  const back = dialog.querySelector('#catalog-back');
+  const content = dialog.querySelector('#catalog-content');
+  const shopTrigger = document.querySelector('#shop-trigger');
+  const main = document.querySelector('#main');
+  const footer = document.querySelector('.site-footer');
+  let active = null, hoverTimer, closeTimer, trigger, section = null, group = null;
+  const positions = new Map();
+  let restoreIndex = '', previousCurrent = null;
+  const current = findPath(query.get('catalog-path'))?.section.id || treeGroups.get(query.get('catalog-group'))?.section.id || query.get('catalog-section') || query.get('from') || query.get('section');
+  const all = (obj, href) => '<a class="tree-all" href="' + safe(href) + '">Смотреть все <span class="tree-sr">— ' + safe(obj.name) + '</span></a>';
+  const groupLinks = (s, g) => '<section class="tree-group"><h3><a href="' + safe(groupHref(g)) + '">' + safe(g.name) + '</a></h3><div class="browse-links">' + g.leaves.map(l => leafMarkup(s,g,l,store,safe)).join('') + '</div>' + all(g, groupHref(g)) + '</section>';
+  function syncBrowse() {
+    strip.querySelectorAll('button').forEach(b => {
+      const selected = b.dataset.treeSection === active?.id;
+      b.setAttribute('aria-expanded', String(selected));
+      b.parentElement.classList.toggle('is-open', selected);
+    });
+  }
+  function closeBrowse(restore = false) {
+    clearTimeout(hoverTimer); clearTimeout(closeTimer);
+    if (!active) return;
+    const button = strip.querySelector('[data-tree-section="' + active.id + '"]');
+    active = null; panel.hidden = true; syncBrowse();
+    if (restore) button?.focus({preventScroll:true});
+  }
+  function openBrowse(s) {
+    clearTimeout(hoverTimer); clearTimeout(closeTimer);
+    if (!s || dialog.open || mobile.matches || active === s) return;
+    active = s;
+    panel.innerHTML = '<div class="browse-panel-inner"><div class="browse-heading"><h2>' + safe(s.name) + '</h2>' + all(s,sectionHref(s)) + '<button type="button" class="icon-button" data-browse-close aria-label="Закрыть раздел">' + icon('close') + '</button></div><div class="tree-desktop-grid">' + s.groups.map(g=>groupLinks(s,g)).join('') + '</div><div class="browse-footer">' + all(s,sectionHref(s)) + '</div></div>';
+    panel.style.setProperty('--browse-bottom',Math.max(browseNav.getBoundingClientRect().bottom,0)+'px');
+    panel.hidden = false; panel.scrollTop = 0; syncBrowse();
+  }
+  strip.innerHTML = tree.map(s=>'<li class="browse-item"><button type="button" data-tree-section="'+s.id+'" aria-expanded="false" aria-controls="browse-panel"'+(current===s.id?' aria-current="true"':'')+'>'+safe(s.name)+'</button></li>').join('');
+  const from = el => treeSections.get(el?.closest?.('[data-tree-section]')?.dataset.treeSection);
+  strip.addEventListener('pointerover', e => {
+    if(e.pointerType!=='mouse'||!from(e.target)||e.target.closest('button')?.contains(e.relatedTarget))return;
+    clearTimeout(hoverTimer); clearTimeout(closeTimer);
+    hoverTimer=setTimeout(()=>openBrowse(from(e.target)),80);
+  });
+  strip.addEventListener('pointerleave',()=>clearTimeout(hoverTimer));
+  browseNav.addEventListener('pointerenter',()=>clearTimeout(closeTimer));
+  browseNav.addEventListener('pointerleave',e=>{
+    if(e.pointerType==='mouse'&&!panel.contains(document.activeElement))closeTimer=setTimeout(()=>closeBrowse(),180);
+  });
+  browseNav.addEventListener('click',e=>{
+    if(e.target.closest('[data-browse-close]')){closeBrowse(true);return;}
+    const s=from(e.target); if(!s)return;
+    openBrowse(s);
+    if(e.detail===0)panel.querySelector('.tree-leaf[href], .tree-all')?.focus();
+  });
+  browseNav.addEventListener('keydown',e=>{
+    const s=from(e.target);
+    if(s&&(e.key==='ArrowLeft'||e.key==='ArrowRight'||e.key==='Home'||e.key==='End')){
+      e.preventDefault();
+      let i=tree.indexOf(s); i=e.key==='Home'?0:e.key==='End'?tree.length-1:(i+(e.key==='ArrowRight'?1:-1)+tree.length)%tree.length;
+      strip.children[i].firstElementChild.focus(); if(active)openBrowse(tree[i]);
+    } else if(s&&e.key==='ArrowDown'){
+      e.preventDefault();openBrowse(s);panel.querySelector('.tree-leaf[href], .tree-all')?.focus();
+    } else if(s&&active===s&&e.key==='Tab'&&!e.shiftKey){
+      e.preventDefault();panel.querySelector('.tree-leaf[href], .tree-all')?.focus();
+    }
+  });
+  browseNav.addEventListener('focusout',e=>{if(e.relatedTarget&&!browseNav.contains(e.relatedTarget))closeBrowse();});
+  scrim.addEventListener('pointerdown',e=>e.preventDefault());
+  scrim.addEventListener('click',()=>closeBrowse(true));
+  document.addEventListener('pointerdown',e=>{if(active&&e.target!==scrim&&!browseNav.contains(e.target))closeBrowse();});
+  // The same picker works with the desktop Catalog button and on narrow screens.
+  const positionKey=()=>group?.id||section?.id||'root';
+  const remember=()=>positions.set(positionKey(),content.scrollTop);
+  const quick='<nav class="tree-quick" aria-label="Другие подборки"><a href="?section=all">Все товары</a><a href="?section=new">Новинки</a><a href="?section=adults&amp;audience=women">Женщинам</a><a href="?section=adults&amp;audience=men">Мужчинам</a><a href="?section=brands">Бренды</a><a href="?section=premium">Премиум</a><a href="?section=style">Стиль</a></nav>';
+  function renderPicker(focus = true) {
+    const label=group?.name||section?.name||'Каталог';
+    title.textContent=label;back.hidden=!section;
+    const crumb=dialog.querySelector('#tree-path');
+    crumb.textContent=group?section.name:section?'Каталог':'';
+    crumb.hidden=!section;
+    if(!section){
+      content.innerHTML='<div class="tree-sections">'+tree.map(s=>'<button class="tree-section-card" data-select-section="'+s.id+'" type="button"><img src="media/guide/'+s.id+'.webp" alt="" width="88" height="88"><span>'+safe(s.name)+'</span></button>').join('')+'</div>'+quick+'<a class="tree-map-link" href="'+mapUrl+'">Полная карта каталога</a>';
+    } else if(!group) {
+      content.innerHTML='<div class="tree-section-intro">'+all(section,sectionHref(section))+'</div><div class="tree-group-list">'+section.groups.map(g=>'<button data-select-group="'+g.id+'" class="tree-group-row" type="button"><span>'+safe(g.name)+'</span><small>'+g.leaves.length+'</small>'+icon('chevron-right')+'</button>').join('')+'</div>';
+    } else {
+      content.innerHTML='<div class="tree-section-intro">'+all(group,groupHref(group))+'</div><div class="tree-leaf-list">'+group.leaves.map(l=>leafMarkup(section,group,l,store,safe)).join('')+'</div>';
+    }
+    content.scrollTop=positions.get(positionKey())||0;
+    if(focus){
+      if(restoreIndex){
+        const previous=content.querySelector('[data-select-section="'+restoreIndex+'"],[data-select-group="'+restoreIndex+'"]');
+        previous?.focus({preventScroll:true});restoreIndex='';
+      } else title.focus({preventScroll:true});
+    }
+  }
+  function openPicker(event, initialSection=null){
+    if(dialog.open){dialog.close();return;}
+    closeBrowse();
+    trigger=event?.currentTarget|| (mobile.matches?mobileTrigger:desktopTrigger);
+    section=initialSection;group=null;positions.clear();restoreIndex='';
+    header.removeAttribute('data-scroll-hidden');
+    dialog.style.setProperty('--tree-top',(mobile.matches ? header.offsetHeight : Math.max(0, header.getBoundingClientRect().bottom))+'px');
+    desktopTrigger.setAttribute('aria-expanded','true');mobileTrigger.setAttribute('aria-expanded','true');
+    previousCurrent=document.querySelector('.mobile-nav [aria-current]');
+    if(previousCurrent && previousCurrent!==mobileTrigger)previousCurrent.removeAttribute('aria-current');
+    mobileTrigger.setAttribute('aria-current','true');
+    if(mobile.matches){
+      // Non-modal so header search and bottom navigation stay reachable.
+      dialog.show();
+      main.inert=true;footer.inert=true;
+    }else { if(header.getBoundingClientRect().bottom < 50) { window.scrollTo(0,0); dialog.style.setProperty('--dialog-top',header.offsetHeight+'px'); } else dialog.style.setProperty('--dialog-top',Math.max(0,header.getBoundingClientRect().bottom)+'px'); dialog.showModal(); }
+    renderPicker();
+  }
+  desktopTrigger.addEventListener('click',openPicker);
+  mobileTrigger.addEventListener('click',openPicker);
+  content.addEventListener('click',e=>{
+    const s=e.target.closest('[data-select-section]'),g=e.target.closest('[data-select-group]');
+    if(s){remember();section=treeSections.get(s.dataset.selectSection);group=null;renderPicker();}
+    else if(g){remember();group=treeGroups.get(g.dataset.selectGroup).group;renderPicker();}
+    else if(e.target.closest('a')) {
+      remember();
+      history.replaceState({...history.state, gsCatalogReturn: { section:section?.id, group:group?.id, positions:[...positions] }},'');
+    }
+  });
+  back.addEventListener('click',()=>{
+    remember();restoreIndex=group?.id||section?.id||'';if(group)group=null;else section=null;renderPicker();
+  });
+  dialog.querySelector('[data-close-menu]').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',e=>{if(e.target===dialog&&!mobile.matches)dialog.close();});
+  dialog.addEventListener('close',()=>{
+    main.inert=false;footer.inert=false;
+    desktopTrigger.setAttribute('aria-expanded','false');mobileTrigger.setAttribute('aria-expanded','false');
+    mobileTrigger.removeAttribute('aria-current');
+    if(previousCurrent)previousCurrent.setAttribute('aria-current', previousCurrent===mobileTrigger?'true':'page');
+    trigger?.focus({preventScroll:true});
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Escape')return;
+    if(dialog.open){e.preventDefault();dialog.close();}
+    else if(active){e.preventDefault();closeBrowse(true);}
+  });
+  shopTrigger.addEventListener('click',()=>{if(dialog.open)dialog.close();});
+  mobile.addEventListener('change',()=>{closeBrowse();if(dialog.open)dialog.close();});
+  new ResizeObserver(()=>{if(dialog.open&&mobile.matches)dialog.style.setProperty('--tree-top',header.offsetHeight+'px');}).observe(header);
+  window.addEventListener('pageshow', e => {
+    const saved = history.state?.gsCatalogReturn;
+    if (!saved || (!e.persisted && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward')) return;
+    const {gsCatalogReturn, ...rest} = history.state;
+    history.replaceState(rest,'');
+    if(!dialog.open)openPicker(null,treeSections.get(saved.section)||null);
+    section=treeSections.get(saved.section)||null;
+    group=treeGroups.get(saved.group)?.group||null;
+    positions.clear(); saved.positions.forEach(([k,v])=>positions.set(k,v));
+    renderPicker(false);
+  });
+  if(query.has('menu'))openPicker(null,treeSections.get(query.get('menu'))||null);
+}

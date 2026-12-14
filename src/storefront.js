@@ -1,3 +1,4 @@
+import { tree, treeSections, treeGroups, sectionHref, groupHref, leafKey, leafAudience, leafMarkup, findPath, initCatalogNavigation, mapUrl } from './catalog-navigation';
 import { mountHomeBanner, mountPromoBanners, mountProductCards, mountProductPage, unmountProductCards } from './views';
 import { initMobileHeader } from './mobile-header';
 
@@ -13,8 +14,6 @@ export function startStorefront() {
   const { sports, collections } = window.GS_BROWSE;
   const header = document.querySelector('#header');
   const dialog = document.querySelector('#catalog-dialog');
-  const catalogContent = document.querySelector('#catalog-content');
-  const catalogTrigger = document.querySelector('#catalog-trigger');
   const mobileCatalogTrigger = document.querySelector('[data-mobile-catalog]');
   const mobile = window.matchMedia('(max-width: 760px)');
   const query = new URLSearchParams(location.search);
@@ -126,45 +125,6 @@ export function startStorefront() {
     return original.origin === base && Object.hasOwn(store.categories, key) ? categoryRoute(key) : url;
   }
 
-  let selectedTab = catalogById.get(query.get('from') || query.get('section')) || catalogById.get(groupById.get(query.get('group'))?.tab.id) || tabs[0];
-  let selectedAudience = cleanAudience(query.get('audience')) || selectedTab.audience || '';
-  const tabButtons = document.querySelector('#catalog-tabs');
-  tabButtons.innerHTML = tabs.map(tab => '<button class="catalog-tab" type="button" data-tab="' + tab.id +
-    '" aria-controls="catalog-content" aria-pressed="false">' + icon(tab.icon) + '<img class="catalog-art" src="media/guide/' + tab.id + '.webp" alt="" loading="lazy"><span>' + safe(tab.name) +
-    '</span></button>').join('');
-
-  function showCatalog(tab = selectedTab) {
-    if (tab !== selectedTab) selectedAudience = tab.audience || '';
-    selectedTab = tab;
-    const audience = selectedAudience;
-    document.querySelector('#catalog-title').textContent = tab.name;
-    document.querySelector('#catalog-audience').innerHTML = tab.id === 'adults'
-      ? ['adults','women','men'].map(context => '<button type="button" data-audience="' + context +
-        '" aria-pressed="' + (audience === context) + '">' + (context === 'adults' ? 'Все' : audiences[context]) + '</button>').join('') : '';
-    tabButtons.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.tab === tab.id)));
-
-    const feature = menuFeature(tab.id, audience);
-    let groups;
-    if (mobile.matches) {
-      groups = tab.groups.map(group => groupHTML(group, audience, tab.id, true)).join('') + feature;
-    } else {
-      // Balance the desktop columns without splitting a merchandise group.
-      const columns = [[], [], []];
-      const weight = [0, 0, 0];
-      tab.groups.forEach((group, index) => {
-        const column = index < 3 ? index : weight.indexOf(Math.min(...weight));
-        columns[column].push(groupHTML(group, audience, tab.id, true));
-        weight[column] += Math.min(group.items.length, 7) + 2;
-      });
-      if (feature) columns[weight.indexOf(Math.min(...weight))].push(feature);
-      groups = columns.map(column => '<div class="catalog-column">' + column.join('') + '</div>').join('');
-    }
-    catalogContent.innerHTML = '<div class="catalog-columns">' + groups +
-      '</div><div class="end-link"><a class="store-link" href="' + safe(sectionRoute(tab.id, audience)) +
-      '">Весь раздел</a></div>';
-    catalogContent.scrollTop = 0;
-  }
-
   function groupHTML(group, audience, tab, compact = false) {
     const path = groupRoute(group.id, audience);
     const cap = compact ? 7 : group.items.length;
@@ -175,44 +135,10 @@ export function startStorefront() {
       safe(group.title) + '">Смотреть все</a></div>' + links + '</section>';
   }
 
-  function menuFeature(tab, audience) {
-    const refs = {
-      adults: 'futbolnaia-forma', kids: 'futbolnaia-forma/detskaya', shoes: 'futzalki',
-      clothing: 'sportivnye-kostiumy', sports: 'basketbolnaia-forma', balls: 'miach-dlia-futbola',
-    };
-    const key = refs[tab];
-    const tile = store.blocks.flatMap(block => block.tiles).find(item => key && item.url === base + '/' + key);
-    if (!tile) return '';
-    return '<a class="menu-feature" href="' + safe(categoryRoute(key, audience, tab)) + '"><img src="' +
-      safe(tile.image) + '" alt="" width="270" height="135"><span>' + safe(tile.label) + '</span></a>';
-  }
-
-  function openCatalog() {
-    if (dialog.open) return;
-    closeBrowse();
-    if (!mobile.matches && header.getBoundingClientRect().bottom < header.offsetHeight / 2) window.scrollTo(0, 0);
-    catalogTrigger.querySelector('[data-icon]').innerHTML = icon('close');
-    catalogTrigger.setAttribute('aria-expanded', 'true');
-    mobileCatalogTrigger.setAttribute('aria-expanded', 'true');
-    dialog.style.setProperty('--dialog-top', Math.max(header.getBoundingClientRect().bottom, 0) + 'px');
-    dialog.dataset.stage = 'sections';
-    showCatalog();
-    dialog.showModal();
-    tabButtons.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
-  }
-
-  mobile.addEventListener('change', () => {
-    closeBrowse();
-    if (dialog.open) {
-      dialog.dataset.stage = 'sections';
-      showCatalog();
-      tabButtons.querySelector('[aria-pressed="true"]')?.focus();
-    }
-  });
-
   const shopMenu = document.querySelector('#shop-menu');
   const shopTrigger = document.querySelector('#shop-trigger');
   shopTrigger.addEventListener('click', () => {
+    if (dialog.open) dialog.close();
     shopMenu.showModal();
     shopTrigger.setAttribute('aria-expanded', 'true');
   });
@@ -220,237 +146,7 @@ export function startStorefront() {
   shopMenu.addEventListener('close', () => shopTrigger.setAttribute('aria-expanded', 'false'));
   mobile.addEventListener('change', () => { if (!mobile.matches && shopMenu.open) shopMenu.close(); });
 
-  catalogTrigger.addEventListener('click', openCatalog);
-  dialog.addEventListener('close', () => {
-    catalogTrigger.setAttribute('aria-expanded', 'false');
-    mobileCatalogTrigger.setAttribute('aria-expanded', 'false');
-    catalogTrigger.querySelector('[data-icon]').innerHTML = icon('menu');
-  });
-  document.querySelector('#catalog-back').addEventListener('click', () => {
-    dialog.dataset.stage = 'sections';
-    tabButtons.querySelector('[aria-pressed="true"]')?.focus();
-  });
-  dialog.addEventListener('click', event => {
-    if (event.target === dialog) {
-      dialog.close();
-      return;
-    }
-    const tabButton = event.target.closest('[data-tab]');
-    const filter = event.target.closest('[data-audience]');
-    if (tabButton) {
-      showCatalog(catalogById.get(tabButton.dataset.tab));
-      if (mobile.matches) {
-        dialog.dataset.stage = 'items';
-        document.querySelector('#catalog-title').focus({ preventScroll: true });
-      }
-    }
-    if (filter) {
-      selectedAudience = filter.dataset.audience;
-      showCatalog();
-      document.querySelector('[data-audience="' + selectedAudience + '"]').focus();
-    }
-    if (event.target.closest('[data-close-menu]')) dialog.close();
-  });
-  let hoverDelay;
-  tabButtons.addEventListener('pointerover', event => {
-    const button = event.target.closest('[data-tab]');
-    if (mobile.matches || event.pointerType !== 'mouse' || !button || button.contains(event.relatedTarget)) return;
-    clearTimeout(hoverDelay);
-    hoverDelay = setTimeout(() => {
-      if (dialog.open) showCatalog(catalogById.get(button.dataset.tab));
-    }, 140);
-  });
-  tabButtons.addEventListener('pointerleave', () => clearTimeout(hoverDelay));
-  tabButtons.addEventListener('keydown', event => {
-    if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
-    const index = tabs.findIndex(tab => tab.id === event.target.dataset.tab);
-    if (index < 0) return;
-    event.preventDefault();
-    const next = (index + (event.key === 'ArrowDown' ? 1 : -1) + tabs.length) % tabs.length;
-    tabButtons.children[next].focus();
-    if (!mobile.matches) showCatalog(tabs[next]);
-  });
-
-  const browseNav = document.querySelector('#browse-nav');
-  const browseItems = document.querySelector('#browse-items');
-  const browsePanel = document.querySelector('#browse-panel');
-  const browseScrim = document.querySelector('#browse-scrim');
   const primaryBrands = ['KELME', 'FN', 'Puma', 'Asics', 'Adidas', 'JOGEL'];
-  const equipmentBrands = ['Torres', 'Mikasa', 'Head', 'Indigo', 'STARFIT', 'SPEEDO'];
-  const mainLinks = [
-    { id: 'women', name: audiences.women, section: 'adults', audience: 'women' },
-    { id: 'men', name: audiences.men, section: 'adults', audience: 'men' },
-    { id: 'kids', name: audiences.kids, section: 'kids', audience: 'kids' },
-    { id: 'sports', name: 'Виды спорта', section: 'sports' },
-    { id: 'brands', name: 'Бренды', section: 'brands' },
-    ...collections.map(({ id, name }) => ({ id, name, section: id })),
-  ];
-  const featuredLinks = {
-    women: ['vetrovki', store.products['FN4191001-000-WOM'].image, 'Женские ветровки'],
-    men: ['futbolnaia-forma', 'media/1fd9fa83cb35b7.webp', 'Футбольная форма'],
-    kids: ['futbolnaia-forma/detskaya', 'media/bc942e2bbb49e0.webp', 'Детская футбольная форма'],
-    premium: ['pukhoviki', store.products['8261MF1014-000'].image, 'Зимняя одежда'],
-    style: ['sumki', 'media/browse-style.webp', 'Сумки на каждый день'],
-  };
-  const shortlist = {
-    women: {
-      1: ['futbolki', 'legginsy-losiny', 'sportivnye-kostiumy', 'shorty', 'bra'],
-      3: ['krossovki', 'krossovki/dlya-bega', 'futzalki', 'botinki', 'sandalii'],
-    },
-    men: {
-      1: ['sportivnye-kostiumy', 'futbolki', 'shorty', 'briuki', 'termobele'],
-      3: ['krossovki', 'futzalki', 'butsy', 'shipovki', 'krossovki/dlya-bega'],
-    },
-    kids: {
-      1: ['sportivnye-kostiumy', 'futbolki', 'shorty', 'termobele', 'khudi'],
-      3: ['krossovki', 'futzalki', 'shipovki', 'butsy', 'basketbolnye-krossovki'],
-    },
-  };
-  let activeBrowse = null;
-  let hoverTimer;
-  let closeTimer;
-
-  function browseHref(item) {
-    return sectionRoute(item.section, item.audience);
-  }
-
-  function browseLink(label, href) {
-    return '<a href="' + safe(href) + '">' + safe(label) + '</a>';
-  }
-
-  function browseColumn(title, links, href, more = 'Показать все') {
-    return '<div class="browse-column"><h3>' + safe(title) + '</h3><div class="browse-links">' + links.join('') +
-      '</div><a class="browse-more" href="' + safe(href) + '" aria-label="' + safe(more + ' — ' + title) + '">' + safe(more) + '</a></div>';
-  }
-
-  function browseContent(item) {
-    if (item.id === 'sports') {
-      const sportItems = (indices) => indices.map(index => {
-        const sport = sports[index];
-        return browseLink(sport.title, groupRoute(sport.id));
-      });
-      return [
-        browseColumn('Командные виды', sportItems([0,3,4,10,8]), browseHref(item)),
-        browseColumn('Индивидуальные виды', sportItems([1,5,6,7,11]), browseHref(item)),
-        browseColumn('Фитнес и активный отдых', sportItems([2,9,12]), browseHref(item)),
-      ].join('');
-    }
-    if (item.id === 'brands') {
-      const brandItems = (names) => names.map(name => browseLink(name, route({ brand: name })));
-      return [
-        browseColumn('Одежда и обувь', brandItems(primaryBrands), browseHref(item), 'Показать все бренды'),
-        browseColumn('Спортивный инвентарь', brandItems(equipmentBrands), browseHref(item), 'Показать все бренды'),
-      ].join('');
-    }
-    const tab = browseSections.get(item.section);
-    const order = item.audience ? [1,3,2,0,4] : [0,1,2];
-    return order.map(index => {
-      const group = tab.groups[index];
-      const keys = shortlist[item.id]?.[index] || group.items.slice(0, 5);
-      const links = keys.map(key => browseLink(categoryName(key), categoryRoute(key, item.audience, tab.id)));
-      return browseColumn(group.title, links, groupRoute(group.id, item.audience));
-    }).join('');
-  }
-
-  function featuredBrowse(item) {
-    const feature = featuredLinks[item.id];
-    if (!feature) return '';
-    const [key, image, caption] = feature;
-    return '<a class="browse-feature" href="' + safe(categoryRoute(key, item.audience, item.section)) + '"><img src="' +
-      safe(image) + '" alt="" width="270" height="130"><span>' + safe(caption) + '</span></a>';
-  }
-
-  function syncBrowse() {
-    browseItems.querySelectorAll('[data-browse]').forEach(li => {
-      const expanded = li.dataset.browse === activeBrowse?.id;
-      li.classList.toggle('is-open', expanded);
-      li.querySelector('button').setAttribute('aria-expanded', String(expanded));
-    });
-  }
-
-  function openBrowse(item) {
-    clearTimeout(closeTimer);
-    clearTimeout(hoverTimer);
-    if (!item || dialog.open || item === activeBrowse) return;
-    activeBrowse = item;
-    browsePanel.innerHTML = '<div class="browse-panel-inner"><div class="browse-heading"><h2>' + safe(item.name) +
-      '</h2><button type="button" class="icon-button" data-browse-close aria-label="Закрыть раздел">' + icon('close') +
-      '</button></div><div class="browse-columns">' + browseContent(item) + featuredBrowse(item) +
-      '</div><div class="browse-footer"><a class="store-link" href="' + safe(browseHref(item)) +
-      '">Показать все</a></div></div>';
-    browsePanel.style.setProperty('--browse-bottom', Math.max(browseNav.getBoundingClientRect().bottom, 0) + 'px');
-    browsePanel.hidden = false;
-    syncBrowse();
-  }
-
-  function closeBrowse(restoreFocus = false) {
-    clearTimeout(closeTimer);
-    clearTimeout(hoverTimer);
-    if (!activeBrowse) return;
-    const trigger = browseItems.querySelector('[data-browse="' + activeBrowse.id + '"] button');
-    activeBrowse = null;
-    browsePanel.hidden = true;
-    syncBrowse();
-    if (restoreFocus) trigger?.focus();
-  }
-
-  function initBrowse() {
-    const currentSection = query.get('section') || query.get('from') || groupById.get(query.get('group'))?.tab.id ||
-      (query.has('brand') ? 'brands' : '');
-    const currentAudience = cleanAudience(query.get('audience'));
-    browseItems.innerHTML = mainLinks.map(item => '<li class="browse-item" data-browse="' + item.id +
-      '"><button type="button" aria-expanded="false" aria-controls="browse-panel"' + (currentSection === item.section &&
-      (!item.audience || item.audience === (currentAudience || 'kids')) ? ' aria-current="true"' : '') + '>' +
-      safe(item.name) + '</button></li>').join('');
-    const getItem = element => mainLinks.find(item => item.id === element.closest('[data-browse]')?.dataset.browse);
-
-    browseItems.addEventListener('pointerover', event => {
-      const li = event.target.closest('[data-browse]');
-      if (event.pointerType !== 'mouse' || !li || li.contains(event.relatedTarget)) return;
-      clearTimeout(closeTimer);
-      clearTimeout(hoverTimer);
-      hoverTimer = setTimeout(() => openBrowse(getItem(li)), 90);
-    });
-    browseItems.addEventListener('pointerleave', () => clearTimeout(hoverTimer));
-    browseNav.addEventListener('pointerenter', () => clearTimeout(closeTimer));
-    browseNav.addEventListener('pointerleave', event => {
-      if (event.pointerType === 'mouse' && !browsePanel.contains(document.activeElement)) {
-        closeTimer = setTimeout(closeBrowse, 170);
-      }
-    });
-    browseNav.addEventListener('click', event => {
-      if (event.target.closest('[data-browse-close]')) {
-        closeBrowse(true);
-        return;
-      }
-      const item = getItem(event.target);
-      if (!item) return;
-      openBrowse(item);
-      if (event.detail === 0) browsePanel.querySelector('.browse-links a')?.focus();
-    });
-    browseNav.addEventListener('keydown', event => {
-      if (event.key === 'ArrowDown' && getItem(event.target)) {
-        event.preventDefault();
-        openBrowse(getItem(event.target));
-        browsePanel.querySelector('.browse-links a')?.focus();
-      } else if (event.key === 'Tab' && !event.shiftKey &&
-          event.target.matches('.browse-item.is-open button')) {
-        event.preventDefault();
-        browsePanel.querySelector('.browse-links a')?.focus();
-      }
-    });
-    browseNav.addEventListener('focusout', event => {
-      if (!browseNav.contains(event.relatedTarget)) closeBrowse();
-    });
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && activeBrowse) closeBrowse(browseNav.contains(document.activeElement));
-    });
-    browseScrim.addEventListener('pointerdown', event => event.preventDefault());
-    browseScrim.addEventListener('click', () => closeBrowse(browseNav.contains(document.activeElement)));
-    document.addEventListener('pointerdown', event => {
-      if (event.target !== browseScrim && !browseNav.contains(event.target)) closeBrowse();
-    });
-  }
 
   function priceFor(product) {
     if (product.price === null) return '';
@@ -459,7 +155,8 @@ export function startStorefront() {
   }
 
   function cardModel(product) {
-    return { product, href: route({ product: product.sku }), price: priceFor(product) };
+    const context = Object.fromEntries(['catalog-path','catalog-group','catalog-section'].filter(k=>query.has(k)).map(k=>[k,query.get(k)]));
+    return { product, href: route({ product: product.sku, ...context }), price: priceFor(product) };
   }
 
   const favoriteListeners = new Set();
@@ -488,6 +185,14 @@ export function startStorefront() {
     const product = store.products[sku];
     const detail = window.GS_PRODUCT_DETAILS?.[sku] || {};
     const category = Object.entries(store.categories).find(([, value]) => value.products?.includes(sku));
+    const approved = findPath(query.get('catalog-path'));
+    const approvedGroup = treeGroups.get(query.get('catalog-group'));
+    const approvedSection = treeSections.get(query.get('catalog-section'));
+    const categoryContext = approved && store.categories[leafKey(approved.leaf,store)]?.products?.includes(sku)
+      ? { href: route({ category: leafKey(approved.leaf,store), from: approved.section.id, audience: leafAudience(approved.section), 'catalog-path':query.get('catalog-path') }), label: approved.leaf.name }
+      : approvedGroup ? { href:groupHref(approvedGroup.group),label:approvedGroup.group.name }
+      : approvedSection ? {href:sectionHref(approvedSection),label:approvedSection.name}
+      : { href: category ? categoryRoute(category[0]) : sectionRoute('all'), label: category ? categoryName(category[0]) : 'Каталог' };
     const related = (category?.[1].products || []).filter(id => id !== sku).slice(0, 8);
     const complements = category?.[0] === 'vetrovki' ? ['briuki', 'futbolki', 'shapki', 'riukzaki', 'trenirovochnye-perchatki', 'krossovki'] : [];
     const productHref = id => store.products[id] ? route({ product: id }) : base + '/product/' + id;
@@ -497,7 +202,7 @@ export function startStorefront() {
       product,
       price: priceFor(product),
       favorites: favoriteStore,
-      category: { href: category ? categoryRoute(category[0]) : sectionRoute('all'), label: category ? categoryName(category[0]) : 'Каталог' },
+      category: categoryContext,
       photos: [...new Set([product.image, ...(detail.photos || [])])].filter(Boolean),
       variants: (detail.variants || []).map(variant => ({
         sku: variant.sku,
@@ -697,12 +402,13 @@ export function startStorefront() {
     bindList(ids);
   }
 
-  function renderCategory(key, audience, from) {
+  function renderCategory(key, audience, from, approvedPath) {
     const cat = store.categories[key];
-    const title = categoryName(key);
+    const title = approvedPath?.leaf.name || categoryName(key);
     const trail = [['Каталог', sectionRoute('all')]];
-    if (browseSections.has(from)) trail.push([sectionName(browseSections.get(from), audience), sectionRoute(from, audience)]);
-    if (audience && trail.at(-1)?.[0] !== audiences[audience]) trail.push([audiences[audience], '']);
+    if (approvedPath) { trail.push([approvedPath.section.name, sectionHref(approvedPath.section)], [approvedPath.group.name, groupHref(approvedPath.group)]); }
+    else if (browseSections.has(from)) trail.push([sectionName(browseSections.get(from), audience), sectionRoute(from, audience)]);
+    if (!approvedPath && audience && trail.at(-1)?.[0] !== audiences[audience]) trail.push([audiences[audience], '']);
     trail.push([title, '']);
     const sole = query.get('sole');
     const hasSole = /^(FG|AG|TF|IN)$/.test(sole || '');
@@ -712,7 +418,11 @@ export function startStorefront() {
       const type = window.GS_PRODUCT_DETAILS?.[sku]?.specs?.find(([name]) => name === 'Тип подошвы')?.[1];
       return new RegExp('\\b' + sole + '\\b', 'i').test(type || model.title);
     }) : candidates;
-    const nativeUrl = cat.variants?.[audience] || cat.url;
+    if (key === 'nakolenniki' && !ids.length) {
+      page(title, trail, '<div class="empty-state"><strong>Категория пока недоступна</strong><p>Когда появится рабочая страница, здесь будет доступен ассортимент.</p><a class="store-link" href="?menu=accessories">Вернуться в каталог</a></div>');
+      return;
+    }
+    const nativeUrl = approvedPath?.leaf.url || cat.variants?.[audience] || cat.url;
     const selection = ids.length ? listProducts(ids) + externalLink(nativeUrl, 'Весь ассортимент на GOODS­PORTS.BY') :
       '<div class="empty-state"><strong>Подборка для этого раздела пока недоступна</strong><p>' +
       (cat.unverified ? 'Проверьте раздел в действующем каталоге магазина.' : 'Товары и наличие можно проверить на сайте магазина.') +
@@ -722,6 +432,18 @@ export function startStorefront() {
     page(title, trail, (hasSole ? '<p class="page-description">Подошва ' + safe(sole) + ' · <a class="more-link" href="' +
       safe(categoryRoute(key, audience, from)) + '">Все варианты</a></p>' : '') + (rootTab ? '<div class="list-groups">' +
       rootTab.groups.map(group => groupHTML(group, audience, rootTab.id, true)).join('') + '</div>' : '') + selection);
+    bindList(ids);
+  }
+
+  function renderTreeLanding(section, group) {
+    const groups = group ? [group] : section.groups;
+    const keys = groups.flatMap(g => g.leaves.filter(l => l.url).map(l => leafKey(l, store))).filter(Boolean);
+    const ids = idsFor(keys, leafAudience(section));
+    const title = group?.name || section.name;
+    const crumbs = [['Каталог', '?menu=all'], [section.name, group ? sectionHref(section) : '']];
+    if (group) crumbs.push([group.name, '']);
+    const menu = groups.map(g => '<section class="tree-landing-group"><h2>' + safe(g.name) + '</h2><div class="tree-landing-leaves">' + g.leaves.map(l => leafMarkup(section, g, l, store, safe)).join('') + '</div>' + (group ? '' : '<a class="tree-all" href="' + safe(groupHref(g)) + '">Смотреть все</a>') + '</section>').join('');
+    page(title, crumbs, '<div class="tree-landing-grid">' + menu + '</div>' + (ids.length ? '<h2 class="list-heading">Подборка товаров</h2>' + listProducts(ids) : '') + '<a class="tree-map-link" href="' + mapUrl + '">Полная карта каталога</a>');
     bindList(ids);
   }
 
@@ -761,8 +483,8 @@ export function startStorefront() {
       id === 'new' ? store.home.new : [...new Set([...store.home.new, ...store.home.hits, ...Object.keys(store.products)])];
     const menu = selected ? '<div class="list-groups">' +
       selected.groups.map(group => groupHTML(group, audience, selected.id, true)).join('') + '</div>' :
-      id === 'new' ? '' : '<nav class="department-index" aria-label="Разделы каталога">' + tabs.map(tab => '<a href="' +
-        safe(sectionRoute(tab.id, tab.audience)) + '"><img src="media/guide/' + tab.id + '.webp" width="72" height="72" loading="lazy" alt=""><span>' + safe(tab.name) + '</span></a>').join('') + '</nav>';
+      id === 'new' ? '' : '<nav class="department-index" aria-label="Разделы каталога">' + tree.map(tab => '<a href="' +
+        safe(sectionHref(tab)) + '"><img src="media/guide/' + tab.id + '.webp" width="72" height="72" loading="lazy" alt=""><span>' + safe(tab.name) + '</span></a>').join('') + '</nav>';
     const description = id === 'premium' ? '<p class="page-description">Подборка моделей из верхнего ценового сегмента каталога.</p>' : '';
     page(title, [[title, '']], description + menu + (id === 'new' ? '' : '<h2 class="list-heading">Подборка товаров</h2>') + listProducts(ids) +
       externalLink(id === 'new' ? base + '/new' : selected?.landing ? store.categories[selected.landing].url : base + '/products',
@@ -796,9 +518,8 @@ export function startStorefront() {
   }
 
   iconsIn(document);
-  initBrowse();
+  initCatalogNavigation({ store, safe, icon, header, dialog, mobile, query });
   initMobileHeader(header, dialog, mobile);
-  mobileCatalogTrigger.addEventListener('click', openCatalog);
   const audience = cleanAudience(query.get('audience'));
   const category = query.get('category');
   const section = query.get('section');
@@ -807,9 +528,16 @@ export function startStorefront() {
   if (query.has('product')) renderProduct(query.get('product'));
   else if (searchText) renderSearch(searchText);
   else if (query.has('saved')) renderSaved();
-  else if (category && Object.hasOwn(store.categories, category)) renderCategory(category, audience, query.get('from'));
+  else if (category && Object.hasOwn(store.categories, category)) {
+    const path = findPath(query.get('catalog-path'));
+    renderCategory(category, audience, query.get('from'), path && leafKey(path.leaf, store) === category && path.leaf.url ? path : null);
+  }
+  else if (treeGroups.has(query.get('catalog-group'))) { const entry = treeGroups.get(query.get('catalog-group')); renderTreeLanding(entry.section, entry.group); }
+  else if (treeSections.has(query.get('catalog-section'))) renderTreeLanding(treeSections.get(query.get('catalog-section')));
+  else if (group && treeGroups.has(group.group.id) && !['women','men'].includes(audience)) { const entry = treeGroups.get(group.group.id); renderTreeLanding(entry.section, entry.group); }
   else if (group) renderGroup(group.group, group.tab, audience || group.tab.audience);
   else if (query.has('brand')) renderBrands(query.get('brand'));
+  else if (treeSections.has(section) && !['women','men'].includes(audience)) renderTreeLanding(treeSections.get(section));
   else if (section) renderSection(section, audience || catalogById.get(section)?.audience);
   else renderHome();
 
@@ -837,11 +565,6 @@ export function startStorefront() {
   const nav = document.querySelector('.mobile-nav');
   if (nav && main.querySelector('.hero')) nav.querySelector('a[href="./"]').setAttribute('aria-current', 'page');
   else if (nav && query.has('saved')) nav.querySelector('a[href="?saved=1"]').setAttribute('aria-current', 'page');
-  else if (category || group || section || query.has('brand')) mobileCatalogTrigger.setAttribute('aria-current', 'true');
+  else if (category || group || section || query.has('brand') || query.has('catalog-group') || query.has('catalog-section')) mobileCatalogTrigger.setAttribute('aria-current', 'true');
 
-  if (query.has('menu')) {
-    selectedTab = catalogById.get(query.get('menu')) || tabs[0];
-    selectedAudience = selectedTab.audience || '';
-    openCatalog();
-  }
 }

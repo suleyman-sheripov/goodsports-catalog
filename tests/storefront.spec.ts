@@ -48,12 +48,12 @@ test('opens the catalog from the header and sorts a category', async ({ page }, 
     await page.locator('[data-mobile-catalog]').tap();
     const catalog = page.getByRole('dialog');
     await expect(catalog).toBeVisible();
-    await catalog.locator('.catalog-tab').first().tap();
+    await catalog.locator('.tree-section-card').first().tap();
     await expect(catalog.locator('#catalog-content')).toBeVisible();
     await catalog.getByRole('button', { name: 'Закрыть каталог' }).filter({ visible: true }).tap();
     await expect(catalog).toBeHidden();
   } else {
-    const category = page.getByRole('button', { name: 'Мужчинам', exact: true });
+    const category = page.getByRole('button', { name: 'Взрослым', exact: true });
     const panel = page.locator('#browse-panel');
     const scrim = page.locator('#browse-scrim');
     await category.hover();
@@ -61,7 +61,7 @@ test('opens the catalog from the header and sorts a category', async ({ page }, 
     await expect(scrim).toHaveCSS('opacity', '1');
     await expect(category).toHaveAttribute('aria-expanded', 'true');
     await expect(page.locator('.browse-items svg')).toHaveCount(0);
-    await expect(page.locator('.browse-footer a')).toHaveText('Показать все');
+    await expect(page.locator('.browse-footer a')).toContainText('Смотреть все');
     await panel.locator('.browse-links a').first().hover();
     await expect(scrim).toBeVisible();
     await scrim.click({ position: { x: 4, y: page.viewportSize()!.height - 12 } });
@@ -111,8 +111,8 @@ test('preserves product links, gallery, sizes, and favorites across routes', asy
   await expect(page).toHaveURL(/\?product=FN4191001-000-WOM/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ветровка Windbreaker Black');
   if (testInfo.project.name === 'mobile') {
-    await page.locator('#mobile-specs summary').click();
-    await expect(page.locator('#mobile-specs dl')).toBeVisible();
+    await expect(page.getByRole('tab', { name: 'Характеристики' })).toHaveAttribute('aria-selected','true');
+    await expect(page.getByRole('tabpanel', { name: 'Характеристики' })).toBeVisible();
     await expect(page.locator('.product-choices .product-receipt')).toBeVisible();
   } else {
     const details = page.getByRole('tablist', { name: 'Информация о товаре' });
@@ -133,4 +133,68 @@ test('preserves product links, gallery, sizes, and favorites across routes', asy
   await expect(page.locator('.product-grid .card')).toHaveCount(1);
   await page.locator('.product-grid .favorite').click();
   await expect(page.getByText('Список пока пуст')).toBeVisible();
+});
+
+test('approved tree: every section, group and leaf matches the source with working destinations', async ({ page }, testInfo) => {
+  test.setTimeout(120000);
+  const tree = JSON.parse((await import('node:fs')).readFileSync(new URL('../src/catalog-tree.json', import.meta.url), 'utf8'));
+  await page.goto('./');
+  const isMobile = testInfo.project.name === 'mobile';
+  const visited = [];
+  for (const section of tree) {
+    if (isMobile) {
+      await page.locator('[data-mobile-catalog]').click();
+      await page.locator('[data-select-section="'+section.id+'"]').click();
+    } else {
+      await page.locator('[data-tree-section="'+section.id+'"]').hover();
+      await expect(page.locator('#browse-panel .browse-heading h2')).toHaveText(section.name);
+    }
+    for (const [index, group] of section.groups.entries()) {
+      if(isMobile) await page.locator('[data-select-group="'+group.id+'"]').click();
+      const groupEl = isMobile ? page.locator('#catalog-content') : page.locator('#browse-panel .tree-group').nth(index);
+      const leaves = groupEl.locator('.tree-leaf');
+      await expect(leaves).toHaveCount(group.leaves.length);
+      for (const [j, leaf] of group.leaves.entries()) {
+        const item = leaves.nth(j);
+        const name = await item.evaluate(e => e.firstChild?.textContent);
+        expect(name).toBe(leaf.name);
+        if (leaf.url) {
+          await expect(item).toHaveAttribute('data-store-url', leaf.url);
+          expect(await item.getAttribute('href')).toMatch(/^(\?category=|https:\/\/goodsports\.by\/)/);
+        } else await expect(item).toHaveAttribute('aria-disabled', 'true');
+        visited.push(name);
+      }
+      if (isMobile) await page.locator('#catalog-back').click();
+    }
+    if (isMobile) await page.getByRole('button',{name:'Закрыть каталог'}).click();
+    else await page.keyboard.press('Escape');
+  }
+  expect(visited).toHaveLength(376);
+});
+
+test('opens category, product, browser back and direct group routes', async ({ page }, testInfo) => {
+  await page.goto('./');
+  const mobile = testInfo.project.name==='mobile';
+  if(mobile){
+    await page.locator('[data-mobile-catalog]').click();
+    await page.locator('[data-select-section="adults"]').click();
+    await page.locator('[data-select-group="adults-0"]').click();
+    await page.locator('#catalog-content .tree-leaf[href]').first().click();
+  }else{
+    await page.locator('[data-tree-section="adults"]').hover();
+    await page.locator('#browse-panel .tree-leaf[href]').first().click();
+  }
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Футбольная форма');
+  await expect(page.locator('a[href="https://goodsports.by/futbolnaia-forma"]')).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Футбольная форма');
+  await page.locator('.product-grid .card-image').first().click();
+  await expect(page.locator('.product-page')).toBeVisible();
+  if(mobile) await page.locator('.product-back').click(); else await page.goBack();
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Футбольная форма');
+  await page.goto('?catalog-group=kids-1');
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Одежда');
+  await expect(page.locator('[data-store-url="https://goodsports.by/sportivnye-kostiumy/detskie"]')).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Одежда');
 });

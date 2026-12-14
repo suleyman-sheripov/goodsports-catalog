@@ -1,0 +1,2254 @@
+[
+  {
+    "id": "adults",
+    "name": "Взрослым",
+    "groups": [
+      {
+        "id": "adults-0",
+        "name": "Спортивная форма",
+        "leaves": [
+          {
+            "name": "Футбольная форма",
+            "key": "futbolnaia-forma",
+            "url": "https://goodsports.by/futbolnaia-forma"
+          },
+          {
+            "name": "Баскетбольная форма",
+            "key": "basketbolnaia-forma",
+            "url": "https://goodsports.by/basketbolnaia-forma"
+          },
+          {
+            "name": "Волейбольная форма",
+            "key": "voleibolnaia-forma",
+            "url": "https://goodsports.by/voleibolnaia-forma"
+          },
+          {
+            "name": "Вратарская форма",
+            "key": "vratarskaia-forma",
+            "url": "https://goodsports.by/vratarskaia-forma"
+          },
+          {
+            "name": "Гандбольная форма",
+            "key": "gandbolnaia",
+            "url": "https://goodsports.by/gandbolnaia"
+          },
+          {
+            "name": "Судейская форма",
+            "key": "sudeiskaia-forma",
+            "url": "https://goodsports.by/sudeiskaia-forma"
+          },
+          {
+            "name": "Теннисная форма",
+            "key": "tennisnaia-forma",
+            "url": "https://goodsports.by/tennisnaia-forma"
+          },
+          {
+            "name": "Легкоатлетическая форма",
+            "key": "legkoatleticheskaia",
+            "url": "https://goodsports.by/legkoatleticheskaia"
+          },
+          {
+            "name": "Купальные костюмы",
+            "key": "kupalnye-kostiumy",
+            "url": "https://goodsports.by/kupalnye-kostiumy"
+          },
+          {
+            "name": "Велосипедная экипировка",
+            "key": "velosipednaia-ekipirovka",
+            "url": "https://goodsports.by/velosipednaia-ekipirovka"
+          },
+          {
+            "name": "Хоккейная форма",
+            "key": "khokkeinaia-forma",
+            "url": "https://goodsports.by/khokkeinaia-forma"
+          },
+          {
+            "name": "Экипировка для единоборств",
+            "key": "dlia-edinoborstv",
+            "url": "https://goodsports.by/dlia-edinoborstv"
+          }
+        ]
+      },
+      {
+        "id": "adults-1",
+        "name": "Одежда",
+        "leaves": [
+          {
+            "name": "Спортивные костюмы",
+            "key": "sportivnye-kostiumy",
+            "url": "https://goodsports.by/sportivnye-kostiumy"
+          },
+          {
+            "name": "Футболки",
+            "key": "futbolki",
+            "url": "https://goodsports.by/futbolki"
+          },
+          {
+            "name": "Лонгсливы",
+            "key": "longslivy",
+            "url": "https://goodsports.by/longslivy"
+          },
+          {
+            "name": "Майки",
+            "key": "maiki",
+            "url": "https://goodsports.by/maiki"
+          },
+          {
+            "name": "Худи",
+            "key": "khudi",
+            "url": "https://goodsports.by/khudi"
+          },
+          {
+            "name": "Толстовки",
+            "key": "tolstovki",
+            "url": "https://goodsports.by/tolstovki"
+          },
+          {
+            "name": "Свитшоты",
+            "key": "svitshoty",
+            "url": "https://goodsports.by/svitshoty"
+          },
+          {
+            "name": "Олимпийки",
+            "key": "olimpiiki",
+            "url": "https://goodsports.by/olimpiiki"
+          },
+          {
+            "name": "Брюки",
+            "key": "briuki",
+            "url": "https://goodsports.by/briuki"
+          },
+          {
+            "name": "Джоггеры",
+            "key": "dzhoggery",
+            "url": "https://goodsports.by/dzhoggery"
+          },
+          {
+            "name": "Шорты",
+            "key": "shorty",
+            "url": "https://goodsports.by/shorty"
+          },
+          {
+            "name": "Легинсы и лосины",
+            "key": "legginsy-losiny",
+            "url": "https://goodsports.by/legginsy-losiny"
+          },
+          {
+            "name": "Манишки",
+            "key": "manishki",
+            "url": "https://goodsports.by/manishki"
+          },
+          {
+            "name": "Комбинезоны",
+            "key": "kombinezony",
+            "url": "https://goodsports.by/kombinezony"
+          },
+          {
+            "name": "Бриджи",
+            "key": "bridzhi",
+            "url": "https://goodsports.by/bridzhi"
+          },
+          {
+            "name": "Кюлоты",
+            "key": "kyuloty",
+            "url": "https://goodsports.by/kyuloty"
+          },
+          {
+            "name": "Юбки",
+            "key": "iubki",
+            "url": "https://goodsports.by/iubki"
+          },
+          {
+            "name": "Платья",
+            "key": "platia",
+            "url": "https://goodsports.by/platia"
+          },
+          {
+            "name": "Бра",
+            "key": "bra",
+            "url": "https://goodsports.by/bra"
+          },
+          {
+            "name": "Термобельё",
+            "key": "termobele",
+            "url": "https://goodsports.by/termobele"
+          },
+          {
+            "name": "Компрессионное бельё",
+            "key": "kompressionnoe-bele",
+            "url": "https://goodsports.by/kompressionnoe-bele"
+          },
+          {
+            "name": "Джинсы",
+            "key": "dzhinsy",
+            "url": "https://goodsports.by/dzhinsy"
+          },
+          {
+            "name": "Нижнее бельё",
+            "key": "nizhnee-bele",
+            "url": "https://goodsports.by/nizhnee-bele"
+          },
+          {
+            "name": "Купальники",
+            "key": "kupalniki",
+            "url": "https://goodsports.by/kupalniki"
+          },
+          {
+            "name": "Плавки",
+            "key": "plavki",
+            "url": "https://goodsports.by/plavki"
+          }
+        ]
+      },
+      {
+        "id": "adults-2",
+        "name": "Верхняя одежда",
+        "leaves": [
+          {
+            "name": "Ветровки",
+            "key": "vetrovki",
+            "url": "https://goodsports.by/vetrovki"
+          },
+          {
+            "name": "Пуховики",
+            "key": "pukhoviki",
+            "url": "https://goodsports.by/pukhoviki"
+          },
+          {
+            "name": "Демисезонные куртки",
+            "key": "demisezonnye-kurtki",
+            "url": "https://goodsports.by/demisezonnye-kurtki"
+          },
+          {
+            "name": "Жилеты",
+            "key": "zhilety",
+            "url": "https://goodsports.by/zhilety"
+          },
+          {
+            "name": "Анораки",
+            "key": "anoraki",
+            "url": "https://goodsports.by/anoraki"
+          },
+          {
+            "name": "Бомберы",
+            "key": "bombery",
+            "url": "https://goodsports.by/bombery"
+          },
+          {
+            "name": "Дождевики",
+            "key": "dozhdeviki",
+            "url": "https://goodsports.by/dozhdeviki"
+          }
+        ]
+      },
+      {
+        "id": "adults-3",
+        "name": "Обувь",
+        "leaves": [
+          {
+            "name": "Футзалки",
+            "key": "futzalki",
+            "url": "https://goodsports.by/futzalki"
+          },
+          {
+            "name": "Шиповки",
+            "key": "shipovki",
+            "url": "https://goodsports.by/shipovki"
+          },
+          {
+            "name": "Бутсы",
+            "key": "butsy",
+            "url": "https://goodsports.by/butsy"
+          },
+          {
+            "name": "Баскетбольные кроссовки",
+            "key": "basketbolnye-krossovki",
+            "url": "https://goodsports.by/basketbolnye-krossovki"
+          },
+          {
+            "name": "Волейбольные кроссовки",
+            "key": "universalnye/krossovki-dlya-voleibola",
+            "url": "https://goodsports.by/universalnye/krossovki-dlya-voleibola"
+          },
+          {
+            "name": "Гандбольные кроссовки",
+            "key": "universalnye/krossovki-dlya-gandbola",
+            "url": "https://goodsports.by/universalnye/krossovki-dlya-gandbola"
+          },
+          {
+            "name": "Кроссовки для бега",
+            "key": "krossovki/dlya-bega",
+            "url": "https://goodsports.by/krossovki/dlya-bega"
+          },
+          {
+            "name": "Кроссовки для бадминтона",
+            "key": "universalnye/krossovki-dlya-badmintona",
+            "url": "https://goodsports.by/universalnye/krossovki-dlya-badmintona"
+          },
+          {
+            "name": "Кроссовки для тенниса",
+            "key": "krossovki-dlia-tennisa",
+            "url": "https://goodsports.by/krossovki-dlia-tennisa"
+          },
+          {
+            "name": "Кроссовки для падела",
+            "key": "krossovki-dlia-padela",
+            "url": "https://goodsports.by/krossovki-dlia-padela"
+          },
+          {
+            "name": "Легкоатлетические шиповки",
+            "key": "legkoatleticheskie-shipovki",
+            "url": "https://goodsports.by/legkoatleticheskie-shipovki"
+          },
+          {
+            "name": "Боксерские ботинки",
+            "key": "bokserskie",
+            "url": "https://goodsports.by/bokserskie"
+          },
+          {
+            "name": "Борцовки",
+            "key": "bortsovki",
+            "url": "https://goodsports.by/bortsovki"
+          },
+          {
+            "name": "Штангетки",
+            "key": "shtangetki",
+            "url": "https://goodsports.by/shtangetki"
+          },
+          {
+            "name": "Получешки",
+            "key": "polucheshki",
+            "url": "https://goodsports.by/polucheshki"
+          },
+          {
+            "name": "Сапожки для разогрева",
+            "key": "sapozhki-dlia-razogreva",
+            "url": "https://goodsports.by/sapozhki-dlia-razogreva"
+          },
+          {
+            "name": "Повседневные кроссовки",
+            "key": "krossovki",
+            "url": "https://goodsports.by/krossovki"
+          },
+          {
+            "name": "Ботинки",
+            "key": "botinki",
+            "url": "https://goodsports.by/botinki"
+          },
+          {
+            "name": "Сандалии",
+            "key": "sandalii",
+            "url": "https://goodsports.by/sandalii"
+          },
+          {
+            "name": "Шлёпанцы",
+            "key": "shlepantsy",
+            "url": "https://goodsports.by/shlepantsy"
+          },
+          {
+            "name": "Сапоги и полусапоги",
+            "key": "sapogi-i-polusapogi",
+            "url": "https://goodsports.by/sapogi-i-polusapogi"
+          },
+          {
+            "name": "Тапочки",
+            "key": "tapochki",
+            "url": "https://goodsports.by/tapochki"
+          },
+          {
+            "name": "Туфли и балетки",
+            "key": "tufli-i-baletki",
+            "url": "https://goodsports.by/tufli-i-baletki"
+          }
+        ]
+      },
+      {
+        "id": "adults-4",
+        "name": "Аксессуары",
+        "leaves": [
+          {
+            "name": "Гетры",
+            "key": "getry",
+            "url": "https://goodsports.by/getry"
+          },
+          {
+            "name": "Носки",
+            "key": "noski",
+            "url": "https://goodsports.by/noski"
+          },
+          {
+            "name": "Рюкзаки",
+            "key": "riukzaki",
+            "url": "https://goodsports.by/riukzaki"
+          },
+          {
+            "name": "Сумки",
+            "key": "sumki",
+            "url": "https://goodsports.by/sumki"
+          },
+          {
+            "name": "Мешки для обуви",
+            "key": "meshok-riukzak",
+            "url": "https://goodsports.by/meshok-riukzak"
+          },
+          {
+            "name": "Шапки",
+            "key": "shapki",
+            "url": "https://goodsports.by/shapki"
+          },
+          {
+            "name": "Бейсболки",
+            "key": "beisbolki",
+            "url": "https://goodsports.by/beisbolki"
+          },
+          {
+            "name": "Вратарские перчатки",
+            "key": "vratarskie-perchatki",
+            "url": "https://goodsports.by/vratarskie-perchatki"
+          },
+          {
+            "name": "Тренировочные перчатки",
+            "key": "trenirovochnye-perchatki",
+            "url": "https://goodsports.by/trenirovochnye-perchatki"
+          },
+          {
+            "name": "Футбольные щитки",
+            "key": "shchitki",
+            "url": "https://goodsports.by/shchitki"
+          },
+          {
+            "name": "Бандажи и наколенники",
+            "key": "bandazhi",
+            "url": "https://goodsports.by/bandazhi"
+          },
+          {
+            "name": "Полотенца",
+            "key": "polotentsa",
+            "url": "https://goodsports.by/polotentsa"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kids",
+    "name": "Детям",
+    "groups": [
+      {
+        "id": "kids-0",
+        "name": "Спортивная форма",
+        "leaves": [
+          {
+            "name": "Детская футбольная экипировка",
+            "key": "futbolnaia-forma/detskaya",
+            "url": "https://goodsports.by/futbolnaia-forma/detskaya"
+          },
+          {
+            "name": "Детская баскетбольная форма",
+            "key": "basketbolnaia-forma/detskaya",
+            "url": "https://goodsports.by/basketbolnaia-forma/detskaya"
+          },
+          {
+            "name": "Детская вратарская форма",
+            "key": "vratarskaia-forma/detskaya",
+            "url": "https://goodsports.by/vratarskaia-forma/detskaya"
+          }
+        ]
+      },
+      {
+        "id": "kids-1",
+        "name": "Одежда",
+        "leaves": [
+          {
+            "name": "Спортивные костюмы",
+            "key": "sportivnye-kostiumy/detskie",
+            "url": "https://goodsports.by/sportivnye-kostiumy/detskie"
+          },
+          {
+            "name": "Футболки",
+            "key": "futbolki",
+            "url": "https://goodsports.by/futbolki"
+          },
+          {
+            "name": "Термобельё",
+            "key": "termobele",
+            "url": "https://goodsports.by/termobele"
+          },
+          {
+            "name": "Брюки",
+            "key": "briuki/detskie",
+            "url": "https://goodsports.by/briuki/detskie"
+          },
+          {
+            "name": "Шорты",
+            "key": "shorty",
+            "url": "https://goodsports.by/shorty"
+          },
+          {
+            "name": "Олимпийки",
+            "key": "olimpiiki",
+            "url": "https://goodsports.by/olimpiiki"
+          },
+          {
+            "name": "Свитшоты",
+            "key": "svitshoty",
+            "url": "https://goodsports.by/svitshoty"
+          },
+          {
+            "name": "Манишки",
+            "key": "manishki/detskie",
+            "url": "https://goodsports.by/manishki/detskie"
+          },
+          {
+            "name": "Лонгсливы",
+            "key": "longslivy",
+            "url": "https://goodsports.by/longslivy"
+          },
+          {
+            "name": "Майки",
+            "key": "maiki",
+            "url": "https://goodsports.by/maiki"
+          },
+          {
+            "name": "Толстовки",
+            "key": "tolstovki",
+            "url": "https://goodsports.by/tolstovki"
+          },
+          {
+            "name": "Худи",
+            "key": "khudi",
+            "url": "https://goodsports.by/khudi"
+          },
+          {
+            "name": "Бриджи",
+            "key": "bridzhi",
+            "url": "https://goodsports.by/bridzhi"
+          },
+          {
+            "name": "Кюлоты",
+            "key": "kyuloty",
+            "url": "https://goodsports.by/kyuloty"
+          },
+          {
+            "name": "Легинсы и лосины",
+            "key": "legginsy-losiny/detskie",
+            "url": "https://goodsports.by/legginsy-losiny/detskie"
+          },
+          {
+            "name": "Юбки",
+            "key": "iubki/detskie",
+            "url": "https://goodsports.by/iubki/detskie"
+          },
+          {
+            "name": "Платья",
+            "key": "platia/detskie",
+            "url": "https://goodsports.by/platia/detskie"
+          }
+        ]
+      },
+      {
+        "id": "kids-2",
+        "name": "Верхняя одежда",
+        "leaves": [
+          {
+            "name": "Ветровки",
+            "key": "vetrovki/detskie",
+            "url": "https://goodsports.by/vetrovki/detskie"
+          },
+          {
+            "name": "Пуховики",
+            "key": "pukhoviki",
+            "url": "https://goodsports.by/pukhoviki"
+          },
+          {
+            "name": "Жилеты",
+            "key": "zhilety",
+            "url": "https://goodsports.by/zhilety"
+          },
+          {
+            "name": "Бомберы",
+            "key": "bombery/detskie",
+            "url": "https://goodsports.by/bombery/detskie"
+          },
+          {
+            "name": "Демисезонные куртки",
+            "key": "demisezonnye-kurtki/detskie",
+            "url": "https://goodsports.by/demisezonnye-kurtki/detskie"
+          }
+        ]
+      },
+      {
+        "id": "kids-3",
+        "name": "Обувь",
+        "leaves": [
+          {
+            "name": "Футзалки",
+            "key": "futzalki/detskie",
+            "url": "https://goodsports.by/futzalki/detskie"
+          },
+          {
+            "name": "Шиповки",
+            "key": "shipovki/detskie",
+            "url": "https://goodsports.by/shipovki/detskie"
+          },
+          {
+            "name": "Баскетбольные кроссовки",
+            "key": "basketbolnye-krossovki/detskie",
+            "url": "https://goodsports.by/basketbolnye-krossovki/detskie"
+          },
+          {
+            "name": "Легкоатлетические шиповки",
+            "key": "legkoatleticheskie-shipovki",
+            "url": "https://goodsports.by/legkoatleticheskie-shipovki"
+          },
+          {
+            "name": "Повседневные кроссовки",
+            "key": "krossovki/detskie",
+            "url": "https://goodsports.by/krossovki/detskie"
+          },
+          {
+            "name": "Бутсы",
+            "key": "butsy/detskie",
+            "url": "https://goodsports.by/butsy/detskie"
+          },
+          {
+            "name": "Шлёпанцы",
+            "key": "shlepantsy",
+            "url": "https://goodsports.by/shlepantsy"
+          }
+        ]
+      },
+      {
+        "id": "kids-4",
+        "name": "Аксессуары",
+        "leaves": [
+          {
+            "name": "Гетры",
+            "key": "getry/detskie",
+            "url": "https://goodsports.by/getry/detskie"
+          },
+          {
+            "name": "Носки",
+            "key": "noski/detskie",
+            "url": "https://goodsports.by/noski/detskie"
+          },
+          {
+            "name": "Рюкзаки",
+            "key": "riukzaki",
+            "url": "https://goodsports.by/riukzaki"
+          },
+          {
+            "name": "Сумки",
+            "key": "sumki",
+            "url": "https://goodsports.by/sumki"
+          },
+          {
+            "name": "Мешки для обуви",
+            "key": "meshok-riukzak",
+            "url": "https://goodsports.by/meshok-riukzak"
+          },
+          {
+            "name": "Шапки",
+            "key": "shapki",
+            "url": "https://goodsports.by/shapki"
+          },
+          {
+            "name": "Бейсболки",
+            "key": "beisbolki",
+            "url": "https://goodsports.by/beisbolki"
+          },
+          {
+            "name": "Вратарские перчатки",
+            "key": "vratarskie-perchatki",
+            "url": "https://goodsports.by/vratarskie-perchatki"
+          },
+          {
+            "name": "Футбольные щитки",
+            "key": "shchitki",
+            "url": "https://goodsports.by/shchitki"
+          },
+          {
+            "name": "Полотенца",
+            "key": "polotentsa",
+            "url": "https://goodsports.by/polotentsa"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sports",
+    "name": "Виды спорта",
+    "groups": [
+      {
+        "id": "sports-0",
+        "name": "Футбол и футзал",
+        "leaves": [
+          {
+            "name": "Футбольная форма",
+            "key": "futbolnaia-forma",
+            "url": "https://goodsports.by/futbolnaia-forma"
+          },
+          {
+            "name": "Вратарская форма",
+            "key": "vratarskaia-forma",
+            "url": "https://goodsports.by/vratarskaia-forma"
+          },
+          {
+            "name": "Судейская форма",
+            "key": "sudeiskaia-forma",
+            "url": "https://goodsports.by/sudeiskaia-forma"
+          },
+          {
+            "name": "Футзалки",
+            "key": "futzalki",
+            "url": "https://goodsports.by/futzalki"
+          },
+          {
+            "name": "Шиповки",
+            "key": "shipovki",
+            "url": "https://goodsports.by/shipovki"
+          },
+          {
+            "name": "Бутсы",
+            "key": "butsy",
+            "url": "https://goodsports.by/butsy"
+          },
+          {
+            "name": "Футбольные мячи",
+            "key": "miach-dlia-futbola",
+            "url": "https://goodsports.by/miach-dlia-futbola"
+          },
+          {
+            "name": "Футзальные мячи",
+            "key": "miach-dlia-futzala",
+            "url": "https://goodsports.by/miach-dlia-futzala"
+          },
+          {
+            "name": "Вратарские перчатки",
+            "key": "vratarskie-perchatki",
+            "url": "https://goodsports.by/vratarskie-perchatki"
+          },
+          {
+            "name": "Футбольные щитки",
+            "key": "shchitki",
+            "url": "https://goodsports.by/shchitki"
+          },
+          {
+            "name": "Гетры",
+            "key": "getry",
+            "url": "https://goodsports.by/getry"
+          }
+        ]
+      },
+      {
+        "id": "sports-1",
+        "name": "Баскетбол, волейбол и гандбол",
+        "leaves": [
+          {
+            "name": "Баскетбольная форма",
+            "key": "basketbolnaia-forma",
+            "url": "https://goodsports.by/basketbolnaia-forma"
+          },
+          {
+            "name": "Баскетбольные кроссовки",
+            "key": "basketbolnye-krossovki",
+            "url": "https://goodsports.by/basketbolnye-krossovki"
+          },
+          {
+            "name": "Баскетбольные мячи",
+            "key": "miach-dlia-basketbola",
+            "url": "https://goodsports.by/miach-dlia-basketbola"
+          },
+          {
+            "name": "Баскетбольное оборудование",
+            "key": "basketbolnoe-oborudovanie",
+            "url": "https://goodsports.by/basketbolnoe-oborudovanie"
+          },
+          {
+            "name": "Волейбольная форма",
+            "key": "voleibolnaia-forma",
+            "url": "https://goodsports.by/voleibolnaia-forma"
+          },
+          {
+            "name": "Волейбольные кроссовки",
+            "key": "universalnye/krossovki-dlya-voleibola",
+            "url": "https://goodsports.by/universalnye/krossovki-dlya-voleibola"
+          },
+          {
+            "name": "Волейбольные мячи",
+            "key": "miach-dlia-voleibola",
+            "url": "https://goodsports.by/miach-dlia-voleibola"
+          },
+          {
+            "name": "Гандбольная форма",
+            "key": "gandbolnaia",
+            "url": "https://goodsports.by/gandbolnaia"
+          },
+          {
+            "name": "Гандбольные кроссовки",
+            "key": "universalnye/krossovki-dlya-gandbola",
+            "url": "https://goodsports.by/universalnye/krossovki-dlya-gandbola"
+          },
+          {
+            "name": "Гандбольные мячи",
+            "key": "miach-dlia-gandbola",
+            "url": "https://goodsports.by/miach-dlia-gandbola"
+          }
+        ]
+      },
+      {
+        "id": "sports-2",
+        "name": "Теннис, падел и бадминтон",
+        "leaves": [
+          {
+            "name": "Теннисная форма",
+            "key": "tennisnaia-forma",
+            "url": "https://goodsports.by/tennisnaia-forma"
+          },
+          {
+            "name": "Кроссовки для тенниса",
+            "key": "krossovki-dlia-tennisa",
+            "url": "https://goodsports.by/krossovki-dlia-tennisa"
+          },
+          {
+            "name": "Кроссовки для падела",
+            "key": "krossovki-dlia-padela",
+            "url": "https://goodsports.by/krossovki-dlia-padela"
+          },
+          {
+            "name": "Кроссовки для бадминтона",
+            "key": "universalnye/krossovki-dlya-badmintona",
+            "url": "https://goodsports.by/universalnye/krossovki-dlya-badmintona"
+          },
+          {
+            "name": "Ракетки",
+            "key": "raketki",
+            "url": "https://goodsports.by/raketki"
+          },
+          {
+            "name": "Теннисные",
+            "key": "tennisnye-miachi",
+            "url": "https://goodsports.by/tennisnye-miachi"
+          },
+          {
+            "name": "Аксессуары для тенниса и бадминтона",
+            "key": "aksessuary-dlia-tennisa-badmintona",
+            "url": "https://goodsports.by/aksessuary-dlia-tennisa-badmintona"
+          },
+          {
+            "name": "Столы для настольного тенниса",
+            "key": "stoly-dlia-nastolnogo-tennisa",
+            "url": "https://goodsports.by/stoly-dlia-nastolnogo-tennisa"
+          }
+        ]
+      },
+      {
+        "id": "sports-3",
+        "name": "Бег, ходьба и велоспорт",
+        "leaves": [
+          {
+            "name": "Кроссовки для бега",
+            "key": "krossovki/dlya-bega",
+            "url": "https://goodsports.by/krossovki/dlya-bega"
+          },
+          {
+            "name": "Легкоатлетические шиповки",
+            "key": "legkoatleticheskie-shipovki",
+            "url": "https://goodsports.by/legkoatleticheskie-shipovki"
+          },
+          {
+            "name": "Легкоатлетическая форма",
+            "key": "legkoatleticheskaia",
+            "url": "https://goodsports.by/legkoatleticheskaia"
+          },
+          {
+            "name": "Мячи для метания",
+            "key": "miach-dlia-metaniia",
+            "url": "https://goodsports.by/miach-dlia-metaniia"
+          },
+          {
+            "name": "Держатели для номеров",
+            "key": "derzhateli-dlia-nomerov",
+            "url": "https://goodsports.by/derzhateli-dlia-nomerov"
+          },
+          {
+            "name": "Палки для ходьбы",
+            "key": "palki-dlia-khodby",
+            "url": "https://goodsports.by/palki-dlia-khodby"
+          },
+          {
+            "name": "Велосипедная экипировка",
+            "key": "velosipednaia-ekipirovka",
+            "url": "https://goodsports.by/velosipednaia-ekipirovka"
+          }
+        ]
+      },
+      {
+        "id": "sports-4",
+        "name": "Единоборства и гимнастика",
+        "leaves": [
+          {
+            "name": "Экипировка для единоборств",
+            "key": "dlia-edinoborstv",
+            "url": "https://goodsports.by/dlia-edinoborstv"
+          },
+          {
+            "name": "Боксерские ботинки",
+            "key": "bokserskie",
+            "url": "https://goodsports.by/bokserskie"
+          },
+          {
+            "name": "Борцовки",
+            "key": "bortsovki",
+            "url": "https://goodsports.by/bortsovki"
+          },
+          {
+            "name": "Мешки боксерские",
+            "key": "meshki-bokserskie",
+            "url": "https://goodsports.by/meshki-bokserskie"
+          },
+          {
+            "name": "Получешки",
+            "key": "polucheshki",
+            "url": "https://goodsports.by/polucheshki"
+          },
+          {
+            "name": "Сапожки для разогрева",
+            "key": "sapozhki-dlia-razogreva",
+            "url": "https://goodsports.by/sapozhki-dlia-razogreva"
+          },
+          {
+            "name": "Для художественной гимнастики",
+            "key": "miachi-dlia-khudozhestvennoi-gimnastiki",
+            "url": "https://goodsports.by/miachi-dlia-khudozhestvennoi-gimnastiki"
+          }
+        ]
+      },
+      {
+        "id": "sports-5",
+        "name": "Хоккей и плавание",
+        "leaves": [
+          {
+            "name": "Хоккейная форма",
+            "key": "khokkeinaia-forma",
+            "url": "https://goodsports.by/khokkeinaia-forma"
+          },
+          {
+            "name": "Клюшки",
+            "key": "kliushki",
+            "url": "https://goodsports.by/kliushki"
+          },
+          {
+            "name": "Шайбы",
+            "key": "shaiby",
+            "url": "https://goodsports.by/shaiby"
+          },
+          {
+            "name": "Аксессуары для хоккея",
+            "key": "aksessuary-dlia-khokkeia",
+            "url": "https://goodsports.by/aksessuary-dlia-khokkeia"
+          },
+          {
+            "name": "Купальные костюмы",
+            "key": "kupalnye-kostiumy",
+            "url": "https://goodsports.by/kupalnye-kostiumy"
+          },
+          {
+            "name": "Купальники",
+            "key": "kupalniki",
+            "url": "https://goodsports.by/kupalniki"
+          },
+          {
+            "name": "Плавки",
+            "key": "plavki",
+            "url": "https://goodsports.by/plavki"
+          },
+          {
+            "name": "Аксессуары для плавания",
+            "key": "aksessuary-dlia-plavaniia",
+            "url": "https://goodsports.by/aksessuary-dlia-plavaniia"
+          },
+          {
+            "name": "Для водного поло",
+            "key": "miachi-dlia-vodnogo-polo",
+            "url": "https://goodsports.by/miachi-dlia-vodnogo-polo"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clothing",
+    "name": "Одежда",
+    "groups": [
+      {
+        "id": "clothing-0",
+        "name": "Верх",
+        "leaves": [
+          {
+            "name": "Футболки",
+            "key": "futbolki",
+            "url": "https://goodsports.by/futbolki"
+          },
+          {
+            "name": "Лонгсливы",
+            "key": "longslivy",
+            "url": "https://goodsports.by/longslivy"
+          },
+          {
+            "name": "Майки",
+            "key": "maiki",
+            "url": "https://goodsports.by/maiki"
+          },
+          {
+            "name": "Худи",
+            "key": "khudi",
+            "url": "https://goodsports.by/khudi"
+          },
+          {
+            "name": "Толстовки",
+            "key": "tolstovki",
+            "url": "https://goodsports.by/tolstovki"
+          },
+          {
+            "name": "Свитшоты",
+            "key": "svitshoty",
+            "url": "https://goodsports.by/svitshoty"
+          },
+          {
+            "name": "Олимпийки",
+            "key": "olimpiiki",
+            "url": "https://goodsports.by/olimpiiki"
+          },
+          {
+            "name": "Манишки",
+            "key": "manishki",
+            "url": "https://goodsports.by/manishki"
+          },
+          {
+            "name": "Бра",
+            "key": "bra",
+            "url": "https://goodsports.by/bra"
+          }
+        ]
+      },
+      {
+        "id": "clothing-1",
+        "name": "Низ",
+        "leaves": [
+          {
+            "name": "Брюки",
+            "key": "briuki",
+            "url": "https://goodsports.by/briuki"
+          },
+          {
+            "name": "Джоггеры",
+            "key": "dzhoggery",
+            "url": "https://goodsports.by/dzhoggery"
+          },
+          {
+            "name": "Шорты",
+            "key": "shorty",
+            "url": "https://goodsports.by/shorty"
+          },
+          {
+            "name": "Легинсы и лосины",
+            "key": "legginsy-losiny",
+            "url": "https://goodsports.by/legginsy-losiny"
+          },
+          {
+            "name": "Бриджи",
+            "key": "bridzhi",
+            "url": "https://goodsports.by/bridzhi"
+          },
+          {
+            "name": "Кюлоты",
+            "key": "kyuloty",
+            "url": "https://goodsports.by/kyuloty"
+          },
+          {
+            "name": "Джинсы",
+            "key": "dzhinsy",
+            "url": "https://goodsports.by/dzhinsy"
+          },
+          {
+            "name": "Юбки",
+            "key": "iubki",
+            "url": "https://goodsports.by/iubki"
+          }
+        ]
+      },
+      {
+        "id": "clothing-2",
+        "name": "Верхняя одежда",
+        "leaves": [
+          {
+            "name": "Ветровки",
+            "key": "vetrovki",
+            "url": "https://goodsports.by/vetrovki"
+          },
+          {
+            "name": "Пуховики",
+            "key": "pukhoviki",
+            "url": "https://goodsports.by/pukhoviki"
+          },
+          {
+            "name": "Демисезонные куртки",
+            "key": "demisezonnye-kurtki",
+            "url": "https://goodsports.by/demisezonnye-kurtki"
+          },
+          {
+            "name": "Жилеты",
+            "key": "zhilety",
+            "url": "https://goodsports.by/zhilety"
+          },
+          {
+            "name": "Анораки",
+            "key": "anoraki",
+            "url": "https://goodsports.by/anoraki"
+          },
+          {
+            "name": "Бомберы",
+            "key": "bombery",
+            "url": "https://goodsports.by/bombery"
+          },
+          {
+            "name": "Дождевики",
+            "key": "dozhdeviki",
+            "url": "https://goodsports.by/dozhdeviki"
+          }
+        ]
+      },
+      {
+        "id": "clothing-3",
+        "name": "Костюмы и платья",
+        "leaves": [
+          {
+            "name": "Спортивные костюмы",
+            "key": "sportivnye-kostiumy",
+            "url": "https://goodsports.by/sportivnye-kostiumy"
+          },
+          {
+            "name": "Комбинезоны",
+            "key": "kombinezony",
+            "url": "https://goodsports.by/kombinezony"
+          },
+          {
+            "name": "Платья",
+            "key": "platia",
+            "url": "https://goodsports.by/platia"
+          }
+        ]
+      },
+      {
+        "id": "clothing-4",
+        "name": "Бельё и носки",
+        "leaves": [
+          {
+            "name": "Термобельё",
+            "key": "termobele",
+            "url": "https://goodsports.by/termobele"
+          },
+          {
+            "name": "Компрессионное бельё",
+            "key": "kompressionnoe-bele",
+            "url": "https://goodsports.by/kompressionnoe-bele"
+          },
+          {
+            "name": "Нижнее бельё",
+            "key": "nizhnee-bele",
+            "url": "https://goodsports.by/nizhnee-bele"
+          },
+          {
+            "name": "Носки",
+            "key": "noski",
+            "url": "https://goodsports.by/noski"
+          },
+          {
+            "name": "Гетры",
+            "key": "getry",
+            "url": "https://goodsports.by/getry"
+          }
+        ]
+      },
+      {
+        "id": "clothing-5",
+        "name": "Спортивная форма",
+        "leaves": [
+          {
+            "name": "Футбольная форма",
+            "key": "futbolnaia-forma",
+            "url": "https://goodsports.by/futbolnaia-forma"
+          },
+          {
+            "name": "Баскетбольная форма",
+            "key": "basketbolnaia-forma",
+            "url": "https://goodsports.by/basketbolnaia-forma"
+          },
+          {
+            "name": "Волейбольная форма",
+            "key": "voleibolnaia-forma",
+            "url": "https://goodsports.by/voleibolnaia-forma"
+          },
+          {
+            "name": "Вратарская форма",
+            "key": "vratarskaia-forma",
+            "url": "https://goodsports.by/vratarskaia-forma"
+          },
+          {
+            "name": "Гандбольная форма",
+            "key": "gandbolnaia",
+            "url": "https://goodsports.by/gandbolnaia"
+          },
+          {
+            "name": "Судейская форма",
+            "key": "sudeiskaia-forma",
+            "url": "https://goodsports.by/sudeiskaia-forma"
+          },
+          {
+            "name": "Теннисная форма",
+            "key": "tennisnaia-forma",
+            "url": "https://goodsports.by/tennisnaia-forma"
+          },
+          {
+            "name": "Легкоатлетическая форма",
+            "key": "legkoatleticheskaia",
+            "url": "https://goodsports.by/legkoatleticheskaia"
+          },
+          {
+            "name": "Купальные костюмы",
+            "key": "kupalnye-kostiumy",
+            "url": "https://goodsports.by/kupalnye-kostiumy"
+          },
+          {
+            "name": "Велосипедная экипировка",
+            "key": "velosipednaia-ekipirovka",
+            "url": "https://goodsports.by/velosipednaia-ekipirovka"
+          },
+          {
+            "name": "Хоккейная форма",
+            "key": "khokkeinaia-forma",
+            "url": "https://goodsports.by/khokkeinaia-forma"
+          },
+          {
+            "name": "Экипировка для единоборств",
+            "key": "dlia-edinoborstv",
+            "url": "https://goodsports.by/dlia-edinoborstv"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shoes",
+    "name": "Обувь",
+    "groups": [
+      {
+        "id": "shoes-0",
+        "name": "Футбол и футзал",
+        "leaves": [
+          {
+            "name": "Футзалки",
+            "key": "futzalki",
+            "url": "https://goodsports.by/futzalki"
+          },
+          {
+            "name": "Шиповки",
+            "key": "shipovki",
+            "url": "https://goodsports.by/shipovki"
+          },
+          {
+            "name": "Бутсы",
+            "key": "butsy",
+            "url": "https://goodsports.by/butsy"
+          }
+        ]
+      },
+      {
+        "id": "shoes-1",
+        "name": "Кроссовки для спорта",
+        "leaves": [
+          {
+            "name": "Баскетбольные кроссовки",
+            "key": "basketbolnye-krossovki",
+            "url": "https://goodsports.by/basketbolnye-krossovki"
+          },
+          {
+            "name": "Волейбольные кроссовки",
+            "key": "universalnye/krossovki-dlya-voleibola",
+            "url": "https://goodsports.by/universalnye/krossovki-dlya-voleibola"
+          },
+          {
+            "name": "Гандбольные кроссовки",
+            "key": "universalnye/krossovki-dlya-gandbola",
+            "url": "https://goodsports.by/universalnye/krossovki-dlya-gandbola"
+          },
+          {
+            "name": "Кроссовки для бадминтона",
+            "key": "universalnye/krossovki-dlya-badmintona",
+            "url": "https://goodsports.by/universalnye/krossovki-dlya-badmintona"
+          },
+          {
+            "name": "Кроссовки для бега",
+            "key": "krossovki/dlya-bega",
+            "url": "https://goodsports.by/krossovki/dlya-bega"
+          },
+          {
+            "name": "Кроссовки для тенниса",
+            "key": "krossovki-dlia-tennisa",
+            "url": "https://goodsports.by/krossovki-dlia-tennisa"
+          },
+          {
+            "name": "Кроссовки для падела",
+            "key": "krossovki-dlia-padela",
+            "url": "https://goodsports.by/krossovki-dlia-padela"
+          },
+          {
+            "name": "Легкоатлетические шиповки",
+            "key": "legkoatleticheskie-shipovki",
+            "url": "https://goodsports.by/legkoatleticheskie-shipovki"
+          }
+        ]
+      },
+      {
+        "id": "shoes-2",
+        "name": "Повседневная обувь",
+        "leaves": [
+          {
+            "name": "Повседневные кроссовки",
+            "key": "krossovki",
+            "url": "https://goodsports.by/krossovki"
+          },
+          {
+            "name": "Ботинки",
+            "key": "botinki",
+            "url": "https://goodsports.by/botinki"
+          },
+          {
+            "name": "Сандалии",
+            "key": "sandalii",
+            "url": "https://goodsports.by/sandalii"
+          },
+          {
+            "name": "Шлёпанцы",
+            "key": "shlepantsy",
+            "url": "https://goodsports.by/shlepantsy"
+          },
+          {
+            "name": "Сапоги и полусапоги",
+            "key": "sapogi-i-polusapogi",
+            "url": "https://goodsports.by/sapogi-i-polusapogi"
+          },
+          {
+            "name": "Тапочки",
+            "key": "tapochki",
+            "url": "https://goodsports.by/tapochki"
+          },
+          {
+            "name": "Туфли и балетки",
+            "key": "tufli-i-baletki",
+            "url": "https://goodsports.by/tufli-i-baletki"
+          }
+        ]
+      },
+      {
+        "id": "shoes-3",
+        "name": "Единоборства и тренировки",
+        "leaves": [
+          {
+            "name": "Боксерские ботинки",
+            "key": "bokserskie",
+            "url": "https://goodsports.by/bokserskie"
+          },
+          {
+            "name": "Борцовки",
+            "key": "bortsovki",
+            "url": "https://goodsports.by/bortsovki"
+          },
+          {
+            "name": "Штангетки",
+            "key": "shtangetki",
+            "url": "https://goodsports.by/shtangetki"
+          },
+          {
+            "name": "Получешки",
+            "key": "polucheshki",
+            "url": "https://goodsports.by/polucheshki"
+          },
+          {
+            "name": "Сапожки для разогрева",
+            "key": "sapozhki-dlia-razogreva",
+            "url": "https://goodsports.by/sapozhki-dlia-razogreva"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "accessories",
+    "name": "Аксессуары",
+    "groups": [
+      {
+        "id": "accessories-0",
+        "name": "Сумки и рюкзаки",
+        "leaves": [
+          {
+            "name": "Рюкзаки",
+            "key": "riukzaki",
+            "url": "https://goodsports.by/riukzaki"
+          },
+          {
+            "name": "Сумки",
+            "key": "sumki",
+            "url": "https://goodsports.by/sumki"
+          },
+          {
+            "name": "Мешки для обуви",
+            "key": "meshok-riukzak",
+            "url": "https://goodsports.by/meshok-riukzak"
+          },
+          {
+            "name": "Чемоданы",
+            "key": "chemodany",
+            "url": "https://goodsports.by/chemodany"
+          }
+        ]
+      },
+      {
+        "id": "accessories-1",
+        "name": "Головные уборы и текстиль",
+        "leaves": [
+          {
+            "name": "Шапки",
+            "key": "shapki",
+            "url": "https://goodsports.by/shapki"
+          },
+          {
+            "name": "Бейсболки",
+            "key": "beisbolki",
+            "url": "https://goodsports.by/beisbolki"
+          },
+          {
+            "name": "Банданы",
+            "key": "bandany",
+            "url": "https://goodsports.by/bandany"
+          },
+          {
+            "name": "Снуды",
+            "key": "snudy",
+            "url": "https://goodsports.by/snudy"
+          },
+          {
+            "name": "Шарфы",
+            "key": "sharfy",
+            "url": "https://goodsports.by/sharfy"
+          },
+          {
+            "name": "Носки",
+            "key": "noski",
+            "url": "https://goodsports.by/noski"
+          },
+          {
+            "name": "Гетры",
+            "key": "getry",
+            "url": "https://goodsports.by/getry"
+          },
+          {
+            "name": "Спортивные рукава",
+            "key": "rukava",
+            "url": "https://goodsports.by/rukava"
+          },
+          {
+            "name": "Напульсники",
+            "key": "napulsniki",
+            "url": "https://goodsports.by/napulsniki"
+          },
+          {
+            "name": "Повязки на голову",
+            "key": "poviazka-na-golovu",
+            "url": "https://goodsports.by/poviazka-na-golovu"
+          },
+          {
+            "name": "Полотенца",
+            "key": "polotentsa",
+            "url": "https://goodsports.by/polotentsa"
+          },
+          {
+            "name": "Сеточки для волос",
+            "key": "setochki-dlia-volos",
+            "url": "https://goodsports.by/setochki-dlia-volos"
+          }
+        ]
+      },
+      {
+        "id": "accessories-2",
+        "name": "Защита и поддержка",
+        "leaves": [
+          {
+            "name": "Вратарские перчатки",
+            "key": "vratarskie-perchatki",
+            "url": "https://goodsports.by/vratarskie-perchatki"
+          },
+          {
+            "name": "Тренировочные перчатки",
+            "key": "trenirovochnye-perchatki",
+            "url": "https://goodsports.by/trenirovochnye-perchatki"
+          },
+          {
+            "name": "Футбольные щитки",
+            "key": "shchitki",
+            "url": "https://goodsports.by/shchitki"
+          },
+          {
+            "name": "Шлемы",
+            "key": "shlemy",
+            "url": "https://goodsports.by/shlemy"
+          },
+          {
+            "name": "Бандажи и наколенники",
+            "key": "bandazhi",
+            "url": "https://goodsports.by/bandazhi"
+          },
+          {
+            "name": "Наколенники",
+            "key": "nakolenniki",
+            "url": null
+          },
+          {
+            "name": "Тейпы",
+            "key": "teipy",
+            "url": "https://goodsports.by/teipy"
+          },
+          {
+            "name": "Маски",
+            "key": "maski",
+            "url": "https://goodsports.by/maski"
+          }
+        ]
+      },
+      {
+        "id": "accessories-3",
+        "name": "Спортивные аксессуары",
+        "leaves": [
+          {
+            "name": "Капитанские повязки",
+            "key": "kapitanskie-poviazki",
+            "url": "https://goodsports.by/kapitanskie-poviazki"
+          },
+          {
+            "name": "Аксессуары для плавания",
+            "key": "aksessuary-dlia-plavaniia",
+            "url": "https://goodsports.by/aksessuary-dlia-plavaniia"
+          },
+          {
+            "name": "Аксессуары для хоккея",
+            "key": "aksessuary-dlia-khokkeia",
+            "url": "https://goodsports.by/aksessuary-dlia-khokkeia"
+          },
+          {
+            "name": "Аксессуары для тенниса и бадминтона",
+            "key": "aksessuary-dlia-tennisa-badmintona",
+            "url": "https://goodsports.by/aksessuary-dlia-tennisa-badmintona"
+          },
+          {
+            "name": "Атрибутика болельщика",
+            "key": "atributika-bolelshchika",
+            "url": "https://goodsports.by/atributika-bolelshchika"
+          },
+          {
+            "name": "Очки солнцезащитные",
+            "key": "ochki-solntsezashchitnye",
+            "url": "https://goodsports.by/ochki-solntsezashchitnye"
+          },
+          {
+            "name": "Держатели для номеров",
+            "key": "derzhateli-dlia-nomerov",
+            "url": "https://goodsports.by/derzhateli-dlia-nomerov"
+          },
+          {
+            "name": "Часы спортивные",
+            "key": "chasy-sportivnye",
+            "url": "https://goodsports.by/chasy-sportivnye"
+          }
+        ]
+      },
+      {
+        "id": "accessories-4",
+        "name": "Уход за обувью",
+        "leaves": [
+          {
+            "name": "Стельки для обуви",
+            "key": "stelki-dlia-obuvi",
+            "url": "https://goodsports.by/stelki-dlia-obuvi"
+          },
+          {
+            "name": "Средства для ухода",
+            "key": "sredstva-dlia-ukhoda",
+            "url": "https://goodsports.by/sredstva-dlia-ukhoda"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "inventory",
+    "name": "Инвентарь",
+    "groups": [
+      {
+        "id": "inventory-0",
+        "name": "Мячи",
+        "leaves": [
+          {
+            "name": "Футбольные мячи",
+            "key": "miach-dlia-futbola",
+            "url": "https://goodsports.by/miach-dlia-futbola"
+          },
+          {
+            "name": "Футзальные мячи",
+            "key": "miach-dlia-futzala",
+            "url": "https://goodsports.by/miach-dlia-futzala"
+          },
+          {
+            "name": "Баскетбольные мячи",
+            "key": "miach-dlia-basketbola",
+            "url": "https://goodsports.by/miach-dlia-basketbola"
+          },
+          {
+            "name": "Волейбольные мячи",
+            "key": "miach-dlia-voleibola",
+            "url": "https://goodsports.by/miach-dlia-voleibola"
+          },
+          {
+            "name": "Гандбольные мячи",
+            "key": "miach-dlia-gandbola",
+            "url": "https://goodsports.by/miach-dlia-gandbola"
+          },
+          {
+            "name": "Теннисные",
+            "key": "tennisnye-miachi",
+            "url": "https://goodsports.by/tennisnye-miachi"
+          },
+          {
+            "name": "Сетки и сумки для мячей",
+            "key": "setka-dlia-miachei",
+            "url": "https://goodsports.by/setka-dlia-miachei"
+          }
+        ]
+      },
+      {
+        "id": "inventory-1",
+        "name": "Для тренировки",
+        "leaves": [
+          {
+            "name": "Конусы",
+            "key": "konusy",
+            "url": "https://goodsports.by/konusy"
+          },
+          {
+            "name": "Фишки",
+            "key": "fishki",
+            "url": "https://goodsports.by/fishki"
+          },
+          {
+            "name": "Координационные лестницы",
+            "key": "koordinatsionnye-lestnitsy",
+            "url": "https://goodsports.by/koordinatsionnye-lestnitsy"
+          },
+          {
+            "name": "Кольца координационные",
+            "key": "koltsa-koordinatsionnye",
+            "url": "https://goodsports.by/koltsa-koordinatsionnye"
+          },
+          {
+            "name": "Барьеры",
+            "key": "barery",
+            "url": "https://goodsports.by/barery"
+          },
+          {
+            "name": "Стойки",
+            "key": "stoiki",
+            "url": "https://goodsports.by/stoiki"
+          },
+          {
+            "name": "Водяные базы",
+            "key": "vodianye-bazy",
+            "url": "https://goodsports.by/vodianye-bazy"
+          },
+          {
+            "name": "Скакалки",
+            "key": "skakalki",
+            "url": "https://goodsports.by/skakalki"
+          },
+          {
+            "name": "Тренировочные пояса",
+            "key": "trenirovochnye-poiasa",
+            "url": "https://goodsports.by/trenirovochnye-poiasa"
+          },
+          {
+            "name": "Тренировочные парашюты",
+            "key": "trenirovochnye-parashiuty",
+            "url": "https://goodsports.by/trenirovochnye-parashiuty"
+          },
+          {
+            "name": "Тренировочные манекены",
+            "key": "trenirovochnye-manekeny",
+            "url": "https://goodsports.by/trenirovochnye-manekeny"
+          },
+          {
+            "name": "Тренировочные мишени",
+            "key": "trenirovochnye-misheni",
+            "url": "https://goodsports.by/trenirovochnye-misheni"
+          },
+          {
+            "name": "Гимнастические палки",
+            "key": "gimnasticheskie-palki",
+            "url": "https://goodsports.by/gimnasticheskie-palki"
+          },
+          {
+            "name": "Комплекты инвентаря",
+            "key": "komplekty-inventaria",
+            "url": "https://goodsports.by/komplekty-inventaria"
+          }
+        ]
+      },
+      {
+        "id": "inventory-2",
+        "name": "Для матча и зала",
+        "leaves": [
+          {
+            "name": "Спортивные сетки",
+            "key": "sportivnye-setki",
+            "url": "https://goodsports.by/sportivnye-setki"
+          },
+          {
+            "name": "Баскетбольные кольца",
+            "key": "basketbolnye-koltsa",
+            "url": "https://goodsports.by/basketbolnye-koltsa"
+          },
+          {
+            "name": "Баскетбольное оборудование",
+            "key": "basketbolnoe-oborudovanie",
+            "url": "https://goodsports.by/basketbolnoe-oborudovanie"
+          },
+          {
+            "name": "Спортивные табло",
+            "key": "sportivnye-tablo",
+            "url": "https://goodsports.by/sportivnye-tablo"
+          },
+          {
+            "name": "Ракетки",
+            "key": "raketki",
+            "url": "https://goodsports.by/raketki"
+          },
+          {
+            "name": "Столы для настольного тенниса",
+            "key": "stoly-dlia-nastolnogo-tennisa",
+            "url": "https://goodsports.by/stoly-dlia-nastolnogo-tennisa"
+          },
+          {
+            "name": "Клюшки",
+            "key": "kliushki",
+            "url": "https://goodsports.by/kliushki"
+          },
+          {
+            "name": "Шайбы",
+            "key": "shaiby",
+            "url": "https://goodsports.by/shaiby"
+          }
+        ]
+      },
+      {
+        "id": "inventory-3",
+        "name": "Судейский инвентарь",
+        "leaves": [
+          {
+            "name": "Свистки, секундомеры",
+            "key": "svistki-sekundomery",
+            "url": "https://goodsports.by/svistki-sekundomery"
+          },
+          {
+            "name": "Судейские карточки",
+            "key": "sudeiskie-kartochki",
+            "url": "https://goodsports.by/sudeiskie-kartochki"
+          },
+          {
+            "name": "Футбольные флажки",
+            "key": "sudeiskie-flazhki",
+            "url": "https://goodsports.by/sudeiskie-flazhki"
+          },
+          {
+            "name": "Тактические доски",
+            "key": "takticheskie-doski",
+            "url": "https://goodsports.by/takticheskie-doski"
+          }
+        ]
+      },
+      {
+        "id": "inventory-4",
+        "name": "Дополнительный инвентарь",
+        "leaves": [
+          {
+            "name": "Бутылки",
+            "key": "butylki",
+            "url": "https://goodsports.by/butylki"
+          },
+          {
+            "name": "Подставки для бутылок",
+            "key": "podstavki-dlia-butylok",
+            "url": "https://goodsports.by/podstavki-dlia-butylok"
+          },
+          {
+            "name": "Насосы",
+            "key": "nasosy",
+            "url": "https://goodsports.by/nasosy"
+          },
+          {
+            "name": "Ножницы",
+            "key": "nozhnitsy",
+            "url": "https://goodsports.by/nozhnitsy"
+          },
+          {
+            "name": "Спортивный инвентарь",
+            "key": "sportivnyi-inventar",
+            "url": "https://goodsports.by/sportivnyi-inventar"
+          },
+          {
+            "name": "Расходные материалы для DTF-печати",
+            "key": "raskhodnye-materialy-dlia-dtf-pechati",
+            "url": "https://goodsports.by/raskhodnye-materialy-dlia-dtf-pechati"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "balls",
+    "name": "Мячи",
+    "groups": [
+      {
+        "id": "balls-0",
+        "name": "Командные виды спорта",
+        "leaves": [
+          {
+            "name": "Футбольные мячи",
+            "key": "miach-dlia-futbola",
+            "url": "https://goodsports.by/miach-dlia-futbola"
+          },
+          {
+            "name": "Футзальные мячи",
+            "key": "miach-dlia-futzala",
+            "url": "https://goodsports.by/miach-dlia-futzala"
+          },
+          {
+            "name": "Баскетбольные мячи",
+            "key": "miach-dlia-basketbola",
+            "url": "https://goodsports.by/miach-dlia-basketbola"
+          },
+          {
+            "name": "Волейбольные мячи",
+            "key": "miach-dlia-voleibola",
+            "url": "https://goodsports.by/miach-dlia-voleibola"
+          },
+          {
+            "name": "Гандбольные мячи",
+            "key": "miach-dlia-gandbola",
+            "url": "https://goodsports.by/miach-dlia-gandbola"
+          },
+          {
+            "name": "Для регби",
+            "key": "miach-dlia-regbi",
+            "url": "https://goodsports.by/miach-dlia-regbi"
+          },
+          {
+            "name": "Для водного поло",
+            "key": "miachi-dlia-vodnogo-polo",
+            "url": "https://goodsports.by/miachi-dlia-vodnogo-polo"
+          },
+          {
+            "name": "Для флорбола",
+            "key": "miach-dlia-florbola",
+            "url": "https://goodsports.by/miach-dlia-florbola"
+          }
+        ]
+      },
+      {
+        "id": "balls-1",
+        "name": "Одиночные виды спорта",
+        "leaves": [
+          {
+            "name": "Теннисные",
+            "key": "tennisnye-miachi",
+            "url": "https://goodsports.by/tennisnye-miachi"
+          },
+          {
+            "name": "Для гольфа",
+            "key": "miachi-dlia-golfa",
+            "url": "https://goodsports.by/miachi-dlia-golfa"
+          },
+          {
+            "name": "Для художественной гимнастики",
+            "key": "miachi-dlia-khudozhestvennoi-gimnastiki",
+            "url": "https://goodsports.by/miachi-dlia-khudozhestvennoi-gimnastiki"
+          },
+          {
+            "name": "Мячи для метания",
+            "key": "miach-dlia-metaniia",
+            "url": "https://goodsports.by/miach-dlia-metaniia"
+          },
+          {
+            "name": "Боевые мячи",
+            "key": "miach-boevoi",
+            "url": "https://goodsports.by/miach-boevoi"
+          }
+        ]
+      },
+      {
+        "id": "balls-2",
+        "name": "Фитнес",
+        "leaves": [
+          {
+            "name": "Мячи для пилатеса",
+            "key": "dlia-pilatesa",
+            "url": "https://goodsports.by/dlia-pilatesa"
+          },
+          {
+            "name": "Медболы",
+            "key": "medboly",
+            "url": "https://goodsports.by/medboly"
+          },
+          {
+            "name": "Фитболы",
+            "key": "fitboly",
+            "url": "https://goodsports.by/fitboly"
+          }
+        ]
+      },
+      {
+        "id": "balls-3",
+        "name": "Мячи и аксессуары",
+        "leaves": [
+          {
+            "name": "Детские мячи",
+            "key": "miachi-detskie",
+            "url": "https://goodsports.by/miachi-detskie"
+          },
+          {
+            "name": "Сетки и сумки для мячей",
+            "key": "setka-dlia-miachei",
+            "url": "https://goodsports.by/setka-dlia-miachei"
+          },
+          {
+            "name": "Насосы",
+            "key": "nasosy",
+            "url": "https://goodsports.by/nasosy"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fitness",
+    "name": "Фитнес и тренажёры",
+    "groups": [
+      {
+        "id": "fitness-0",
+        "name": "Кардиотренажёры",
+        "leaves": [
+          {
+            "name": "Беговые дорожки",
+            "key": "begovye-dorozhki",
+            "url": "https://goodsports.by/begovye-dorozhki"
+          },
+          {
+            "name": "Велотренажеры",
+            "key": "velotrenazhery",
+            "url": "https://goodsports.by/velotrenazhery"
+          },
+          {
+            "name": "Эллиптические тренажеры",
+            "key": "ellipticheskie-trenazhery",
+            "url": "https://goodsports.by/ellipticheskie-trenazhery"
+          },
+          {
+            "name": "Степперы",
+            "key": "steppery",
+            "url": "https://goodsports.by/steppery"
+          }
+        ]
+      },
+      {
+        "id": "fitness-1",
+        "name": "Силовые тренажёры",
+        "leaves": [
+          {
+            "name": "Силовые станции",
+            "key": "silovye-stantsii",
+            "url": "https://goodsports.by/silovye-stantsii"
+          },
+          {
+            "name": "Скамьи спортивные",
+            "key": "skami-sportivnye",
+            "url": "https://goodsports.by/skami-sportivnye"
+          },
+          {
+            "name": "Турники",
+            "key": "turniki",
+            "url": "https://goodsports.by/turniki"
+          }
+        ]
+      },
+      {
+        "id": "fitness-2",
+        "name": "Свободные веса",
+        "leaves": [
+          {
+            "name": "Гантели",
+            "key": "ganteli",
+            "url": "https://goodsports.by/ganteli"
+          },
+          {
+            "name": "Гири",
+            "key": "giri",
+            "url": "https://goodsports.by/giri"
+          },
+          {
+            "name": "Штанги",
+            "key": "shtangi",
+            "url": "https://goodsports.by/shtangi"
+          },
+          {
+            "name": "Грифы для штанги, гантелей",
+            "key": "grify",
+            "url": "https://goodsports.by/grify"
+          },
+          {
+            "name": "Диски и блины",
+            "key": "diski-i-bliny",
+            "url": "https://goodsports.by/diski-i-bliny"
+          }
+        ]
+      },
+      {
+        "id": "fitness-3",
+        "name": "Фитнес и йога",
+        "leaves": [
+          {
+            "name": "Эспандеры",
+            "key": "espandery",
+            "url": "https://goodsports.by/espandery"
+          },
+          {
+            "name": "Коврики для фитнеса",
+            "key": "kovriki-dlia-fitnesa",
+            "url": "https://goodsports.by/kovriki-dlia-fitnesa"
+          },
+          {
+            "name": "Скакалки",
+            "key": "skakalki",
+            "url": "https://goodsports.by/skakalki"
+          },
+          {
+            "name": "Гимнастические палки",
+            "key": "gimnasticheskie-palki",
+            "url": "https://goodsports.by/gimnasticheskie-palki"
+          },
+          {
+            "name": "Фитболы",
+            "key": "fitboly",
+            "url": "https://goodsports.by/fitboly"
+          },
+          {
+            "name": "Медболы",
+            "key": "medboly",
+            "url": "https://goodsports.by/medboly"
+          },
+          {
+            "name": "Мячи для пилатеса",
+            "key": "dlia-pilatesa",
+            "url": "https://goodsports.by/dlia-pilatesa"
+          },
+          {
+            "name": "Тренировочные перчатки",
+            "key": "trenirovochnye-perchatki",
+            "url": "https://goodsports.by/trenirovochnye-perchatki"
+          },
+          {
+            "name": "Спортивный инвентарь",
+            "key": "sportivnyi-inventar",
+            "url": "https://goodsports.by/sportivnyi-inventar"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "outdoor",
+    "name": "Активный отдых",
+    "groups": [
+      {
+        "id": "outdoor-0",
+        "name": "Туризм и кемпинг",
+        "leaves": [
+          {
+            "name": "Палатки",
+            "key": "palatki",
+            "url": "https://goodsports.by/palatki"
+          },
+          {
+            "name": "Спальные мешки",
+            "key": "spalnye-meshki",
+            "url": "https://goodsports.by/spalnye-meshki"
+          },
+          {
+            "name": "Кемпинговая мебель",
+            "key": "kempingovaia-mebel",
+            "url": "https://goodsports.by/kempingovaia-mebel"
+          },
+          {
+            "name": "Кресла-качалки",
+            "key": "kresla-kachalki",
+            "url": "https://goodsports.by/kresla-kachalki"
+          }
+        ]
+      },
+      {
+        "id": "outdoor-1",
+        "name": "Самокаты, скейтборды и батуты",
+        "leaves": [
+          {
+            "name": "Самокаты",
+            "key": "samokaty",
+            "url": "https://goodsports.by/samokaty"
+          },
+          {
+            "name": "Скейтборды",
+            "key": "skeitbordy",
+            "url": "https://goodsports.by/skeitbordy"
+          },
+          {
+            "name": "Батуты",
+            "key": "batuty",
+            "url": "https://goodsports.by/batuty"
+          },
+          {
+            "name": "Аксессуары для батута",
+            "key": "aksessuary-dlia-batutov",
+            "url": "https://goodsports.by/aksessuary-dlia-batutov"
+          },
+          {
+            "name": "Шлемы",
+            "key": "shlemy",
+            "url": "https://goodsports.by/shlemy"
+          }
+        ]
+      },
+      {
+        "id": "outdoor-2",
+        "name": "Водный спорт",
+        "leaves": [
+          {
+            "name": "Аксессуары для сапборда",
+            "key": "aksessuary-dlia-sapbordov",
+            "url": "https://goodsports.by/aksessuary-dlia-sapbordov"
+          },
+          {
+            "name": "Аксессуары для плавания",
+            "key": "aksessuary-dlia-plavaniia",
+            "url": "https://goodsports.by/aksessuary-dlia-plavaniia"
+          }
+        ]
+      },
+      {
+        "id": "outdoor-3",
+        "name": "Ходьба",
+        "leaves": [
+          {
+            "name": "Палки для ходьбы",
+            "key": "palki-dlia-khodby",
+            "url": "https://goodsports.by/palki-dlia-khodby"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "recovery",
+    "name": "Массаж и восстановление",
+    "groups": [
+      {
+        "id": "recovery-0",
+        "name": "Массажёры",
+        "leaves": [
+          {
+            "name": "Вибромассажеры",
+            "key": "vibromassazhery",
+            "url": "https://goodsports.by/vibromassazhery"
+          },
+          {
+            "name": "Ролики массажные",
+            "key": "roliki-massazhnye",
+            "url": "https://goodsports.by/roliki-massazhnye"
+          },
+          {
+            "name": "Мячи массажные",
+            "key": "miachi-massazhnye",
+            "url": "https://goodsports.by/miachi-massazhnye"
+          },
+          {
+            "name": "Обручи массажные",
+            "key": "obruchi-massazhnye",
+            "url": "https://goodsports.by/obruchi-massazhnye"
+          }
+        ]
+      },
+      {
+        "id": "recovery-1",
+        "name": "Оборудование и средства",
+        "leaves": [
+          {
+            "name": "Массажные столы",
+            "key": "massazhnye-stoly",
+            "url": "https://goodsports.by/massazhnye-stoly"
+          },
+          {
+            "name": "Средства для массажа",
+            "key": "sredstva-dlia-massazha",
+            "url": "https://goodsports.by/sredstva-dlia-massazha"
+          },
+          {
+            "name": "Оборудование для реабилитации и восстановления",
+            "key": "oborudovanie-dlia-reabilitatsii-i-vosstanovleniia",
+            "url": "https://goodsports.by/oborudovanie-dlia-reabilitatsii-i-vosstanovleniia"
+          }
+        ]
+      },
+      {
+        "id": "recovery-2",
+        "name": "Восстановление и поддержка",
+        "leaves": [
+          {
+            "name": "Диски балансировочные",
+            "key": "diski-balansirovochnye",
+            "url": "https://goodsports.by/diski-balansirovochnye"
+          },
+          {
+            "name": "Бандажи и наколенники",
+            "key": "bandazhi",
+            "url": "https://goodsports.by/bandazhi"
+          },
+          {
+            "name": "Наколенники",
+            "key": "nakolenniki",
+            "url": null
+          },
+          {
+            "name": "Тейпы",
+            "key": "teipy",
+            "url": "https://goodsports.by/teipy"
+          }
+        ]
+      }
+    ]
+  }
+]
