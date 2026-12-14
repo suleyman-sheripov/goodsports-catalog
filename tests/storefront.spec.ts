@@ -216,8 +216,8 @@ test('desktop Catalog restores the sidebar menu; illustrated cards stay mobile-o
   await expect(dialog.locator('.catalog-tab')).toHaveCount(11);
   await expect(dialog.locator('.catalog-column')).toHaveCount(3);
   await expect(dialog.locator('#desktop-catalog-title')).toHaveText('Взрослым');
-  await dialog.locator('[data-desktop-audience="women"]').click();
-  await expect(dialog.locator('.catalog-link[href*="audience=women"]').first()).toBeVisible();
+  await expect(dialog.locator('[data-desktop-audience]')).toHaveCount(0);
+  await expect(dialog.locator('#open-section')).toHaveAttribute('href','?catalog-section=adults');
   await dialog.locator('[data-desktop-section="shoes"]').hover();
   await expect(dialog.locator('#desktop-catalog-title')).toHaveText('Обувь');
   await expect(dialog.locator('.catalog-link').first()).toBeVisible();
@@ -234,9 +234,8 @@ test('adult size selections, category illustrations and card basket', async ({pa
     await page.locator('#catalog-trigger').click();
     await expect(page.locator('.catalog-tab img')).toHaveCount(11);
     await expect(page.locator('.desktop-catalog-frame .menu-feature')).toHaveCount(0);
-    await page.locator('[data-desktop-audience=women]').click();
     await page.locator('.desktop-catalog-frame .size-choice').filter({hasText:'3XL'}).click();
-    await expect(page).toHaveURL(/audience=women/);
+    await expect(page).toHaveURL(/size=3XL/);
   } else {
     await page.locator('[data-mobile-catalog]').click();
     await page.locator('[data-select-section=adults]').click();
@@ -267,9 +266,10 @@ test('banner, category bounds and surface backgrounds',async ({page},testInfo)=>
     await page.evaluate(()=>document.fonts.ready);
     const rects=await page.evaluate(()=>{
       const r=(sel:string)=>document.querySelector(sel)!.getBoundingClientRect();
-      return {delta:Math.max(Math.abs(r('.hero-banner').top-r('.quick-categories').top),Math.abs(r('.hero-banner').bottom-r('.quick-categories').bottom)),
+      return {delta:Math.abs(r('.hero-banner').width-r('.quick-grid').width), below:r('.quick-grid').top >= r('.hero-banner').bottom,
       clipped:[...document.querySelectorAll('.quick-grid a')].filter(a=>a.scrollHeight>a.clientHeight+1||a.scrollWidth>a.clientWidth+1).length};
     });
+    expect(rects.below).toBe(true);
     expect(rects.delta).toBeLessThan(1);
     expect(rects.clipped).toBe(0);
   }
@@ -318,7 +318,7 @@ test('category shortcuts have complete rows and the product gallery has one cove
       }
       return Object.values(counts);
     });
-    expect(rows).toEqual(mobile ? [3,3] : width < 1000 ? [6] : [2,2,2]);
+    expect(rows).toEqual(width < 370 ? [2,2,2] : width < 1000 ? [3,3] : [6]);
   }
   await page.goto('?product=FN4191001-000-WOM');
   await expect(page.locator('.product-photo')).toHaveAttribute('href', /^https:\/\/goodsports.by\//);
@@ -330,4 +330,52 @@ test('category shortcuts have complete rows and the product gallery has one cove
   });
   expect(gallery[1]).toBe(true);
   if (mobile) expect(gallery[0]).toBeLessThanOrEqual(844 * 0.56 + 1);
+});
+
+test('all desktop sections keep the same centered dialog and navigation link', async ({page},testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop');
+  await page.goto('./');
+  await page.locator('#catalog-trigger').click();
+  for (const [width,height] of [[1440,960],[1000,720],[768,660]]) {
+    await page.setViewportSize({width,height});
+    await page.evaluate(()=>document.fonts.ready);
+    const dialog = page.locator('#catalog-dialog');
+    const box = (await dialog.boundingBox())!;
+    const link = dialog.locator('#open-section');
+    const anchor = await link.boundingBox();
+    expect(Math.abs(2*box.x+box.width-width)).toBeLessThan(2);
+    expect(Math.abs(2*box.y+box.height-height)).toBeLessThan(2);
+    for(const tab of await dialog.locator('.catalog-tab').all()){
+      await tab.click();
+      await expect(link).toHaveAttribute('href','?catalog-section='+await tab.getAttribute('data-desktop-section'));
+      expect(await dialog.boundingBox()).toEqual(box);
+      expect(await link.boundingBox()).toEqual(anchor);
+    }
+    await expect(dialog.locator('.tree-unavailable small')).toHaveText('Пока недоступно');
+    await expect(dialog.locator('.catalog-quick a').last()).toBeInViewport();
+  }
+});
+
+test('group shortcuts expand, collapse and navigate, and model fit filters survive refresh',async ({page})=>{
+  await page.goto('?catalog-group=adults-0');
+  const nav = page.locator('.group-shortcuts');
+  await expect(nav.locator('a:visible')).toHaveCount(5);
+  await nav.getByRole('button',{name:'Ещё 7'}).click();
+  await expect(nav.locator('a:visible')).toHaveCount(12);
+  await nav.getByRole('button',{name:'Свернуть'}).click();
+  await expect(nav.locator('a:visible')).toHaveCount(5);
+  await page.goto('?catalog-group=adults-1');
+  await page.getByRole('link',{name:'Лонгсливы',exact:true}).first().click();
+  const products = page.locator('.product-grid .card');
+  await expect(products).toHaveCount(16);
+  await page.locator('[data-fit=women]').click();
+  await expect(products).toHaveCount(5);
+  await expect(page.locator('.assortment-link a')).toHaveAttribute('href','https://goodsports.by/longslivy/zhenskie');
+  await page.reload();
+  await expect(page.locator('[data-fit=women]')).toHaveAttribute('aria-pressed','true');
+  await expect(products).toHaveCount(5);
+  await page.locator('[data-fit=unisex]').click();
+  await expect(products).toHaveCount(11);
+  await page.locator('[data-fit=""]').click();
+  await expect(products).toHaveCount(16);
 });

@@ -236,7 +236,7 @@ export function startStorefront() {
       description: 'Спортивная форма, обувь, экипировка оптом и в розницу', action: 'Смотреть каталог',
     },
     {
-      key: 'futsal', title: 'Футзалки', description: 'Для точных пасов и молниеносных ударов', action: 'Выбрать модель',
+      key: 'futsal', title: 'Футзалки', description: 'Для точных пасов и молниеносных ударов', action: 'Выбрать футзалки',
     },
     {
       key: 'dealers', title: 'Ищете надёжного поставщика?', description: 'Давайте расти вместе!', action: 'Стать дилером',
@@ -244,7 +244,7 @@ export function startStorefront() {
       offer: 'Скидка 50% на первый заказ',
     },
     {
-      key: 'teams', title: 'Экипировка команд под ключ', action: 'Получить расчёт',
+      key: 'teams', title: 'Экипировка команд под ключ', action: 'Подобрать форму',
       benefits: 'Разработка дизайна · Более 500 000 ед. в наличии · Нанесение за 5–7 дней · Размеры от 110 до 14XL',
       offer: 'Скидка до 50% при заказе оптом',
     },
@@ -259,9 +259,8 @@ export function startStorefront() {
     const heroHtml = '<section class="hero" aria-label="Предложения GOODSPORTS"></section>';
     const quickTiles = [store.blocks[0].tiles[0], store.blocks[0].tiles[1], store.blocks[1].tiles[0],
       store.blocks[2].tiles[0], store.blocks[3].tiles[0], store.blocks[4].tiles[0]];
-    const quick = '<section class="quick-categories"><div class="section-head"><h2>Категории</h2><a href="?section=all">Весь каталог</a></div>' +
-      '<div class="quick-grid">' + quickTiles.map(tile => '<a href="' + safe(originalOrCategory(tile.url)) + '"><img src="' +
-      safe(tile.image) + '" alt="" width="160" height="100"><strong>' + safe(tile.label) + '</strong></a>').join('') + '</div></section>';
+    const quick = '<nav class="quick-grid" aria-label="Популярные категории">' +
+      quickTiles.map(tile => '<a href="' + safe(originalOrCategory(tile.url)) + '">' + safe(tile.label) + '</a>').join('') + '</nav>';
     const coverage = [['FG', 'Натуральный газон', 'butsy'], ['AG', 'Искусственный газон', 'butsy'],
       ['TF', 'Короткий ворс', 'shipovki'], ['IN', 'Спортивный зал', 'futzalki']];
     const coverageHTML = '<section class="home-coverage"><div class="section-head"><h2>Подберите бутсы по покрытию</h2></div><div class="coverage-grid">' +
@@ -318,10 +317,27 @@ export function startStorefront() {
     });
   }
 
-  function listProducts(ids) {
+  // Treat unisex as one separate choice. Products without tags stay in "Все модели".
+  function fitOf(product) {
+    const tags = product.audience;
+    if (tags.includes('women')) return tags.includes('men') ? 'unisex' : 'women';
+    return tags.includes('men') ? 'men' : '';
+  }
+
+  function fitFilter(ids) {
+    const available = new Set(ids.map(id => fitOf(store.products[id])).filter(Boolean));
+    if (available.size < 2) return '';
+    const options = [['','Все модели'],['women','Женские'],['men','Мужские'],['unisex','Унисекс']];
+    return '<div class="fit-filter" role="group" aria-label="Для кого">' +
+      options.filter(([key]) => !key || available.has(key)).map(([key,label]) =>
+        '<button type="button" data-fit="' + key + '">' + label + '</button>'
+      ).join('') + '</div>';
+  }
+
+  function listProducts(ids, showFit = false) {
     if (!ids.length) return '';
     const brands = [...new Set(ids.map(sku => store.products[sku].brand).filter(Boolean))].sort();
-    return '<div class="results-layout"><div class="list-actions"><span class="product-count" id="product-count" aria-live="polite"></span>' +
+    return (showFit ? fitFilter(ids) : '') + '<div class="results-layout"><div class="list-actions"><span class="product-count" id="product-count" aria-live="polite"></span>' +
       '<div class="filter-controls"><label>Бренд <select id="brand-filter"><option value="">Все</option>' +
       brands.map(brand => '<option>' + safe(brand) + '</option>').join('') +
       '</select></label><label>Сортировка <select id="sort-products"><option value="">По умолчанию</option><option value="low">Сначала дешевле</option>' +
@@ -335,10 +351,29 @@ export function startStorefront() {
     const brand = document.querySelector('#brand-filter');
     const order = document.querySelector('#sort-products');
     const more = document.querySelector('#more-products');
+    const choices = [...main.querySelectorAll('[data-fit]')];
+    let fit = choices.find(button => button.dataset.fit === query.get('fit'))?.dataset.fit || '';
     let limit = displayLimit;
+    choices.forEach(button => button.addEventListener('click', () => {
+      fit = button.dataset.fit;
+      const url = new URL(location.href);
+      if (fit) url.searchParams.set('fit',fit);
+      else url.searchParams.delete('fit');
+      history.replaceState(history.state, '', url);
+      limit = displayLimit;
+      draw();
+    }));
     function draw() {
       const visibleIds = query.has('saved') ? ids.filter(favoriteStore.has) : ids;
-      const items = visibleIds.map(sku => store.products[sku]).filter(product => !brand.value || brand.value === product.brand);
+      choices.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.fit === fit)));
+      const items = visibleIds.map(sku => store.products[sku]).filter(product =>
+        (!fit || fitOf(product) === fit) && (!brand.value || brand.value === product.brand));
+      const catalogLink = main.querySelector('.assortment-link a');
+      if (catalogLink) {
+        const category = store.categories[query.get('category')];
+        catalogLink.dataset.original ||= catalogLink.href;
+        catalogLink.href = category.variants?.[fit] || catalogLink.dataset.original;
+      }
       if (order.value) items.sort((a,b) => {
         if (a.price === null) return b.price === null ? 0 : 1;
         if (b.price === null) return -1;
@@ -424,8 +459,9 @@ export function startStorefront() {
       page(title, trail, '<div class="empty-state"><strong>Категория пока недоступна</strong><p>Когда появится рабочая страница, здесь будет доступен ассортимент.</p><a class="store-link" href="?menu=accessories">Вернуться в каталог</a></div>');
       return;
     }
-    const nativeUrl = approvedPath?.leaf.url || cat.variants?.[audience] || cat.url;
-    const selection = ids.length ? listProducts(ids) + externalLink(nativeUrl, 'Весь ассортимент на GOODS­PORTS.BY') :
+    const nativeUrl = cat.variants?.[audience] || approvedPath?.leaf.url || cat.url;
+    const selection = ids.length ? listProducts(ids, !audience || audience === 'adults') +
+      '<div class="assortment-link">' + externalLink(nativeUrl, 'Весь ассортимент на GOODS­PORTS.BY') + '</div>' :
       '<div class="empty-state"><strong>Подборка для этого раздела пока недоступна</strong><p>' +
       (cat.unverified ? 'Проверьте раздел в действующем каталоге магазина.' : 'Товары и наличие можно проверить на сайте магазина.') +
       '</p><a class="store-link" href="' + safe(cat.unverified ? base + '/products' : nativeUrl) + '">Открыть GOODS­PORTS.BY</a>' +
@@ -449,7 +485,7 @@ export function startStorefront() {
       const filters = '<nav class="size-links" aria-label="Размер">' + [null,...largeSizes.leaves].map(l=>
         '<a href="'+safe(all+(l?'&size='+l.size:''))+'"'+(size===l?.size?' aria-current="page"':'')+'>'+(l?.name||'Все')+'</a>').join('') + '</nav>';
       page(group.name, [['Каталог','?menu=adults'],[section.name,sectionHref(section,audience)],[group.name,'']],
-        filters + (ids.length ? listProducts(ids) : '<p>Для этого размера в подборке пока нет моделей.</p>'));
+        filters + (ids.length ? listProducts(ids, !audience) : '<p>Для этого размера в подборке пока нет моделей.</p>'));
       bindList(ids);
       return;
     }
@@ -459,8 +495,29 @@ export function startStorefront() {
     const title = group?.name || audiences[audience] || section.name;
     const crumbs = [['Каталог', '?menu=all'], [section.name, group ? sectionHref(section, audience) : '']];
     if (group) crumbs.push([group.name, '']);
-    const menu = groups.map(g => '<section class="tree-landing-group"><h2>' + safe(g.name) + '</h2><div class="tree-landing-leaves">' + g.leaves.map(l => leafMarkup(section, g, l, store, safe, audience)).join('') + '</div>' + (group ? '' : '<a class="tree-all" href="' + safe(groupHref(g, audience)) + '">Смотреть все</a>') + '</section>').join('');
-    page(title, crumbs, '<div class="tree-landing-grid">' + menu + '</div>' + (ids.length ? '<h2 class="list-heading">Подборка товаров</h2>' + listProducts(ids) : '') + '<a class="tree-map-link" href="' + mapUrl + '">Полная карта каталога</a>');
+    const linksFor = g => g.leaves.map(l => leafMarkup(section, g, l, store, safe, audience));
+    const links = group ? linksFor(group) : [];
+    const menu = group
+      ? '<nav class="group-shortcuts" aria-label="Категории">' + links.slice(0,5).join('') +
+        (links.length > 5 ? '<span id="extra-categories" hidden>' + links.slice(5).join('') +
+          '</span><button type="button" aria-controls="extra-categories" aria-expanded="false">Ещё ' + (links.length-5) + '</button>' : '') + '</nav>'
+      : '<div class="tree-landing-grid">' + groups.map(g => '<section class="tree-landing-group"><h2>' + safe(g.name) +
+        '</h2><div class="tree-landing-leaves">' + linksFor(g).join('') +
+        '</div><a class="tree-all" href="' + safe(groupHref(g,audience)) + '">Смотреть все</a></section>').join('') + '</div>';
+    const heading = group ? '' : '<h2 class="list-heading">Подборка товаров</h2>';
+    page(title, crumbs, menu + (ids.length ? heading + listProducts(ids, section.id === 'adults' && !audience) : '') +
+      '<a class="tree-map-link" href="' + mapUrl + '">Полная карта каталога</a>');
+    const extra = main.querySelector('#extra-categories');
+    if (extra) {
+      const toggle = extra.nextElementSibling;
+      const label = toggle.textContent;
+      toggle.addEventListener('click', () => {
+        extra.hidden = !extra.hidden;
+        toggle.setAttribute('aria-expanded',String(!extra.hidden));
+        toggle.textContent = extra.hidden ? label : 'Свернуть';
+        if (!extra.hidden) extra.querySelector('a')?.focus({preventScroll:true});
+      });
+    }
     bindList(ids);
   }
 

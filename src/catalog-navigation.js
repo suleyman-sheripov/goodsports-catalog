@@ -118,37 +118,29 @@ export function initCatalogNavigation({ store, safe, icon, header, dialog, mobil
   scrim.addEventListener('pointerdown',e=>e.preventDefault());
   scrim.addEventListener('click',()=>closeBrowse(true));
   document.addEventListener('pointerdown',e=>{if(active&&e.target!==scrim&&!browseNav.contains(e.target))closeBrowse();});
-  // Restore the former desktop rail-and-columns menu, while using the approved
-  // tree as the only source of section, group and category names and URLs.
+  // The dialog header stays mounted while the selected section changes.
   const desktopFrame = dialog.querySelector('.desktop-catalog-frame');
   const mobileFrame = dialog.querySelector('.tree-picker-frame');
   const desktopTabs = dialog.querySelector('#catalog-tabs');
   const desktopTitle = dialog.querySelector('#desktop-catalog-title');
   const desktopContent = dialog.querySelector('#desktop-catalog-content');
-  const desktopFilters = dialog.querySelector('#catalog-audience');
+  const openSection = dialog.querySelector('#open-section');
   let desktopSection = treeSections.get(current) || tree[0];
-  let desktopAudience = desktopSection.id === 'adults' && ['women','men'].includes(query.get('audience')) ? query.get('audience') : '';
   let desktopHoverTimer;
   desktopTabs.innerHTML = tree.map(s=>'<button class="catalog-tab" type="button" data-desktop-section="'+s.id+'" aria-controls="desktop-catalog-content" aria-pressed="false"><img src="media/guide/'+s.id+'.webp" width="38" height="38" alt=""><span>'+safe(s.name)+'</span></button>').join('');
   function renderDesktop(s=desktopSection) {
-    if(s!==desktopSection) desktopAudience='';
     desktopSection=s;
     desktopTitle.textContent=s.name;
-    desktopFilters.setAttribute('role','group');
-    desktopFilters.setAttribute('aria-label','Показывать товары для выбранной аудитории');
     desktopTabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.desktopSection===s.id)));
-    desktopFilters.innerHTML=s.id==='adults'?[['','Все'],['women','Женщинам'],['men','Мужчинам']].map(([value,label])=>'<button type="button" data-desktop-audience="'+value+'" aria-pressed="'+String(desktopAudience===value)+'">'+label+'</button>').join(''):'';
-    desktopFilters.querySelectorAll('button').forEach(button=>{
-      button.title = button.dataset.desktopAudience === 'women' ? 'Показать женские товары в категориях' : button.dataset.desktopAudience === 'men' ? 'Показать мужские товары в категориях' : 'Показать все товары для взрослых';
-    });
+    openSection.href = sectionHref(s);
     const columns=[[],[],[]], weight=[0,0,0];
     s.groups.forEach((g,index)=>{
       const i=s.id==="adults" ? index%3 : index<3 ? index : weight.indexOf(Math.min(...weight));
-      const links=g.leaves.slice(0,7).map(l=>leafMarkup(s,g,l,store,safe,desktopAudience).replace('class="tree-leaf','class="catalog-link tree-leaf')).join('');
-      columns[i].push('<section class="catalog-group"><div class="group-heading"><h3>'+safe(g.name)+'</h3></div>'+links+'<a class="group-all" href="'+safe(groupHref(g,desktopAudience))+'" aria-label="Смотреть все: '+safe(g.name)+'">Смотреть все</a></section>');
+      const links=g.leaves.slice(0,7).map(l=>leafMarkup(s,g,l,store,safe).replace('class="tree-leaf','class="catalog-link tree-leaf')).join('');
+      columns[i].push('<section class="catalog-group"><div class="group-heading"><h3>'+safe(g.name)+'</h3></div>'+links+'<a class="group-all" href="'+safe(groupHref(g))+'" aria-label="Смотреть все: '+safe(g.name)+'">Смотреть все</a></section>');
       weight[i]+=Math.min(g.leaves.length,7)+2;
     });
-    desktopContent.innerHTML='<div class="catalog-columns">'+columns.map(items=>'<div class="catalog-column">'+items.join('')+'</div>').join('')+'</div><div class="end-link"><a class="store-link" href="'+safe(sectionHref(s,desktopAudience))+'">Весь раздел</a> <a class="tree-map-link" href="'+mapUrl+'">Полная карта каталога</a></div>';
+    desktopContent.innerHTML='<div class="catalog-columns">'+columns.map(items=>'<div class="catalog-column">'+items.join('')+'</div>').join('')+'</div><div class="end-link"><a class="tree-map-link" href="'+mapUrl+'">Полная карта каталога</a></div>';
     desktopContent.scrollTop=0;
   }
   function openDesktop(event, initialSection) {
@@ -156,13 +148,10 @@ export function initCatalogNavigation({ store, safe, icon, header, dialog, mobil
     closeBrowse();
     trigger=event?.currentTarget||desktopTrigger;
     if(initialSection)desktopSection=initialSection;
-    if(desktopSection.id!=='adults')desktopAudience='';
     header.removeAttribute('data-scroll-hidden');
     dialog.classList.remove('tree-picker');
     desktopFrame.hidden=false;mobileFrame.hidden=true;
     dialog.setAttribute('aria-labelledby','desktop-catalog-title');
-    if(header.getBoundingClientRect().bottom<header.offsetHeight/2)window.scrollTo(0,0);
-    dialog.style.setProperty('--dialog-top',Math.max(0,header.getBoundingClientRect().bottom)+'px');
     desktopTrigger.setAttribute('aria-expanded','true');
     desktopTrigger.querySelector('[data-icon]').innerHTML=icon('close');
     renderDesktop();
@@ -188,13 +177,6 @@ export function initCatalogNavigation({ store, safe, icon, header, dialog, mobil
     const i=tree.findIndex(s=>s.id===button.dataset.desktopSection);
     const next=e.key==='Home'?0:e.key==='End'?tree.length-1:(i+(e.key==='ArrowDown'?1:-1)+tree.length)%tree.length;
     renderDesktop(tree[next]);desktopTabs.children[next].focus();
-  });
-  desktopFilters.addEventListener('click',e=>{
-    const button=e.target.closest('[data-desktop-audience]');
-    if(!button)return;
-    desktopAudience=button.dataset.desktopAudience;
-    renderDesktop();
-    desktopFilters.querySelector('[aria-pressed="true"]')?.focus();
   });
   // Illustrated, sequential picker for mobile only.
   const positionKey=()=>group?.id||section?.id||'root';
