@@ -274,3 +274,31 @@ test('banner, category bounds and surface backgrounds',async ({page},testInfo)=>
     expect(rects.clipped).toBe(0);
   }
 });
+
+test('the header, campaigns, product rows and footer share the storefront grid', async ({ page }, testInfo) => {
+  const mobile = testInfo.project.name === 'mobile';
+  const sizes = mobile ? [[320, 16], [390, 16]] : [[768, 24], [1440, 48]];
+  await page.goto('./');
+  await page.locator('.card-image').first().waitFor();
+  for (const [width, margin] of sizes) {
+    await page.setViewportSize({ width, height: 900 });
+    const grid = await page.evaluate(async () => {
+      await document.fonts.ready;
+      const rect = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
+      const logos = [...document.querySelectorAll<HTMLImageElement>('.brand-home img, .footer-logo img')];
+      await Promise.all(logos.map(img => img.decode()));
+      return {
+        marks: logos.map(img => img.src.split('/').pop()),
+        edges: ['.header-main', '.hero-banner', '.product-row', '.footer-top'].map(s => rect(s).left),
+        overflow: document.documentElement.scrollWidth - innerWidth,
+        controls: rect('.catalog-trigger').height - rect('.site-search').height,
+        centered: (rect('.brand-home').left + rect('.brand-home').right - innerWidth) / 2,
+      };
+    });
+    expect(grid.marks).toEqual(['variant-08-on-light.svg', 'variant-08-on-dark.svg']);
+    expect(grid.edges).toEqual([margin, margin, margin, margin]);
+    expect(grid.overflow).toBe(0);
+    if (mobile) expect(Math.abs(grid.centered)).toBeLessThan(1);
+    else expect(grid.controls).toBe(0);
+  }
+});
