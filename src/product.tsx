@@ -1,3 +1,4 @@
+import { CartButton } from './basket';
 import { useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 
 export interface Product {
@@ -55,7 +56,7 @@ export function ProductCards({ cards, favorites, badge }: { cards: ProductCardMo
       <div className="card-body tw:flex tw:flex-1 tw:flex-col">
         {product.brand && <span className="card-brand">{product.brand}</span>}
         <a className="card-title" href={href}>{product.title}</a>
-        {price && <strong className="card-price">{price}</strong>}
+        <div className="card-order">{price && <strong className="card-price">{price}</strong>}<CartButton product={product}/></div>
       </div>
     </article>
   ));

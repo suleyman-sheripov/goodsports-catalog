@@ -1,4 +1,5 @@
-import { tree, treeSections, treeGroups, sectionHref, groupHref, leafKey, leafAudience, leafMarkup, findPath, initCatalogNavigation, mapUrl } from './catalog-navigation';
+import { mountBasket } from './basket';
+import { largeSizes, tree, treeSections, treeGroups, sectionHref, groupHref, leafKey, leafAudience, leafMarkup, findPath, initCatalogNavigation, mapUrl } from './catalog-navigation';
 import { mountHomeBanner, mountPromoBanners, mountProductCards, mountProductPage, unmountProductCards } from './views';
 import { initMobileHeader } from './mobile-header';
 
@@ -263,7 +264,7 @@ export function startStorefront() {
     const coverage = [['FG', 'Натуральный газон', 'butsy'], ['AG', 'Искусственный газон', 'butsy'],
       ['TF', 'Короткий ворс', 'shipovki'], ['IN', 'Спортивный зал', 'futzalki']];
     const coverageHTML = '<section class="home-coverage"><div class="section-head"><h2>Подберите бутсы по покрытию</h2></div><div class="coverage-grid">' +
-      coverage.map(([code, label, key]) => '<a href="' + safe(route({ category: key, sole: code })) + '"><img src="media/guide/' + code + '.webp" width="160" height="160" loading="lazy" alt=""><strong>' + code + '</strong><span>' + label + '</span></a>').join('') + '</div></section>';
+      coverage.map(([code, label, key]) => '<a href="' + safe(route({ category: key, sole: code })) + '" data-pitch="' + code + '"><strong>' + code + '</strong><span>' + label + '</span></a>').join('') + '</div></section>';
     const promo = '<section class="home-promo" aria-label="Подборки GoodSports"></section>';
     const brands = '<section class="home-brands"><div class="section-head"><h2>Бренды</h2><a href="?section=brands">Все бренды</a></div>' +
       '<div class="brand-grid">' + [['KELME', 'brand-kelme'], ['FN', 'brand-fn']].map(([name, photo]) => '<a class="brand-feature" href="' + safe(route({ brand: name })) + '"><strong>' + name + '</strong><img src="media/' + photo + '.webp" loading="lazy" alt=""></a>').join('') + '</div></section>';
@@ -437,10 +438,24 @@ export function startStorefront() {
 
   function renderTreeLanding(section, group, selectedAudience = '') {
     const audience = section.id === 'adults' && ['women','men'].includes(selectedAudience) ? selectedAudience : '';
+    if (group === largeSizes) {
+      const size = largeSizes.leaves.find(l=>l.size === query.get('size'))?.size;
+      const all = groupHref(group, audience);
+      const keys = section.groups.slice(0,3).flatMap(g => g.leaves.map(l => leafKey(l,store)));
+      const ids = idsFor(keys, audience || 'adults').filter(sku => window.GS_PRODUCT_DETAILS?.[sku]?.sizes?.some(
+        option => option.available && largeSizes.leaves.some(l => l.size===option.label && (!size || l.size===size))
+      ));
+      const filters = '<nav class="size-links" aria-label="Размер">' + [null,...largeSizes.leaves].map(l=>
+        '<a href="'+safe(all+(l?'&size='+l.size:''))+'"'+(size===l?.size?' aria-current="page"':'')+'>'+(l?.name||'Все')+'</a>').join('') + '</nav>';
+      page(group.name, [['Каталог','?menu=adults'],[section.name,sectionHref(section,audience)],[group.name,'']],
+        filters + (ids.length ? listProducts(ids) : '<p>Для этого размера в подборке пока нет моделей.</p>'));
+      bindList(ids);
+      return;
+    }
     const groups = group ? [group] : section.groups;
     const keys = groups.flatMap(g => g.leaves.filter(l => l.url).map(l => leafKey(l, store))).filter(Boolean);
     const ids = idsFor(keys, audience || leafAudience(section));
-    const title = group?.name || section.name;
+    const title = group?.name || audiences[audience] || section.name;
     const crumbs = [['Каталог', '?menu=all'], [section.name, group ? sectionHref(section, audience) : '']];
     if (group) crumbs.push([group.name, '']);
     const menu = groups.map(g => '<section class="tree-landing-group"><h2>' + safe(g.name) + '</h2><div class="tree-landing-leaves">' + g.leaves.map(l => leafMarkup(section, g, l, store, safe, audience)).join('') + '</div>' + (group ? '' : '<a class="tree-all" href="' + safe(groupHref(g, audience)) + '">Смотреть все</a>') + '</section>').join('');
@@ -519,6 +534,7 @@ export function startStorefront() {
   }
 
   iconsIn(document);
+  mountBasket(store.products, window.GS_PRODUCT_DETAILS || {}, priceFor);
   initCatalogNavigation({ store, safe, icon, header, dialog, mobile, query });
   initMobileHeader(header, dialog, mobile);
   const audience = cleanAudience(query.get('audience'));

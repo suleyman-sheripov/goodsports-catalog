@@ -227,3 +227,50 @@ test('desktop Catalog restores the sidebar menu; illustrated cards stay mobile-o
   await page.locator('[data-tree-section="shoes"]').hover();
   await expect(page.locator('#browse-panel')).toBeVisible();
 });
+
+test('adult size selections, category illustrations and card basket', async ({page},testInfo)=>{
+  await page.goto('./');
+  if(testInfo.project.name==='desktop'){
+    await page.locator('#catalog-trigger').click();
+    await expect(page.locator('.catalog-tab img')).toHaveCount(11);
+    await expect(page.locator('.desktop-catalog-frame .menu-feature')).toHaveCount(0);
+    await page.locator('[data-desktop-audience=women]').click();
+    await page.locator('.desktop-catalog-frame .size-choice').filter({hasText:'3XL'}).click();
+    await expect(page).toHaveURL(/audience=women/);
+  } else {
+    await page.locator('[data-mobile-catalog]').click();
+    await page.locator('[data-select-section=adults]').click();
+    await page.locator('[data-select-group=adults-plus]').click();
+    await page.locator('#catalog-content .size-choice').filter({hasText:'3XL'}).click();
+  }
+  await expect(page.locator('.size-links [aria-current]')).toHaveText('3XL');
+  await expect(page.locator('.card-cart').first()).toBeVisible();
+  await page.locator('.card-cart').first().click();
+  await expect(page.locator('#basket fieldset [aria-pressed=true]')).toHaveText('3XL');
+  await page.locator('.basket-cta').click();
+  await expect(page.locator('.basket-qty span')).toHaveText('1');
+  await page.getByRole('button',{name:'Увеличить количество'}).click();
+  await expect(page.locator('.basket-qty span')).toHaveText('2');
+  await page.reload();
+  await page.locator('a[href="https://goodsports.by/cart"]:visible').first().click();
+  await expect(page.locator('.basket-qty span')).toHaveText('2');
+  await page.getByRole('button',{name:'Удалить'}).click();
+  await expect(page.locator('#basket')).toContainText('пока пусто');
+});
+
+test('banner, category bounds and surface backgrounds',async ({page},testInfo)=>{
+  test.skip(testInfo.project.name!=='desktop');
+  await page.goto('./');
+  await expect(page.locator('[data-pitch]')).toHaveCount(4);
+  for(const width of [1000,1100,1280,1440,1920]){
+    await page.setViewportSize({width,height:900});
+    await page.evaluate(()=>document.fonts.ready);
+    const rects=await page.evaluate(()=>{
+      const r=(sel:string)=>document.querySelector(sel)!.getBoundingClientRect();
+      return {delta:Math.max(Math.abs(r('.hero-banner').top-r('.quick-categories').top),Math.abs(r('.hero-banner').bottom-r('.quick-categories').bottom)),
+      clipped:[...document.querySelectorAll('.quick-grid a')].filter(a=>a.scrollHeight>a.clientHeight+1||a.scrollWidth>a.clientWidth+1).length};
+    });
+    expect(rects.delta).toBeLessThan(1);
+    expect(rects.clipped).toBe(0);
+  }
+});

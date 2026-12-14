@@ -1,6 +1,11 @@
 // Approved catalog, shared by the header, the mobile picker and landing pages.
-import tree from './catalog-tree.json';
-export { tree };
+import approvedTree from './catalog-tree.json';
+// Size selections are derived from the product snapshot and have no external category URL.
+export const largeSizes = {
+  id: 'adults-plus', name: 'Большие размеры',
+  leaves: ['2XL','3XL','4XL','5XL','6XL'].map(size => ({ size, name: size })),
+};
+export const tree = approvedTree.map(s => s.id === 'adults' ? {...s, groups:[...s.groups,largeSizes]} : s);
 export const treeSections = new Map(tree.map(section => [section.id, section]));
 export const treeGroups = new Map(tree.flatMap(section => section.groups.map(group => [group.id, { section, group }])));
 export const mapUrl = 'https://suleyman-goodsports-catalog-map.kilus.chatgpt.site/';
@@ -13,6 +18,7 @@ export function leafKey(leaf, store) {
 }
 export function leafAudience(section) { return section.id === 'kids' ? 'kids' : section.id === 'adults' ? 'adults' : ''; }
 export function leafHref(section, group, leaf, store, selectedAudience = '') {
+  if (group === largeSizes) return groupHref(group, selectedAudience) + '&size=' + leaf.size;
   if (!leaf.url) return '';
   const key = leafKey(leaf, store);
   const audience = selectedAudience || leafAudience(section);
@@ -27,6 +33,7 @@ export function leafHref(section, group, leaf, store, selectedAudience = '') {
 }
 export function leafMarkup(section, group, leaf, store, safe, selectedAudience = '') {
   const href = leafHref(section, group, leaf, store, selectedAudience);
+  if (group === largeSizes) return '<a class="tree-leaf size-choice" href="' + safe(href) + '">' + safe(leaf.name) + '</a>';
   return href ? '<a class="tree-leaf" data-store-url="' + safe(leaf.url) + '" href="' + safe(href) + '">' + safe(leaf.name) + '</a>' :
     '<span class="tree-leaf tree-unavailable" aria-disabled="true">' + safe(leaf.name) + '<small>Пока недоступно</small></span>';
 }
@@ -119,36 +126,28 @@ export function initCatalogNavigation({ store, safe, icon, header, dialog, mobil
   const desktopTitle = dialog.querySelector('#desktop-catalog-title');
   const desktopContent = dialog.querySelector('#desktop-catalog-content');
   const desktopFilters = dialog.querySelector('#catalog-audience');
-  const sectionIcons = { adults:'users', kids:'kids', sports:'trophy', clothing:'shirt', shoes:'shoe', accessories:'bag', inventory:'cones', balls:'ball', fitness:'dumbbell', outdoor:'mountain', recovery:'activity' };
   let desktopSection = treeSections.get(current) || tree[0];
   let desktopAudience = desktopSection.id === 'adults' && ['women','men'].includes(query.get('audience')) ? query.get('audience') : '';
   let desktopHoverTimer;
-  desktopTabs.innerHTML = tree.map(s=>'<button class="catalog-tab" type="button" data-desktop-section="'+s.id+'" aria-controls="desktop-catalog-content" aria-pressed="false">'+icon(sectionIcons[s.id])+'<span>'+safe(s.name)+'</span></button>').join('');
-  function desktopFeature(s) {
-    const key=({adults:'futbolnaia-forma',kids:'futbolnaia-forma/detskaya',shoes:'futzalki',clothing:'sportivnye-kostiumy',sports:'basketbolnaia-forma',balls:'miach-dlia-futbola'})[s.id];
-    if(!key)return '';
-    const tile=store.blocks.flatMap(b=>b.tiles).find(t=>t.url==='https://goodsports.by/'+key);
-    const g=s.groups.find(g=>g.leaves.some(l=>l.key===key));
-    const leaf=g?.leaves.find(l=>l.key===key);
-    if(!tile||!leaf)return '';
-    const href=leafHref(s,g,leaf,store,desktopAudience);
-    return href?'<a class="menu-feature" href="'+safe(href)+'"><img src="'+safe(tile.image)+'" alt="" width="270" height="135"><span>'+safe(tile.label)+'</span></a>':'';
-  }
+  desktopTabs.innerHTML = tree.map(s=>'<button class="catalog-tab" type="button" data-desktop-section="'+s.id+'" aria-controls="desktop-catalog-content" aria-pressed="false"><img src="media/guide/'+s.id+'.webp" width="38" height="38" alt=""><span>'+safe(s.name)+'</span></button>').join('');
   function renderDesktop(s=desktopSection) {
     if(s!==desktopSection) desktopAudience='';
     desktopSection=s;
     desktopTitle.textContent=s.name;
+    desktopFilters.setAttribute('role','group');
+    desktopFilters.setAttribute('aria-label','Показывать товары для выбранной аудитории');
     desktopTabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.desktopSection===s.id)));
     desktopFilters.innerHTML=s.id==='adults'?[['','Все'],['women','Женщинам'],['men','Мужчинам']].map(([value,label])=>'<button type="button" data-desktop-audience="'+value+'" aria-pressed="'+String(desktopAudience===value)+'">'+label+'</button>').join(''):'';
+    desktopFilters.querySelectorAll('button').forEach(button=>{
+      button.title = button.dataset.desktopAudience === 'women' ? 'Показать женские товары в категориях' : button.dataset.desktopAudience === 'men' ? 'Показать мужские товары в категориях' : 'Показать все товары для взрослых';
+    });
     const columns=[[],[],[]], weight=[0,0,0];
     s.groups.forEach((g,index)=>{
-      const i=index<3?index:weight.indexOf(Math.min(...weight));
+      const i=s.id==="adults" ? index%3 : index<3 ? index : weight.indexOf(Math.min(...weight));
       const links=g.leaves.slice(0,7).map(l=>leafMarkup(s,g,l,store,safe,desktopAudience).replace('class="tree-leaf','class="catalog-link tree-leaf')).join('');
-      columns[i].push('<section class="catalog-group"><div class="group-heading"><h3>'+safe(g.name)+'</h3><a class="group-all" href="'+safe(groupHref(g,desktopAudience))+'" aria-label="Смотреть все: '+safe(g.name)+'">Смотреть все</a></div>'+links+'</section>');
+      columns[i].push('<section class="catalog-group"><div class="group-heading"><h3>'+safe(g.name)+'</h3></div>'+links+'<a class="group-all" href="'+safe(groupHref(g,desktopAudience))+'" aria-label="Смотреть все: '+safe(g.name)+'">Смотреть все</a></section>');
       weight[i]+=Math.min(g.leaves.length,7)+2;
     });
-    const feature=desktopFeature(s);
-    if(feature)columns[weight.indexOf(Math.min(...weight))].push(feature);
     desktopContent.innerHTML='<div class="catalog-columns">'+columns.map(items=>'<div class="catalog-column">'+items.join('')+'</div>').join('')+'</div><div class="end-link"><a class="store-link" href="'+safe(sectionHref(s,desktopAudience))+'">Весь раздел</a> <a class="tree-map-link" href="'+mapUrl+'">Полная карта каталога</a></div>';
     desktopContent.scrollTop=0;
   }
