@@ -174,9 +174,13 @@ export function startStorefront() {
     return (product.from ? 'от ' : '') + price + ' BYN';
   }
 
+  const badges = new Map([
+    ...store.home.hits.map(id => [id, 'Хит продаж']),
+    ...store.home.new.map(id => [id, 'Новинка']),
+  ]);
   function cardModel(product) {
     const context = Object.fromEntries(['catalog-path','catalog-group','catalog-section','size'].filter(k=>query.has(k)).map(k=>[k,query.get(k)]));
-    return { product, href: route({ product: product.sku, ...context }), price: priceFor(product) };
+    return { product, badge: badges.get(product.sku), href: route({ product: product.sku, ...context }), price: priceFor(product) };
   }
 
   const favoriteListeners = new Set();
@@ -306,8 +310,8 @@ export function startStorefront() {
         '"><img src="' + safe(tile.image) + '" alt="" loading="lazy" width="78" height="66"><div><strong>' +
         safe(tile.label) + '</strong><span>' + safe(tile.detail) + '</span></div></a>').join('') + '</div></details>');
     main.innerHTML = '<div class="shell home-lead">' + heroHtml + quick + '</div><div class="shell home-sections">' +
-      homeRow('Новинки', store.home.new, 'Новинка', sectionRoute('new')) + coverageHTML + promo +
-      homeRow('Хиты продаж', store.home.hits, 'Хит продаж', sectionRoute('hits')) + brands +
+      homeRow('Новинки', store.home.new, sectionRoute('new')) + coverageHTML + promo +
+      homeRow('Хиты продаж', store.home.hits, sectionRoute('hits')) + brands +
       '<section class="home-categories"><div class="section-head"><h2>Каталог экипировки</h2><a href="?section=all">Все товары</a></div><div class="equipment-index">' +
       [0,1].map(col => '<div>' + equipment.filter((_, i) => i % 2 === col).join('') + '</div>').join('') + '</div></section></div>';
 
@@ -318,8 +322,8 @@ export function startStorefront() {
     });
   }
 
-  function homeRow(title, ids, badge, more) {
-    homeRows.push({ cards: ids.map(id => cardModel(store.products[id])), badge });
+  function homeRow(title, ids, more) {
+    homeRows.push({ cards: ids.map(id => cardModel(store.products[id])) });
     return '<section><div class="section-head"><h2>' + safe(title) + '</h2>' +
       (more ? '<a href="' + safe(more) + '">Смотреть все</a>' : '') +
       '</div><div class="product-row" data-home-row></div></section>';

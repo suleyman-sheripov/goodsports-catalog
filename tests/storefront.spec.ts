@@ -61,7 +61,7 @@ test('opens the catalog from the header and sorts a category', async ({ page }, 
     await expect(scrim).toHaveCSS('opacity', '1');
     await expect(category).toHaveAttribute('aria-expanded', 'true');
     await expect(page.locator('.browse-items svg')).toHaveCount(0);
-    await expect(panel.getByRole('link', {name: /Смотреть все/})).toHaveCount(1);
+    await expect(panel.locator('.browse-heading .tree-all')).toHaveCount(1);
     await expect(panel.locator('.browse-heading .tree-all')).toContainText('Смотреть все');
     await panel.locator('.browse-links a').first().hover();
     await expect(scrim).toBeVisible();
@@ -153,6 +153,7 @@ test('approved tree: every section, group and leaf matches the source with worki
     for (const [index, group] of section.groups.entries()) {
       if(isMobile) await page.locator('[data-select-group="'+group.id+'"]').click();
       const groupEl = isMobile ? page.locator('#catalog-content') : page.locator('#browse-panel .tree-group').nth(index);
+      await expect(groupEl.locator('.tree-all')).toHaveAttribute('href','?catalog-group='+group.id);
       const leaves = groupEl.locator('.tree-leaf');
       // Both legacy knee-pad paths now resolve through the existing bandazhi entry.
       const visible = group.leaves.filter((l: {key:string}) => l.key !== 'nakolenniki');
@@ -336,7 +337,7 @@ test('category shortcuts have complete rows and the product gallery has one cove
   if (mobile) expect(gallery[0]).toBeLessThanOrEqual(844 * 0.56 + 1);
 });
 
-test('all desktop sections keep the same centered dialog and navigation link', async ({page},testInfo) => {
+test('desktop catalog stays centered and the section link follows its heading', async ({page},testInfo) => {
   test.skip(testInfo.project.name !== 'desktop');
   await page.goto('./');
   await page.locator('#catalog-trigger').click();
@@ -346,14 +347,20 @@ test('all desktop sections keep the same centered dialog and navigation link', a
     const dialog = page.locator('#catalog-dialog');
     const box = (await dialog.boundingBox())!;
     const link = dialog.locator('#open-section');
-    const anchor = await link.boundingBox();
+    const close = dialog.locator('.close-catalog');
+    const anchor = await close.boundingBox();
     expect(Math.abs(2*box.x+box.width-width)).toBeLessThan(2);
     expect(Math.abs(2*box.y+box.height-height)).toBeLessThan(2);
     for(const tab of await dialog.locator('.catalog-tab').all()){
       await tab.click();
       await expect(link).toHaveAttribute('href','?catalog-section='+await tab.getAttribute('data-desktop-section'));
       expect(await dialog.boundingBox()).toEqual(box);
-      expect(await link.boundingBox()).toEqual(anchor);
+      expect(await close.boundingBox()).toEqual(anchor);
+      const heading = (await dialog.locator('#desktop-catalog-title').boundingBox())!;
+      const action = (await link.boundingBox())!;
+      expect(action.x - (heading.x + heading.width)).toBeCloseTo(16, 0);
+      expect(Math.abs(heading.y + heading.height/2 - action.y - action.height/2)).toBeLessThan(1);
+      expect(action.x + action.width).toBeLessThan(anchor!.x);
     }
     await expect(dialog.locator('.tree-unavailable')).toHaveCount(0);
     await expect(dialog.locator('.catalog-quick a').last()).toBeInViewport();
@@ -471,4 +478,19 @@ test('full catalog includes the store’s standalone links outside the hover gro
   const links = page.locator(mobile ? '.tree-quick' : '.catalog-direct');
   await expect(links.getByText('Нанесение', {exact:true})).toHaveAttribute('href', 'https://goodsports.by/nanesenie');
   await expect(links.getByText('Спортивное питание', {exact:true})).toHaveAttribute('href', 'https://goodsports.by/sportivnoe-pitanie');
+});
+
+test('product badges follow the SKU through catalog grids and favourites', async ({page}) => {
+  for (const [section, label] of [['new','Новинка'],['hits','Хит продаж']]) {
+    await page.goto('?section='+section);
+    const cards = page.locator('#product-list .card');
+    await expect(cards.first().locator('.card-badge')).toHaveText(label);
+    expect(await cards.locator('.card-badge').count()).toEqual(await cards.count());
+    await cards.first().locator('.favorite').click();
+    const id = await cards.first().locator('.favorite').getAttribute('data-save');
+    await page.goto('?section=all');
+    await expect(page.locator('.card').filter({has:page.locator('[data-save="'+id+'"]')}).locator('.card-badge')).toHaveText(label);
+    await page.goto('?saved=1');
+    await expect(page.locator('.card').filter({has:page.locator('[data-save="'+id+'"]')}).locator('.card-badge')).toHaveText(label);
+  }
 });

@@ -76,7 +76,7 @@ export function initCatalogNavigation({ store, safe, icon, header, dialog, mobil
   let restoreIndex = '', previousCurrent = null;
   const current = findPath(query.get('catalog-path'))?.section.id || treeGroups.get(query.get('catalog-group'))?.section.id || query.get('catalog-section') || query.get('from') || query.get('section');
   const all = (obj, href) => '<a class="tree-all" href="' + safe(href) + '">Смотреть все <span class="tree-sr">— ' + safe(obj.name) + '</span></a>';
-  const groupLinks = (s, g) => '<section class="tree-group"><h3><a href="' + safe(groupHref(g)) + '">' + safe(g.name) + '</a></h3><div class="browse-links">' + g.leaves.map(l => leafMarkup(s,g,l,store,safe)).join('') + '</div></section>';
+  const groupLinks = (s, g) => '<section class="tree-group"><h3><a href="' + safe(groupHref(g)) + '">' + safe(g.name) + '</a></h3>' + all(g,groupHref(g)) + '<div class="browse-links">' + g.leaves.map(l => leafMarkup(s,g,l,store,safe)).join('') + '</div></section>';
   function syncBrowse() {
     strip.querySelectorAll('button').forEach(b => {
       const selected = b.dataset.treeSection === active?.id;
