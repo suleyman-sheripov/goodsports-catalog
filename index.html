@@ -79,7 +79,14 @@
       <nav class="catalog-rail" aria-label="Разделы каталога">
         <div class="catalog-rail-head"><strong>Каталог</strong></div>
         <div id="catalog-tabs" class="catalog-tabs"></div>
-        <div class="catalog-quick"><a href="?section=all">Все товары</a><a href="?section=new">Новинки</a></div>
+        <div class="catalog-quick">
+          <a href="?section=new"><span class="new-mark" aria-hidden="true">NEW</span>Новинки</a>
+          <a href="?section=all">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M1 1h12v12H1zM19 1h12v12H19zM1 19h12v12H1zM19 19h12v12H19z"/>
+            </svg>Все товары
+          </a>
+        </div>
       </nav>
       <div class="catalog-pane">
         <div class="catalog-head">

@@ -48,7 +48,7 @@ test('opens the catalog from the header and sorts a category', async ({ page }, 
     await page.locator('[data-mobile-catalog]').tap();
     const catalog = page.getByRole('dialog');
     await expect(catalog).toBeVisible();
-    await catalog.locator('.tree-section-card').first().tap();
+    await catalog.locator('[data-select-section=adults]').tap();
     await expect(catalog.locator('#catalog-content')).toBeVisible();
     await catalog.getByRole('button', { name: 'Закрыть каталог' }).filter({ visible: true }).tap();
     await expect(catalog).toBeHidden();
@@ -209,7 +209,8 @@ test('desktop Catalog restores the sidebar menu; illustrated cards stay mobile-o
   const dialog=page.locator('#catalog-dialog');
   if(testInfo.project.name==='mobile'){
     await page.locator('[data-mobile-catalog]').click();
-    await expect(dialog.locator('.tree-section-card')).toHaveCount(11);
+    await expect(dialog.locator('.tree-section-card')).toHaveCount(12);
+    await expect(dialog.locator('[data-select-section]')).toHaveCount(11);
     await expect(dialog.locator('.desktop-catalog-frame')).toBeHidden();
     await dialog.locator('[data-select-section="shoes"]').click();
     await expect(dialog.locator('.tree-group-row').first()).toBeVisible();
@@ -239,18 +240,18 @@ test('adult size selections, category illustrations and card basket', async ({pa
     await page.locator('#catalog-trigger').click();
     await expect(page.locator('.catalog-tab img')).toHaveCount(11);
     await expect(page.locator('.desktop-catalog-frame .menu-feature')).toHaveCount(0);
-    await page.locator('.desktop-catalog-frame .size-choice').filter({hasText:/^3XL$/}).click();
-    await expect(page).toHaveURL(/size=3XL/);
+    await page.locator('.desktop-catalog-frame .size-choice').filter({hasText:/^8XL$/}).click();
+    await expect(page).toHaveURL(/size=8XL/);
   } else {
     await page.locator('[data-mobile-catalog]').click();
     await page.locator('[data-select-section=adults]').click();
     await page.locator('[data-select-group=adults-plus]').click();
-    await page.locator('#catalog-content .size-choice').filter({hasText:/^3XL$/}).click();
+    await page.locator('#catalog-content .size-choice').filter({hasText:/^8XL$/}).click();
   }
-  await expect(page.locator('.size-links [aria-current]')).toHaveText('3XL');
+  await expect(page.locator('.size-links [aria-current]')).toHaveText('8XL');
   await expect(page.locator('.card-cart').first()).toBeVisible();
   await page.locator('.card-cart').first().click();
-  await expect(page.locator('#basket fieldset [aria-pressed=true]')).toHaveText('3XL');
+  await expect(page.locator('#basket fieldset [aria-pressed=true]')).toHaveText('8XL');
   await page.locator('.basket-cta').click();
   await expect(page.locator('.basket-qty span')).toHaveText('1');
   await page.getByRole('button',{name:'Увеличить количество'}).click();
@@ -442,7 +443,7 @@ test('legacy knee pad links keep both paths and following bookmarks intact', asy
   await expect(page.locator('.product-grid .card')).toHaveCount(0);
 });
 
-test('all adult sizes are reachable and stock stays distinct from requests', async ({page},testInfo) => {
+test('adult plus sizes begin at 8XL and stock stays distinct from requests', async ({page},testInfo) => {
   await page.goto('./');
   const mobile = testInfo.project.name==='mobile';
   if(mobile){
@@ -451,12 +452,13 @@ test('all adult sizes are reachable and stock stays distinct from requests', asy
     await page.locator('[data-select-group=adults-plus]').click();
   } else {
     await page.locator('.browse-item button').first().hover();
-    await expect(page.locator('#browse-panel .size-choice')).toHaveCount(15);
+    await expect(page.locator('#browse-panel .size-choice')).toHaveCount(9);
     await page.keyboard.press('Escape');
     await page.locator('#catalog-trigger').click();
   }
   const sizes=page.locator('#catalog-dialog .size-choice:visible');
-  await expect(sizes).toHaveCount(15);
+  await expect(sizes).toHaveCount(9);
+  await expect(sizes.first()).toHaveText('8XL');
   await sizes.last().click();
   await expect(page.locator('.size-links [aria-current]')).toHaveText('16XL');
   await expect(page.locator('.size-source a')).toHaveAttribute('href','https://goodsports.by/vetrovki/filter?sizes=127');
@@ -515,4 +517,62 @@ test('18C keeps the status below the photo and the basket in its lower right cor
     await expect(page.locator('#basket')).toBeVisible();
     await page.keyboard.press('Escape');
   }
+});
+
+test('New arrivals is a direct link in the strip and a single marked shortcut in each catalog', async ({page},testInfo) => {
+  const mobile = testInfo.project.name === 'mobile';
+  await page.goto('./');
+  if (!mobile) {
+    const link = page.locator('#browse-items li:first-child a');
+    const adults = page.locator('[data-tree-section=adults]');
+    const panel = page.locator('#browse-panel');
+    await expect(link).toHaveText('Новинки');
+    await adults.hover();
+    await expect(panel).toBeVisible();
+    await link.hover();
+    await expect(panel).toBeHidden();
+    await link.press('ArrowRight');
+    await expect(adults).toBeFocused();
+    await adults.press('ArrowDown');
+    await expect(panel).toBeVisible();
+    await page.keyboard.press('Escape');
+    await adults.press('Home');
+    await expect(link).toBeFocused();
+    await link.press('Enter');
+    await expect(link).toHaveAttribute('aria-current','page');
+  }
+  await page.locator(mobile ? '[data-mobile-catalog]' : '#catalog-trigger').click();
+  const shortcut = page.locator('#catalog-dialog').getByRole('link',{name:'Новинки',exact:true});
+  await expect(shortcut).toHaveCount(1);
+  await expect(shortcut.locator('.new-mark')).toHaveText('NEW');
+  await expect(shortcut).toBeInViewport();
+  await shortcut.click();
+  await expect(page).toHaveURL(/\?section=new$/);
+  await expect(page.locator('h1')).toHaveText('Новинки');
+  await expect(page.locator('#product-list .card').first()).toBeVisible();
+});
+
+test('shoe sizes from 48 and links after the quick catalog lists', async ({page},testInfo) => {
+  await page.goto('./');
+  const mobile = testInfo.project.name === 'mobile';
+  if (mobile) {
+    await page.locator('[data-mobile-catalog]').click();
+    await page.locator('[data-select-section=shoes]').click();
+    await page.locator('[data-select-group=shoes-plus]').click();
+  } else {
+    await page.locator('[data-tree-section=shoes]').hover();
+    await expect(page.locator('#browse-panel .tree-group .browse-links + .tree-all:last-child')).toHaveCount(5);
+  }
+  const sizes = page.locator(mobile ? '#catalog-content .size-choice' : '#browse-panel .size-choice');
+  await expect(sizes).toHaveText(['48','48,5','49','49,5','50','50,5','51','52']);
+  await sizes.nth(5).click();
+  await page.reload();
+  await expect(page.locator('.size-links [aria-current]')).toHaveText('50,5');
+  await expect(page.locator('.size-source a')).toHaveAttribute('href','https://goodsports.by/basketbolnye-krossovki/filter?sizes=188');
+  await page.locator('.card-cart').first().click();
+  await expect(page.locator('#basket fieldset [aria-pressed=true]')).toHaveText('50,5');
+  await page.keyboard.press('Escape');
+  await page.locator('.size-links a').first().click();
+  await expect(page.locator('.size-links [aria-current]')).toHaveText('Все');
+  await expect(page.locator('.size-links a')).toHaveCount(9);
 });

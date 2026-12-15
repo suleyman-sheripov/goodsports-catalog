@@ -1,0 +1,1006 @@
+{
+  "checked": "2026-12-15",
+  "filterIds": {
+    "48": "93",
+    "49": "94",
+    "49,5": "123",
+    "50": "96",
+    "51": "97",
+    "52": "98",
+    "48,5": "171",
+    "50,5": "188"
+  },
+  "categoriesBySize": {
+    "48": [
+      "futzalki",
+      "shipovki",
+      "basketbolnye-krossovki",
+      "shlepantsy",
+      "universalnye/krossovki-dlya-voleibola",
+      "universalnye/krossovki-dlya-gandbola",
+      "universalnye/krossovki-dlya-badmintona"
+    ],
+    "49": [
+      "futzalki",
+      "shipovki",
+      "basketbolnye-krossovki",
+      "krossovki",
+      "shlepantsy",
+      "universalnye/krossovki-dlya-voleibola",
+      "universalnye/krossovki-dlya-gandbola",
+      "universalnye/krossovki-dlya-badmintona",
+      "krossovki/dlya-bega"
+    ],
+    "49,5": [
+      "futzalki",
+      "basketbolnye-krossovki",
+      "universalnye/krossovki-dlya-voleibola"
+    ],
+    "50": [
+      "futzalki",
+      "shipovki",
+      "basketbolnye-krossovki",
+      "shlepantsy",
+      "universalnye/krossovki-dlya-voleibola",
+      "universalnye/krossovki-dlya-gandbola",
+      "universalnye/krossovki-dlya-badmintona"
+    ],
+    "51": [
+      "futzalki",
+      "basketbolnye-krossovki",
+      "shlepantsy"
+    ],
+    "52": [
+      "futzalki",
+      "basketbolnye-krossovki",
+      "shlepantsy"
+    ],
+    "48,5": [
+      "basketbolnye-krossovki",
+      "krossovki",
+      "universalnye/krossovki-dlya-voleibola"
+    ],
+    "50,5": [
+      "basketbolnye-krossovki"
+    ]
+  },
+  "filterPaths": {
+    "universalnye/krossovki-dlya-voleibola": "/universalnye/filter?attributes=3398&",
+    "universalnye/krossovki-dlya-gandbola": "/universalnye/filter?attributes=3399&",
+    "universalnye/krossovki-dlya-badmintona": "/universalnye/filter?attributes=3400&",
+    "krossovki/dlya-bega": "/krossovki/filter?attributes=2854&"
+  },
+  "extraByCategory": {
+    "basketbolnye-krossovki": [
+      "HV1992-301"
+    ],
+    "universalnye/krossovki-dlya-voleibola": [
+      "CI2964-100",
+      "HF3241-102",
+      "HF3241-100"
+    ]
+  },
+  "products": {
+    "HV1992-301": {
+      "title": "Баскетбольные кроссовки Nike KD",
+      "sku": "HV1992-301",
+      "url": "https://goodsports.by/product/HV1992-301",
+      "alt": "Баскетбольные кроссовки Nike KD (HV1992-301)",
+      "image": "https://goodsports.by/uploads/media/product_image/0004/41/111b636dd8f011c49352df0eac3e7c3b75184941.webp",
+      "brand": "Nike",
+      "price": 780.4,
+      "audience": [
+        "men"
+      ]
+    },
+    "CI2964-100": {
+      "title": "Волейбольные кроссовки Nike Hyperspeed",
+      "sku": "CI2964-100",
+      "url": "https://goodsports.by/product/CI2964-100",
+      "alt": "Волейбольные кроссовки Nike Hyperspeed (CI2964-100)",
+      "image": "https://goodsports.by/uploads/media/product_image/0004/40/df9d0cf0fe7fec186b9b2e14182d4bdc39cf7751.webp",
+      "brand": "Nike",
+      "price": 245.34,
+      "audience": [
+        "men"
+      ]
+    },
+    "HF3241-102": {
+      "title": "Волейбольные кроссовки Nike Hyperset",
+      "sku": "HF3241-102",
+      "url": "https://goodsports.by/product/HF3241-102",
+      "alt": "Волейбольные кроссовки Nike Hyperset (HF3241-102)",
+      "image": "https://goodsports.by/uploads/media/product_image/0004/41/7135360f7fe350d60a958bf1316ae0b68e5c0ac8.webp",
+      "brand": "Nike",
+      "price": 740.76,
+      "audience": [
+        "men",
+        "women"
+      ]
+    },
+    "HF3241-100": {
+      "title": "Волейбольные кроссовки Nike Hyperset",
+      "sku": "HF3241-100",
+      "url": "https://goodsports.by/product/HF3241-100",
+      "alt": "Волейбольные кроссовки Nike Hyperset (HF3241-100)",
+      "image": "https://goodsports.by/uploads/media/product_image/0004/41/ba206bd16bb63a492b59ba6bb72082178cf94364.webp",
+      "brand": "Nike",
+      "price": 762.1,
+      "audience": [
+        "men",
+        "women"
+      ]
+    }
+  },
+  "details": {
+    "7427LT5236-000": {
+      "sizes": [
+        {"label": "36", "available": true},
+        {"label": "38", "available": true},
+        {"label": "40", "available": true},
+        {"label": "42", "available": true},
+        {"label": "44", "available": true},
+        {"label": "46", "available": true},
+        {"label": "48", "available": true}
+      ],
+      "sizeGuide": "https://goodsports.by/info/kelme-obuv-tablitsa-razmerov"
+    },
+    "7427LT5236-100": {
+      "sizes": [
+        {"label": "36", "available": true},
+        {"label": "38", "available": true},
+        {"label": "40", "available": true},
+        {"label": "42", "available": true},
+        {"label": "44", "available": true},
+        {"label": "46", "available": true},
+        {"label": "48", "available": true}
+      ],
+      "sizeGuide": "https://goodsports.by/info/kelme-obuv-tablitsa-razmerov"
+    },
+    "FN5011001-000": {
+      "sizes": [
+        {"label": "34", "available": true},
+        {"label": "35", "available": true},
+        {"label": "36", "available": true},
+        {"label": "37", "available": true},
+        {"label": "38", "available": true},
+        {"label": "39", "available": true},
+        {"label": "40", "available": true},
+        {"label": "41", "available": true},
+        {"label": "42", "available": true},
+        {"label": "43", "available": true},
+        {"label": "44", "available": true},
+        {"label": "45", "available": true},
+        {"label": "46", "available": true},
+        {"label": "47", "available": true},
+        {"label": "48", "available": true},
+        {"label": "49", "available": true},
+        {"label": "50", "available": true},
+        {"label": "51", "available": true},
+        {"label": "52", "available": true}
+      ],
+      "sizeGuide": "https://goodsports.by/info/fn-obuv-tablitsa-razmerov"
+    },
+    "FN5011001-037": {
+      "sizes": [
+        {"label": "34", "available": true},
+        {"label": "35", "available": true},
+        {"label": "36", "available": true},
+        {"label": "37", "available": true},
+        {"label": "38", "available": true},
+        {"label": "39", "available": true},
+        {"label": "40", "available": true},
+        {"label": "41", "available": true},
+        {"label": "42", "available": true},
+        {"label": "43", "available": true},
+        {"label": "44", "available": true},
+        {"label": "45", "available": true},
+        {"label": "46", "available": true},
+        {"label": "47", "available": true},
+        {"label": "48", "available": true},
+        {"label": "49", "available": true},
+        {"label": "50", "available": true},
+        {"label": "51", "available": true},
+        {"label": "52", "available": true}
+      ],
+      "sizeGuide": "https://goodsports.by/info/fn-obuv-tablitsa-razmerov"
+    },
+    "FN5011001-055": {
+      "sizes": [
+        {"label": "34", "available": true},
+        {"label": "35", "available": true},
+        {"label": "36", "available": true},
+        {"label": "37", "available": true},
+        {"label": "38", "available": true},
+        {"label": "39", "available": true},
+        {"label": "40", "available": true},
+        {"label": "41", "available": true},
+        {"label": "42", "available": true},
+        {"label": "43", "available": true},
+        {"label": "44", "available": true},
+        {"label": "45", "available": true},
+        {"label": "46", "available": true},
+        {"label": "47", "available": true},
+        {"label": "48", "available": true},
+        {"label": "49", "available": true},
+        {"label": "50", "available": true},
+        {"label": "51", "available": true},
+        {"label": "52", "available": true}
+      ],
+      "sizeGuide": "https://goodsports.by/info/fn-obuv-tablitsa-razmerov"
+    },
+    "FN5011001-100": {
+      "sizes": [
+        {"label": "34", "available": true},
+        {"label": "35", "available": true},
+        {"label": "36", "available": true},
+        {"label": "37", "available": true},
+        {"label": "38", "available": true},
+        {"label": "39", "available": true},
+        {"label": "40", "available": true},
+        {"label": "41", "available": true},
+        {"label": "42", "available": true},
+        {"label": "43", "available": true},
+        {"label": "44", "available": true},
+        {"label": "45", "available": true},
+        {"label": "46", "available": true},
+        {"label": "47", "available": true},
+        {"label": "48", "available": true},
+        {"label": "49", "available": false},
+        {"label": "50", "available": true},
+        {"label": "51", "available": true},
+        {"label": "52", "available": true}
+      ],
+      "sizeGuide": "https://goodsports.by/info/fn-obuv-tablitsa-razmerov"
+    },
+    "FN5011001-103": {
+      "sizes": [
+        {"label": "34", "available": true},
+        {"label": "35", "available": true},
+        {"label": "36", "available": true},
+        {"label": "37", "available": true},
+        {"label": "38", "available": true},
+        {"label": "39", "available": true},
+        {"label": "40", "available": true},
+        {"label": "41", "available": true},
+        {"label": "42", "available": true},
+        {"label": "43", "available": true},
+        {"label": "44", "available": true},
+        {"label": "45", "available": true},
+        {"label": "46", "available": true},
+        {"label": "47", "available": true},
+        {"label": "48", "available": true},
+        {"label": "49", "available": true},
+        {"label": "50", "available": true},
+        {"label": "51", "available": true},
+        {"label": "52", "available": true}
+      ],
+      "sizeGuide": "https://goodsports.by/info/fn-obuv-tablitsa-razmerov"
+    },
+    "FN5011001-342": {
+      "sizes": [
+        {"label": "36", "available": true},
+        {"label": "37", "available": true},
+        {"label": "38", "available": true},
+        {"label": "39", "available": true},
+        {"label": "40", "available": true},
+        {"label": "41", "available": true},
+        {"label": "42", "available": true},
+        {"label": "43", "available": true},
+        {"label": "44", "available": true},
+        {"label": "45", "available": true},
+        {"label": "46", "available": true},
+        {"label": "47", "available": true},
+        {"label": "48", "available": true},
+        {"label": "49", "available": true},
+        {"label": "50", "available": true},
+        {"label": "51", "available": true},
+        {"label": "52", "available": true}
+      ],
+      "sizeGuide": "https://goodsports.by/info/fn-obuv-tablitsa-razmerov"
+    },
+    "FN5011001-521": {
+      "sizes": [
+        {"label": "36", "available": true},
+        {"label": "37", "available": true},
+        {"label": "38", "available": true},
+        {"label": "39", "available": true},
+        {"label": "40", "available": true},
+        {"label": "41", "available": true},
+        {"label": "42", "available": true},
+        {"label": "43", "available": true},
+        {"label": "44", "available": true},
+        {"label": "45", "available": true},
+        {"label": "46", "available": true},
+        {"label": "47", "available": true},
+        {"label": "48", "available": true},
+        {"label": "49", "available": true},
+        {"label": "50", "available": true},
+        {"label": "51", "available": true},
+        {"label": "52", "available": true}
+      ],
+      "sizeGuide": "https://goodsports.by/info/fn-obuv-tablitsa-razmerov"
+    },
+    "FN5011001-712": {
+      "sizes": [
+        {"label": "36", "available": true},
+        {"label": "37", "available": true},
+        {"label": "38", "available": true},
+        {"label": "39", "available": true},
+        {"label": "40", "available": true},
+        {"label": "41", "available": true},
+        {"label": "42", "available": true},
+        {"label": "43", "available": true},
+        {"label": "44", "available": true},
+        {"label": "45", "available": true},
+        {"label": "46", "available": true},
+        {"label": "47", "available": true},
+        {"label": "48", "available": true},
+        {"label": "49", "available": true},
+        {"label": "50", "available": true},
+        {"label": "51", "available": true},
+        {"label": "52", "available": true}
+      ],
+      "sizeGuide": "https://goodsports.by/info/fn-obuv-tablitsa-razmerov"
+    },
+    "FN5011001-820": {
+      "sizes": [
+        {"label": "36", "available": true},
+        {"label": "37", "available": true},
+        {"label": "38", "available": true},
+        {"label": "39", "available": true},
+        {"label": "40", "available": true},
+        {"label": "41", "available": true},
+        {"label": "42", "available": true},
+        {"label": "43", "available": true},
+        {"label": "44", "available": true},
+        {"label": "45", "available": true},
+        {"label": "46", "available": true},
+        {"label": "47", "available": true},
+        {"label": "48", "available": true},
+        {"label": "49", "available": true},
+        {"label": "50", "available": true},
+        {"label": "51", "available": true},
+        {"label": "52", "available": true}
+      ],
+      "sizeGuide": "https://goodsports.by/info/fn-obuv-tablitsa-razmerov"
+    },
+    "FN5011002-003": {
+      "sizes": [
+        {"label": "37", "available": true},
+        {"label": "38", "available": true},
+        {"label": "39", "available": true},
+        {"label": "40", "available": true},
+        {"label": "41", "available": true},
+        {"label": "42", "available": true},
+        {"label": "43", "available": true},
+        {"label": "44", "available": true},
+        {"label": "45", "available": true},
+        {"label": "46", "available": true},
+        {"label": "47", "available": true},
+        {"label": "48", "available": true},
+        {"label": "49", "available": true},
+        {"label": "50", "available": true}
+      ],
+      "sizeGuide": "https://goodsports.by/info/fn-obuv-tablitsa-razmerov"
+    },
+    "FN5011002-140": {
+      "sizes": [
+        {"label": "37", "available": false},
+        {"label": "38", "available": false},
+        {"label": "39", "available": false},
+        {"label": "40", "available": true},
+        {"label": "41", "available": true},
+        {"label": "42", "available": true},
+        {"label": "43", "available": true},
+        {"label": "44", "available": true},
+        {"label": "45", "available": true},
+        {"label": "46", "available": true},
+        {"label": "47", "available": true},
+        {"label": "48", "available": true},
+        {"label": "49", "available": true},
+        {"label": "50", "available": true}
+      ],
+      "sizeGuide": "https://goodsports.by/info/fn-obuv-tablitsa-razmerov"
+    },
+    "FN5011002-409": {
+      "sizes": [
+        {"label": "37", "available": true},
+        {"label": "38", "available": true},
+        {"label": "39", "available": true},
+        {"label": "40", "available": true},
+        {"label": "41", "available": true},
+        {"label": "42", "available": true},
+        {"label": "43", "available": true},
+        {"label": "44", "available": true},
+        {"label": "45", "available": true},
+        {"label": "46", "available": true},
+        {"label": "47", "available": true},
+        {"label": "48", "available": true},
+        {"label": "49", "available": true},
+        {"label": "50", "available": true}
+      ],
+      "sizeGuide": "https://goodsports.by/info/fn-obuv-tablitsa-razmerov"
+    },
+    "FN5012001-000": {
+      "sizes": [
+        {"label": "34", "available": true},
+        {"label": "35", "available": true},
+        {"label": "36", "available": true},
+        {"label": "37", "available": false},
+        {"label": "38", "available": true},
+        {"label": "39", "available": true},
+        {"label": "40", "available": true},
+        {"label": "41", "available": true},
+        {"label": "42", "available": true},
+        {"label": "43", "available": true},
+        {"label": "44", "available": true},
+        {"label": "45", "available": true},
+        {"label": "46", "available": true},
+        {"label": "47", "available": true},
+        {"label": "48", "available": true},
+        {"label": "49", "available": true},
+        {"label": "50", "available": true},
+        {"label": "51", "available": true},
+        {"label": "52", "available": true}
+      ],
+      "sizeGuide": "https://goodsports.by/info/fn-obuv-tablitsa-razmerov"
+    },
+    "FN5012001-001": {
+      "sizes": [
+        {"label": "34", "available": true},
+        {"label": "35", "available": true},
+        {"label": "36", "available": true},
+        {"label": "37", "available": true},
+        {"label": "38", "available": true},
+        {"label": "39", "available": true},
+        {"label": "40", "available": true},
+        {"label": "41", "available": true},
+        {"label": "42", "available": true},
+        {"label": "43", "available": true},
+        {"label": "44", "available": true},
+        {"label": "45", "available": true},
+        {"label": "46", "available": true},
+        {"label": "47", "available": true},
+        {"label": "48", "available": true},
+        {"label": "49", "available": true},
+        {"label": "50", "available": true},
+        {"label": "51", "available": true},
+        {"label": "52", "available": true}
+      ],
+      "sizeGuide": "https://goodsports.by/info/fn-obuv-tablitsa-razmerov"
+    },
+    "FN5012001-002": {
+      "sizes": [
+        {"label": "34", "available": true},
+        {"label": "35", "available": true},
+        {"label": "36", "available": true},
+        {"label": "37", "available": true},
+        {"label": "38", "available": true},
+        {"label": "39", "available": true},
+        {"label": "40", "available": true},
+        {"label": "41", "available": true},
+        {"label": "42", "available": true},
+        {"label": "43", "available": true},
+        {"label": "44", "available": true},
+        {"label": "45", "available": true},
+        {"label": "46", "available": true},
+        {"label": "47", "available": true},
+        {"label": "48", "available": true},
+        {"label": "49", "available": true},
+        {"label": "50", "available": true},
+        {"label": "51", "available": true},
+        {"label": "52", "available": true}
+      ],
+      "sizeGuide": "https://goodsports.by/info/fn-obuv-tablitsa-razmerov"
+    },
+    "FN5012001-100": {
+      "sizes": [
+        {"label": "34", "available": true},
+        {"label": "35", "available": true},
+        {"label": "36", "available": true},
+        {"label": "37", "available": true},
+        {"label": "38", "available": true},
+        {"label": "39", "available": true},
+        {"label": "40", "available": true},
+        {"label": "41", "available": true},
+        {"label": "42", "available": true},
+        {"label": "43", "available": true},
+        {"label": "44", "available": false},
+        {"label": "45", "available": true},
+        {"label": "46", "available": true},
+        {"label": "47", "available": true},
+        {"label": "48", "available": true},
+        {"label": "49", "available": true},
+        {"label": "50", "available": true},
+        {"label": "51", "available": true},
+        {"label": "52", "available": true}
+      ],
+      "sizeGuide": "https://goodsports.by/info/fn-obuv-tablitsa-razmerov"
+    },
+    "FN5051001-000": {
+      "sizes": [
+        {"label": "36", "available": true},
+        {"label": "37", "available": true},
+        {"label": "38", "available": true},
+        {"label": "39", "available": true},
+        {"label": "40", "available": true},
+        {"label": "40,5", "available": true},
+        {"label": "41", "available": true},
+        {"label": "41,5", "available": true},
+        {"label": "42", "available": true},
+        {"label": "42,5", "available": true},
+        {"label": "43", "available": true},
+        {"label": "43,5", "available": true},
+        {"label": "44", "available": true},
+        {"label": "44,5", "available": true},
+        {"label": "45", "available": true},
+        {"label": "45,5", "available": true},
+        {"label": "46", "available": true},
+        {"label": "46,5", "available": true},
+        {"label": "47", "available": true},
+        {"label": "47,5", "available": false},
+        {"label": "48", "available": true},
+        {"label": "49", "available": true},
+        {"label": "49,5", "available": true},
+        {"label": "50", "available": true},
+        {"label": "51", "available": true},
+        {"label": "52", "available": true}
+      ],
+      "sizeGuide": "https://goodsports.by/info/fn-obuv-tablitsa-razmerov"
+    },
+    "FN5051001-104": {
+      "sizes": [
+        {"label": "32", "available": false},
+        {"label": "36", "available": true},
+        {"label": "37", "available": true},
+        {"label": "38", "available": true},
+        {"label": "39", "available": true},
+        {"label": "40", "available": true},
+        {"label": "40,5", "available": true},
+        {"label": "41", "available": true},
+        {"label": "41,5", "available": true},
+        {"label": "42", "available": true},
+        {"label": "42,5", "available": true},
+        {"label": "43", "available": true},
+        {"label": "43,5", "available": true},
+        {"label": "44", "available": true},
+        {"label": "44,5", "available": true},
+        {"label": "45", "available": true},
+        {"label": "45,5", "available": true},
+        {"label": "46", "available": true},
+        {"label": "46,5", "available": true},
+        {"label": "47", "available": true},
+        {"label": "47,5", "available": false},
+        {"label": "48", "available": true},
+        {"label": "49", "available": true},
+        {"label": "49,5", "available": true},
+        {"label": "50", "available": true},
+        {"label": "51", "available": true},
+        {"label": "52", "available": true}
+      ],
+      "sizeGuide": "https://goodsports.by/info/fn-obuv-tablitsa-razmerov"
+    },
+    "FN5051001-400": {
+      "sizes": [
+        {"label": "32", "available": false},
+        {"label": "38", "available": true},
+        {"label": "39", "available": true},
+        {"label": "40", "available": true},
+        {"label": "40,5", "available": false},
+        {"label": "41", "available": true},
+        {"label": "41,5", "available": false},
+        {"label": "42", "available": true},
+        {"label": "42,5", "available": false},
+        {"label": "43", "available": true},
+        {"label": "43,5", "available": false},
+        {"label": "44", "available": true},
+        {"label": "44,5", "available": false},
+        {"label": "45", "available": true},
+        {"label": "45,5", "available": false},
+        {"label": "46", "available": true},
+        {"label": "46,5", "available": false},
+        {"label": "47", "available": true},
+        {"label": "47,5", "available": false},
+        {"label": "48", "available": true},
+        {"label": "49", "available": true},
+        {"label": "49,5", "available": true},
+        {"label": "50", "available": true},
+        {"label": "51", "available": true},
+        {"label": "52", "available": true}
+      ],
+      "sizeGuide": "https://goodsports.by/info/fn-obuv-tablitsa-razmerov"
+    },
+    "FN5051001-933": {
+      "sizes": [
+        {"label": "36", "available": true},
+        {"label": "37", "available": true},
+        {"label": "38", "available": true},
+        {"label": "39", "available": true},
+        {"label": "40", "available": true},
+        {"label": "40,5", "available": true},
+        {"label": "41", "available": true},
+        {"label": "41,5", "available": true},
+        {"label": "42", "available": true},
+        {"label": "42,5", "available": true},
+        {"label": "43", "available": true},
+        {"label": "43,5", "available": true},
+        {"label": "44", "available": true},
+        {"label": "44,5", "available": true},
+        {"label": "45", "available": true},
+        {"label": "45,5", "available": true},
+        {"label": "46", "available": true},
+        {"label": "46,5", "available": true},
+        {"label": "47", "available": true},
+        {"label": "47,5", "available": false},
+        {"label": "48", "available": true},
+        {"label": "49", "available": true},
+        {"label": "49,5", "available": true},
+        {"label": "50", "available": true},
+        {"label": "51", "available": true},
+        {"label": "52", "available": true}
+      ],
+      "sizeGuide": "https://goodsports.by/info/fn-obuv-tablitsa-razmerov"
+    },
+    "FN5061001-104": {
+      "sizes": [
+        {"label": "37", "available": true},
+        {"label": "38", "available": true},
+        {"label": "39", "available": true},
+        {"label": "40", "available": true},
+        {"label": "41", "available": true},
+        {"label": "42", "available": true},
+        {"label": "43", "available": true},
+        {"label": "44", "available": true},
+        {"label": "45", "available": true},
+        {"label": "46", "available": true},
+        {"label": "47", "available": true},
+        {"label": "48", "available": true},
+        {"label": "49", "available": false},
+        {"label": "50", "available": false}
+      ],
+      "sizeGuide": "https://goodsports.by/info/fn-obuv-tablitsa-razmerov"
+    },
+    "FN5061001-904": {
+      "sizes": [
+        {"label": "37", "available": true},
+        {"label": "38", "available": true},
+        {"label": "39", "available": true},
+        {"label": "40", "available": true},
+        {"label": "41", "available": true},
+        {"label": "42", "available": true},
+        {"label": "43", "available": true},
+        {"label": "44", "available": true},
+        {"label": "45", "available": true},
+        {"label": "46", "available": true},
+        {"label": "47", "available": true},
+        {"label": "48", "available": true},
+        {"label": "49", "available": false},
+        {"label": "50", "available": false}
+      ],
+      "sizeGuide": "https://goodsports.by/info/fn-obuv-tablitsa-razmerov"
+    },
+    "FN5061002-905": {
+      "sizes": [
+        {"label": "37", "available": false},
+        {"label": "38", "available": true},
+        {"label": "39", "available": true},
+        {"label": "40", "available": true},
+        {"label": "41", "available": true},
+        {"label": "42", "available": true},
+        {"label": "43", "available": false},
+        {"label": "44", "available": true},
+        {"label": "45", "available": true},
+        {"label": "46", "available": true},
+        {"label": "47", "available": false},
+        {"label": "48", "available": false},
+        {"label": "49", "available": false}
+      ],
+      "sizeGuide": "https://goodsports.by/info/fn-obuv-tablitsa-razmerov"
+    },
+    "FN5061003-904": {
+      "sizes": [
+        {"label": "38", "available": true},
+        {"label": "39", "available": true},
+        {"label": "40", "available": true},
+        {"label": "41", "available": false},
+        {"label": "42", "available": true},
+        {"label": "43", "available": false},
+        {"label": "44", "available": true},
+        {"label": "45", "available": true},
+        {"label": "46", "available": true},
+        {"label": "47", "available": false},
+        {"label": "48", "available": false}
+      ],
+      "sizeGuide": "https://goodsports.by/info/fn-obuv-tablitsa-razmerov"
+    },
+    "FN5061004-009": {
+      "sizes": [
+        {"label": "37", "available": false},
+        {"label": "38", "available": true},
+        {"label": "39", "available": true},
+        {"label": "40", "available": true},
+        {"label": "41", "available": true},
+        {"label": "42", "available": true},
+        {"label": "43", "available": true},
+        {"label": "44", "available": true},
+        {"label": "45", "available": true},
+        {"label": "46", "available": true},
+        {"label": "47", "available": true},
+        {"label": "48", "available": true},
+        {"label": "49", "available": true}
+      ],
+      "sizeGuide": "https://goodsports.by/info/fn-obuv-tablitsa-razmerov"
+    },
+    "FN5061004-037": {
+      "sizes": [
+        {"label": "37", "available": true},
+        {"label": "38", "available": true},
+        {"label": "39", "available": true},
+        {"label": "40", "available": true},
+        {"label": "41", "available": true},
+        {"label": "42", "available": true},
+        {"label": "43", "available": true},
+        {"label": "44", "available": true},
+        {"label": "45", "available": true},
+        {"label": "46", "available": true},
+        {"label": "47", "available": true},
+        {"label": "48", "available": true},
+        {"label": "49", "available": true}
+      ],
+      "sizeGuide": "https://goodsports.by/info/fn-obuv-tablitsa-razmerov"
+    },
+    "FN5061004-103": {
+      "sizes": [
+        {"label": "37", "available": true},
+        {"label": "38", "available": false},
+        {"label": "39", "available": true},
+        {"label": "40", "available": true},
+        {"label": "41", "available": true},
+        {"label": "42", "available": true},
+        {"label": "43", "available": true},
+        {"label": "44", "available": true},
+        {"label": "45", "available": true},
+        {"label": "46", "available": true},
+        {"label": "47", "available": true},
+        {"label": "48", "available": true},
+        {"label": "49", "available": true}
+      ],
+      "sizeGuide": "https://goodsports.by/info/fn-obuv-tablitsa-razmerov"
+    },
+    "FN5091001-000": {
+      "sizes": [
+        {"label": "36", "available": true},
+        {"label": "37", "available": true},
+        {"label": "38", "available": true},
+        {"label": "39", "available": true},
+        {"label": "40", "available": true},
+        {"label": "41", "available": true},
+        {"label": "42", "available": true},
+        {"label": "43", "available": true},
+        {"label": "44", "available": true},
+        {"label": "45", "available": true},
+        {"label": "46", "available": true},
+        {"label": "47", "available": true},
+        {"label": "48", "available": true},
+        {"label": "49", "available": true},
+        {"label": "50", "available": true}
+      ]
+    },
+    "FN5091001-100": {
+      "sizes": [
+        {"label": "36", "available": true},
+        {"label": "37", "available": true},
+        {"label": "38", "available": true},
+        {"label": "39", "available": true},
+        {"label": "40", "available": true},
+        {"label": "41", "available": true},
+        {"label": "42", "available": true},
+        {"label": "43", "available": true},
+        {"label": "44", "available": true},
+        {"label": "45", "available": true},
+        {"label": "46", "available": true},
+        {"label": "47", "available": true},
+        {"label": "48", "available": true},
+        {"label": "49", "available": true},
+        {"label": "50", "available": true}
+      ]
+    },
+    "FN5091001-400": {
+      "sizes": [
+        {"label": "37", "available": true},
+        {"label": "38", "available": true},
+        {"label": "39", "available": true},
+        {"label": "40", "available": true},
+        {"label": "41", "available": true},
+        {"label": "42", "available": true},
+        {"label": "43", "available": true},
+        {"label": "44", "available": true},
+        {"label": "45", "available": true},
+        {"label": "46", "available": true},
+        {"label": "47", "available": true},
+        {"label": "48", "available": true}
+      ]
+    },
+    "FN5091001-600": {
+      "sizes": [
+        {"label": "37", "available": true},
+        {"label": "38", "available": true},
+        {"label": "39", "available": true},
+        {"label": "40", "available": true},
+        {"label": "41", "available": true},
+        {"label": "42", "available": true},
+        {"label": "43", "available": true},
+        {"label": "44", "available": true},
+        {"label": "45", "available": true},
+        {"label": "46", "available": true},
+        {"label": "47", "available": true},
+        {"label": "48", "available": true}
+      ]
+    },
+    "FN5091001-907": {
+      "sizes": [
+        {"label": "37", "available": true},
+        {"label": "38", "available": true},
+        {"label": "39", "available": true},
+        {"label": "40", "available": true},
+        {"label": "41", "available": true},
+        {"label": "42", "available": true},
+        {"label": "43", "available": true},
+        {"label": "44", "available": true},
+        {"label": "45", "available": true},
+        {"label": "46", "available": true},
+        {"label": "47", "available": true},
+        {"label": "48", "available": true}
+      ]
+    },
+    "FN5091001-918": {
+      "sizes": [
+        {"label": "37", "available": true},
+        {"label": "38", "available": true},
+        {"label": "39", "available": true},
+        {"label": "40", "available": true},
+        {"label": "41", "available": true},
+        {"label": "42", "available": true},
+        {"label": "43", "available": true},
+        {"label": "44", "available": true},
+        {"label": "45", "available": true},
+        {"label": "46", "available": true},
+        {"label": "47", "available": true},
+        {"label": "48", "available": true}
+      ]
+    },
+    "FN5091001-958": {
+      "sizes": [
+        {"label": "36", "available": false},
+        {"label": "37", "available": false},
+        {"label": "38", "available": false},
+        {"label": "39", "available": true},
+        {"label": "40", "available": true},
+        {"label": "41", "available": true},
+        {"label": "42", "available": false},
+        {"label": "43", "available": false},
+        {"label": "44", "available": false},
+        {"label": "45", "available": false},
+        {"label": "46", "available": false},
+        {"label": "47", "available": false},
+        {"label": "48", "available": false},
+        {"label": "49", "available": false},
+        {"label": "50", "available": false}
+      ]
+    },
+    "HV1992-301": {
+      "photos": [
+        "https://goodsports.by/uploads/media/product_image/0004/41/111b636dd8f011c49352df0eac3e7c3b75184941.webp",
+        "https://goodsports.by/uploads/media/product_image/0004/41/d69c1769efc9d8ae95b978b92682044dfa83c14c.webp",
+        "https://goodsports.by/uploads/media/product_image/0004/41/87e16115f4d912a7bc02f0d446618f53af92772e.webp",
+        "https://goodsports.by/uploads/media/product_image/0004/41/46322ec6e5f63c570d2b2836250564483adf4661.webp",
+        "https://goodsports.by/uploads/media/product_image/0004/41/0a8cfcd8886fff7e9237ab41ad32c9171111c4be.webp",
+        "https://goodsports.by/uploads/media/product_image/0004/41/7a26c7820a126359a0f6d95d17b73d96a27be61e.webp",
+        "https://goodsports.by/uploads/media/product_image/0004/41/f93f0b9084569a4e192dd9e3e6661a13bfcd97de.webp",
+        "https://goodsports.by/uploads/media/product_image/0004/41/54bd7f9b968bf7aff3bddd8c2b19e26944670b10.webp",
+        "https://goodsports.by/uploads/media/product_image/0004/41/eef3a4ac3aa961f833fdd4c08a99c7077e031145.webp",
+        "https://goodsports.by/uploads/media/product_image/0004/41/49c09e548e9f7d63a7e008fd90a1b3f7821a237c.webp"
+      ],
+      "color": "Мятный",
+      "sizes": [
+        {"label": "38", "available": true},
+        {"label": "39", "available": true},
+        {"label": "39,5", "available": false},
+        {"label": "40", "available": true},
+        {"label": "41", "available": true},
+        {"label": "43", "available": true},
+        {"label": "46,5", "available": false},
+        {"label": "47", "available": true},
+        {"label": "47,5", "available": true},
+        {"label": "48", "available": true},
+        {"label": "49,5", "available": true},
+        {"label": "50,5", "available": true}
+      ]
+    },
+    "CI2964-100": {
+      "photos": [
+        "https://goodsports.by/uploads/media/product_image/0004/40/df9d0cf0fe7fec186b9b2e14182d4bdc39cf7751.webp",
+        "https://goodsports.by/uploads/media/product_image/0004/40/c498565a6f4348ba3f554e326a63f8b3c553ee2f.webp",
+        "https://goodsports.by/uploads/media/product_image/0004/40/053b52e12a7b089d68d1255bdd07b7bbd18d55c5.webp",
+        "https://goodsports.by/uploads/media/product_image/0004/40/e7135d4b326eb53d568680c1c9d95d9da1912c40.webp"
+      ],
+      "color": "Белый",
+      "sizes": [
+        {"label": "35,5", "available": true},
+        {"label": "39,5", "available": true},
+        {"label": "40", "available": true},
+        {"label": "41", "available": true},
+        {"label": "41,5", "available": true},
+        {"label": "42", "available": true},
+        {"label": "43", "available": true},
+        {"label": "43,5", "available": true},
+        {"label": "44", "available": true},
+        {"label": "44,5", "available": true},
+        {"label": "45", "available": true},
+        {"label": "46", "available": true},
+        {"label": "46,5", "available": true},
+        {"label": "47,5", "available": true},
+        {"label": "48,5", "available": true}
+      ]
+    },
+    "HF3241-102": {
+      "photos": [
+        "https://goodsports.by/uploads/media/product_image/0004/41/7135360f7fe350d60a958bf1316ae0b68e5c0ac8.webp",
+        "https://goodsports.by/uploads/media/product_image/0004/41/0c326f7c5b0ae2b9d642fdd414ad2c94ad0eea3c.webp",
+        "https://goodsports.by/uploads/media/product_image/0004/41/d20c5fb6ca1d6f6585fcae9bfc69b71a0a442e81.webp",
+        "https://goodsports.by/uploads/media/product_image/0004/41/f1382b381f049007ebce3d2abaa72bc180b3ff07.webp",
+        "https://goodsports.by/uploads/media/product_image/0004/41/56ebc88c3e033f2f9bf82f904232fe41732b0e7e.webp",
+        "https://goodsports.by/uploads/media/product_image/0004/41/3137a9bf539a96357a0284b4a9f7109935a8f97a.webp"
+      ],
+      "color": "Желтый",
+      "sizes": [
+        {"label": "34,5", "available": true},
+        {"label": "35", "available": true},
+        {"label": "35,5", "available": false},
+        {"label": "36,5", "available": true},
+        {"label": "37", "available": true},
+        {"label": "37,5", "available": false},
+        {"label": "41", "available": true},
+        {"label": "41,5", "available": false},
+        {"label": "42", "available": true},
+        {"label": "43", "available": true},
+        {"label": "43,5", "available": true},
+        {"label": "44", "available": true},
+        {"label": "44,5", "available": true},
+        {"label": "45", "available": true},
+        {"label": "46", "available": true},
+        {"label": "46,5", "available": true},
+        {"label": "47,5", "available": true},
+        {"label": "48,5", "available": true}
+      ]
+    },
+    "HF3241-100": {
+      "photos": [
+        "https://goodsports.by/uploads/media/product_image/0004/41/ba206bd16bb63a492b59ba6bb72082178cf94364.webp",
+        "https://goodsports.by/uploads/media/product_image/0004/41/595302cb5fd483aef1014af14850ca2218d61935.webp",
+        "https://goodsports.by/uploads/media/product_image/0004/41/d633cbd232a8ecf806e5438d020ee630dc876342.webp",
+        "https://goodsports.by/uploads/media/product_image/0004/41/1b65ec447cdf8415ffee3cc28671df133c63b8e0.webp",
+        "https://goodsports.by/uploads/media/product_image/0004/41/44fb4d011b1c2c74a56228f75e564824ea68c1c8.webp",
+        "https://goodsports.by/uploads/media/product_image/0004/41/901508c487869e55935b8f8b8521b92833d348a6.webp",
+        "https://goodsports.by/uploads/media/product_image/0004/41/f4fccdddc28b3d2a001ef00b175da365f9632816.webp",
+        "https://goodsports.by/uploads/media/product_image/0004/41/44d34c61e113b9de54fc2805882812482fbc6ddc.webp",
+        "https://goodsports.by/uploads/media/product_image/0004/41/17a70c2f9d839c3d72aa5b509bd0ef452dc0937e.webp",
+        "https://goodsports.by/uploads/media/product_image/0004/41/9ebfe47e23a6eec994aa7b104d2474a62e89ff4e.webp"
+      ],
+      "color": "Белый",
+      "sizes": [
+        {"label": "36,5", "available": true},
+        {"label": "43", "available": true},
+        {"label": "43,5", "available": false},
+        {"label": "44", "available": true},
+        {"label": "44,5", "available": true},
+        {"label": "45", "available": true},
+        {"label": "46", "available": true},
+        {"label": "46,5", "available": true},
+        {"label": "47,5", "available": true},
+        {"label": "48,5", "available": true}
+      ]
+    }
+  }
+}
