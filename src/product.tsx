@@ -49,13 +49,16 @@ function FavoriteButton({ product, favorites, className }: { product: Product; f
 export function ProductCards({ cards, favorites }: { cards: ProductCardModel[]; favorites: Favorites }) {
   return cards.map(({ product, href, price, badge }) => (
     <article key={product.sku} className="card tw:min-w-0 tw:relative tw:flex tw:flex-col">
-      <a className="card-image" href={href}>
-        <img src={product.image} alt={product.title} loading="lazy" decoding="async" width={300} height={338} />
-      </a>
-      {badge && <span className="card-badge" data-label={badge}>{badge}</span>}
-      <FavoriteButton className="favorite" product={product} favorites={favorites} />
+      <div className="card-media">
+        <a className="card-image" href={href}>
+          <img src={product.image} alt={product.title} loading="lazy" decoding="async" width={300} height={338} />
+        </a>
+        <FavoriteButton className="favorite" product={product} favorites={favorites} />
+        <CartButton product={product}/>
+      </div>
       <div className="card-body tw:flex tw:flex-1 tw:flex-col">
-        <div className="card-order">{price && <strong className="card-price">{price}</strong>}<CartButton product={product}/></div>
+        {badge && <span className="card-badge" data-label={badge}>{badge}</span>}
+        {price && <strong className="card-price">{price}</strong>}
         <a className="card-title" href={href}>
           {product.brand && <span className="card-brand">{product.brand} </span>}{product.title}
         </a>

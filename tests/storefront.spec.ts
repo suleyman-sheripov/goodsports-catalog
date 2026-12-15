@@ -494,3 +494,25 @@ test('product badges follow the SKU through catalog grids and favourites', async
     await expect(page.locator('.card').filter({has:page.locator('[data-save="'+id+'"]')}).locator('.card-badge')).toHaveText(label);
   }
 });
+
+test('18C keeps the status below the photo and the basket in its lower right corner', async ({page}) => {
+  for (const route of ['./','?section=new','?category=vetrovki']) {
+    await page.goto(route);
+    const card = page.locator('.card:visible').filter({has:page.locator('.card-badge')}).first();
+    await expect(card).toBeVisible();
+    const photo = (await card.locator('.card-image').boundingBox())!;
+    const label = (await card.locator('.card-badge').boundingBox())!;
+    const cart = (await card.locator('.card-cart').boundingBox())!;
+    const price = (await card.locator('.card-price').boundingBox())!;
+    expect(label.y).toBeGreaterThan(photo.y+photo.height);
+    expect(price.y).toBeGreaterThanOrEqual(label.y+label.height-1);
+    expect(cart.width).toEqual(cart.height);
+    for(const inset of [photo.x+photo.width-cart.x-cart.width,photo.y+photo.height-cart.y-cart.height]){
+      expect(inset).toBeGreaterThan(4);
+      expect(inset).toBeLessThan(12);
+    }
+    await card.locator('.card-cart').click();
+    await expect(page.locator('#basket')).toBeVisible();
+    await page.keyboard.press('Escape');
+  }
+});
