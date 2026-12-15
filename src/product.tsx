@@ -105,7 +105,10 @@ function ProductReceipt({ href }: { href: string }) {
 export function ProductPage({ product, price, favorites, category, photos, variants, color, swatch, sizes, sizeGuide,
   kidsHref, specs, description, reviews, rating, isNew, deliveryHref, warrantyHref, children }: ProductPageProps) {
   const [activePhoto, setActivePhoto] = useState(0);
-  const [size, setSize] = useState('');
+  const [size, setSize] = useState(() => {
+    const selected = new URLSearchParams(location.search).get('size');
+    return sizes?.find(option => option.available && option.label === selected)?.label || '';
+  });
   const [status, setStatus] = useState('');
   const [detailTab, setDetailTab] = useState(() => reviews && location.hash === '#product-reviews' ? 'reviews' : 'specs');
   const detailTabs = [{

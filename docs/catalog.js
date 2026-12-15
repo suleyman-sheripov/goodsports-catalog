@@ -9,7 +9,7 @@
   const accessoryGroups = [
     section('Сумки и рюкзаки', 'riukzaki sumki meshok-riukzak chemodany'),
     section('Головные уборы и текстиль', 'shapki beisbolki bandany snudy sharfy noski getry rukava napulsniki poviazka-na-golovu polotentsa setochki-dlia-volos'),
-    section('Защита и поддержка', 'vratarskie-perchatki trenirovochnye-perchatki shchitki shlemy bandazhi nakolenniki teipy maski'),
+    section('Защита и поддержка', 'vratarskie-perchatki trenirovochnye-perchatki shchitki shlemy bandazhi teipy maski'),
     section('Спортивные аксессуары', 'kapitanskie-poviazki aksessuary-dlia-plavaniia aksessuary-dlia-khokkeia aksessuary-dlia-tennisa-badmintona atributika-bolelshchika ochki-solntsezashchitnye derzhateli-dlia-nomerov chasy-sportivnye'),
     section('Уход за обувью', 'stelki-dlia-obuvi sredstva-dlia-ukhoda'),
   ];
@@ -41,7 +41,7 @@
   const recoveryGroups = [
     section('Массажёры', 'vibromassazhery roliki-massazhnye miachi-massazhnye obruchi-massazhnye'),
     section('Оборудование и средства', 'massazhnye-stoly sredstva-dlia-massazha oborudovanie-dlia-reabilitatsii-i-vosstanovleniia'),
-    section('Восстановление и поддержка', 'diski-balansirovochnye bandazhi nakolenniki teipy'),
+    section('Восстановление и поддержка', 'diski-balansirovochnye bandazhi teipy'),
   ];
   const sportGroups = [
     section('Футбол и футзал', 'futbolnaia-forma vratarskaia-forma sudeiskaia-forma futzalki shipovki butsy miach-dlia-futbola miach-dlia-futzala vratarskie-perchatki shchitki getry'),

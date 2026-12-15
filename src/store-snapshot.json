@@ -1,0 +1,240 @@
+{
+  "checked": "2026-12-15",
+  "emptyCategories": ["bandany", "basketbolnoe-oborudovanie", "chasy-sportivnye", "derzhateli-dlia-nomerov", "dzhinsy", "palatki", "raskhodnye-materialy-dlia-dtf-pechati", "skeitbordy", "spalnye-meshki", "sudeiskie-kartochki", "trenirovochnye-manekeny", "trenirovochnye-misheni"],
+  "filterIds": {
+    "2XL": "2",
+    "3XL": "3",
+    "4XL": "4",
+    "5XL": "5",
+    "6XL": "6",
+    "7XL": "15",
+    "8XL": "16",
+    "9XL": "52",
+    "10XL": "53",
+    "11XL": "121",
+    "12XL": "122",
+    "13XL": "124",
+    "14XL": "125",
+    "15XL": "126",
+    "16XL": "127"
+  },
+  "categoriesBySize": {
+    "2XL": ["futbolnaia-forma", "basketbolnaia-forma", "voleibolnaia-forma", "vratarskaia-forma", "gandbolnaia", "sudeiskaia-forma", "tennisnaia-forma", "legkoatleticheskaia", "kupalnye-kostiumy", "velosipednaia-ekipirovka", "sportivnye-kostiumy", "futbolki", "longslivy", "maiki", "khudi", "tolstovki", "svitshoty", "olimpiiki", "briuki", "dzhoggery", "shorty", "legginsy-losiny", "manishki", "bridzhi", "kyuloty", "iubki", "platia", "bra", "termobele", "kompressionnoe-bele", "kupalniki", "plavki", "vetrovki", "pukhoviki", "demisezonnye-kurtki", "zhilety", "anoraki", "bombery", "dozhdeviki"],
+    "3XL": ["futbolnaia-forma", "basketbolnaia-forma", "voleibolnaia-forma", "vratarskaia-forma", "gandbolnaia", "sudeiskaia-forma", "tennisnaia-forma", "legkoatleticheskaia", "sportivnye-kostiumy", "futbolki", "longslivy", "maiki", "khudi", "tolstovki", "svitshoty", "olimpiiki", "briuki", "dzhoggery", "shorty", "legginsy-losiny", "manishki", "bridzhi", "iubki", "platia", "bra", "termobele", "kompressionnoe-bele", "kupalniki", "plavki", "vetrovki", "pukhoviki", "demisezonnye-kurtki", "zhilety", "anoraki", "bombery", "dozhdeviki"],
+    "4XL": ["futbolnaia-forma", "basketbolnaia-forma", "voleibolnaia-forma", "vratarskaia-forma", "gandbolnaia", "sudeiskaia-forma", "tennisnaia-forma", "legkoatleticheskaia", "sportivnye-kostiumy", "futbolki", "longslivy", "maiki", "khudi", "tolstovki", "svitshoty", "olimpiiki", "briuki", "dzhoggery", "shorty", "manishki", "bridzhi", "platia", "termobele", "kupalniki", "plavki", "vetrovki", "pukhoviki", "demisezonnye-kurtki", "zhilety", "anoraki", "bombery", "dozhdeviki"],
+    "5XL": ["futbolnaia-forma", "basketbolnaia-forma", "voleibolnaia-forma", "vratarskaia-forma", "gandbolnaia", "tennisnaia-forma", "legkoatleticheskaia", "sportivnye-kostiumy", "futbolki", "longslivy", "maiki", "khudi", "tolstovki", "svitshoty", "olimpiiki", "briuki", "shorty", "manishki", "bridzhi", "termobele", "kupalniki", "plavki", "vetrovki", "pukhoviki", "demisezonnye-kurtki", "zhilety", "bombery", "dozhdeviki"],
+    "6XL": ["futbolnaia-forma", "basketbolnaia-forma", "voleibolnaia-forma", "gandbolnaia", "tennisnaia-forma", "legkoatleticheskaia", "sportivnye-kostiumy", "futbolki", "longslivy", "maiki", "khudi", "tolstovki", "svitshoty", "olimpiiki", "briuki", "shorty", "manishki", "bridzhi", "termobele", "kupalniki", "plavki", "vetrovki", "pukhoviki", "demisezonnye-kurtki", "zhilety", "bombery", "dozhdeviki"],
+    "7XL": ["basketbolnaia-forma", "gandbolnaia", "tennisnaia-forma", "sportivnye-kostiumy", "futbolki", "maiki", "svitshoty", "briuki", "shorty", "bridzhi", "termobele", "vetrovki", "pukhoviki", "zhilety", "bombery"],
+    "8XL": ["gandbolnaia", "sportivnye-kostiumy", "futbolki", "briuki", "shorty", "bridzhi", "termobele", "vetrovki", "pukhoviki", "zhilety"],
+    "9XL": ["sportivnye-kostiumy", "futbolki", "shorty", "termobele", "vetrovki", "pukhoviki"],
+    "10XL": ["sportivnye-kostiumy", "futbolki", "shorty", "termobele", "vetrovki", "pukhoviki"],
+    "11XL": ["sportivnye-kostiumy", "shorty", "vetrovki"],
+    "12XL": ["sportivnye-kostiumy", "shorty", "vetrovki"],
+    "13XL": ["shorty", "vetrovki"],
+    "14XL": ["shorty", "vetrovki"],
+    "15XL": ["vetrovki"],
+    "16XL": ["vetrovki"]
+  },
+  "products": {
+    "3771200-003": {
+      "available": ["2XS", "XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL"],
+      "request": ["7XL"],
+      "sizeGuide": "https://goodsports.by/info/kelme-odezhda-tablitsa-razmerov"
+    },
+    "3771200-409": {
+      "available": ["2XS", "XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL"],
+      "request": ["3XS", "7XL"],
+      "sizeGuide": "https://goodsports.by/info/kelme-odezhda-tablitsa-razmerov"
+    },
+    "3771200-424": {
+      "available": ["2XS", "XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL"],
+      "request": ["7XL"],
+      "sizeGuide": "https://goodsports.by/info/kelme-odezhda-tablitsa-razmerov"
+    },
+    "3771200-611": {
+      "available": ["2XS", "XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL"],
+      "request": ["7XL"],
+      "sizeGuide": "https://goodsports.by/info/kelme-odezhda-tablitsa-razmerov"
+    },
+    "3801241-400": {
+      "available": ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL"],
+      "request": ["2XS", "7XL"],
+      "sizeGuide": "https://goodsports.by/info/kelme-odezhda-tablitsa-razmerov"
+    },
+    "3801241-600": {
+      "available": ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL"],
+      "request": ["2XS", "7XL"],
+      "sizeGuide": "https://goodsports.by/info/kelme-odezhda-tablitsa-razmerov"
+    },
+    "3801241-904": {
+      "available": ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL"],
+      "request": ["7XL"],
+      "sizeGuide": "https://goodsports.by/info/kelme-odezhda-tablitsa-razmerov"
+    },
+    "3881204-000": {
+      "available": ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "8XL", "9XL"],
+      "request": ["3XS", "2XS", "7XL"],
+      "sizeGuide": "https://goodsports.by/info/kelme-odezhda-tablitsa-razmerov"
+    },
+    "3891369-416": {
+      "available": ["S", "M", "2XL", "3XL", "4XL", "5XL", "6XL"],
+      "request": ["XS", "L", "XL", "7XL"],
+      "sizeGuide": "https://goodsports.by/info/kelme-odezhda-tablitsa-razmerov"
+    },
+    "8153ZK1001-000": {
+      "available": ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL"],
+      "request": ["2XS", "5XL", "6XL", "7XL"],
+      "sizeGuide": "https://goodsports.by/info/kelme-odezhda-tablitsa-razmerov"
+    },
+    "8161MJ1001-000": {
+      "available": ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "8XL"],
+      "request": ["7XL"],
+      "sizeGuide": "https://goodsports.by/info/kelme-odezhda-tablitsa-razmerov"
+    },
+    "8353QB1008-4021": {
+      "available": ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL"],
+      "request": ["7XL"],
+      "sizeGuide": null
+    },
+    "FN4051001-000": {
+      "available": ["2XS", "XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL", "8XL", "10XL"],
+      "request": ["9XL"],
+      "sizeGuide": "https://goodsports.by/info/fn-odezhda-tablitsa-razmerov"
+    },
+    "FN4051001-100": {
+      "available": ["XS", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL", "8XL", "9XL"],
+      "request": ["2XS", "S", "M", "L", "10XL"],
+      "sizeGuide": "https://goodsports.by/info/fn-odezhda-tablitsa-razmerov"
+    },
+    "FN4051001-400": {
+      "available": ["XS", "S", "M", "L", "XL", "2XL", "4XL", "5XL", "6XL", "7XL", "8XL"],
+      "request": ["3XL"],
+      "sizeGuide": "https://goodsports.by/info/fn-odezhda-tablitsa-razmerov"
+    },
+    "FN4051001-424": {
+      "available": ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "7XL"],
+      "request": ["5XL", "6XL", "8XL"],
+      "sizeGuide": "https://goodsports.by/info/fn-odezhda-tablitsa-razmerov"
+    },
+    "FN4051001-904": {
+      "available": ["XS", "S", "M", "L", "XL", "3XL", "4XL", "5XL", "6XL", "7XL", "8XL"],
+      "request": ["2XL"],
+      "sizeGuide": "https://goodsports.by/info/fn-odezhda-tablitsa-razmerov"
+    },
+    "FN4151001-000": {
+      "available": ["XS", "S", "XL", "2XL", "3XL", "5XL", "6XL", "7XL", "8XL", "9XL", "10XL", "11XL", "12XL", "13XL"],
+      "request": ["M", "L", "4XL", "14XL"],
+      "sizeGuide": "https://goodsports.by/info/fn-odezhda-tablitsa-razmerov"
+    },
+    "FN4164004-000": {
+      "available": ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL", "8XL"],
+      "request": [],
+      "sizeGuide": "https://goodsports.by/info/fn-odezhda-tablitsa-razmerov"
+    },
+    "FN4191001-000": {
+      "available": ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL", "8XL", "9XL", "10XL", "11XL", "12XL", "13XL", "14XL", "15XL", "16XL"],
+      "request": [],
+      "sizeGuide": "https://goodsports.by/info/fn-odezhda-tablitsa-razmerov"
+    },
+    "FN4191001-400": {
+      "available": ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL", "8XL", "9XL", "10XL", "11XL", "12XL"],
+      "request": [],
+      "sizeGuide": "https://goodsports.by/info/fn-odezhda-tablitsa-razmerov"
+    },
+    "FN4191001-409": {
+      "available": ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL"],
+      "request": ["7XL", "8XL"],
+      "sizeGuide": "https://goodsports.by/info/fn-odezhda-tablitsa-razmerov"
+    },
+    "FN4191001-424": {
+      "available": ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL", "8XL", "9XL", "10XL", "11XL", "12XL"],
+      "request": [],
+      "sizeGuide": "https://goodsports.by/info/fn-odezhda-tablitsa-razmerov"
+    },
+    "FN4201001-000": {
+      "available": ["XS", "S", "M", "L", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL", "8XL"],
+      "request": ["XL", "9XL", "10XL"],
+      "sizeGuide": "https://goodsports.by/info/fn-odezhda-tablitsa-razmerov"
+    },
+    "FN4201001-100": {
+      "available": ["XS", "L", "XL", "2XL", "3XL", "4XL", "5XL"],
+      "request": ["3XS", "2XS", "S", "M", "6XL", "7XL", "8XL"],
+      "sizeGuide": "https://goodsports.by/info/fn-odezhda-tablitsa-razmerov"
+    },
+    "FN4201001-424": {
+      "available": ["M", "L", "XL", "3XL", "4XL", "5XL", "6XL", "7XL"],
+      "request": ["XS", "S", "2XL", "8XL"],
+      "sizeGuide": "https://goodsports.by/info/fn-odezhda-tablitsa-razmerov"
+    },
+    "FN4201002-000": {
+      "available": ["XS", "L", "2XL", "3XL", "4XL", "5XL", "6XL"],
+      "request": ["S", "M", "XL", "7XL", "8XL", "9XL", "10XL"],
+      "sizeGuide": "https://goodsports.by/info/fn-odezhda-tablitsa-razmerov"
+    },
+    "FN4201002-424": {
+      "available": ["XS", "S", "M", "L", "2XL", "3XL", "4XL", "5XL"],
+      "request": ["XL", "6XL", "7XL", "8XL"],
+      "sizeGuide": "https://goodsports.by/info/fn-odezhda-tablitsa-razmerov"
+    },
+    "FN4251001-000": {
+      "available": ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL", "8XL", "9XL", "10XL", "11XL", "12XL"],
+      "request": ["XS"],
+      "sizeGuide": "https://goodsports.by/info/fn-odezhda-tablitsa-razmerov"
+    },
+    "FN4251001-459": {
+      "available": ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL", "8XL", "9XL"],
+      "request": ["XS", "10XL"],
+      "sizeGuide": "https://goodsports.by/info/fn-odezhda-tablitsa-razmerov"
+    },
+    "FN4251001-600": {
+      "available": ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL", "8XL"],
+      "request": ["XS"],
+      "sizeGuide": "https://goodsports.by/info/fn-odezhda-tablitsa-razmerov"
+    },
+    "FN4251007-222": {
+      "available": ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL"],
+      "request": ["8XL"],
+      "sizeGuide": "https://goodsports.by/info/fn-odezhda-tablitsa-razmerov"
+    },
+    "FN4262003-000": {
+      "available": ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL", "8XL", "9XL", "10XL", "11XL", "12XL"],
+      "request": ["13XL", "14XL"],
+      "sizeGuide": "https://goodsports.by/info/fn-odezhda-tablitsa-razmerov"
+    },
+    "FN4262003-100": {
+      "available": ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL"],
+      "request": ["8XL"],
+      "sizeGuide": "https://goodsports.by/info/fn-odezhda-tablitsa-razmerov"
+    },
+    "FN4272001-000": {
+      "available": ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL", "8XL", "9XL", "10XL", "11XL", "12XL"],
+      "request": [],
+      "sizeGuide": "https://goodsports.by/info/fn-odezhda-tablitsa-razmerov"
+    },
+    "FN4291001-003": {
+      "available": ["M", "L", "XL", "2XL", "3XL", "5XL", "6XL", "7XL", "8XL"],
+      "request": ["XS", "S", "4XL"],
+      "sizeGuide": "https://goodsports.by/info/fn-odezhda-tablitsa-razmerov"
+    },
+    "FN4291001-409": {
+      "available": ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL", "8XL"],
+      "request": [],
+      "sizeGuide": "https://goodsports.by/info/fn-odezhda-tablitsa-razmerov"
+    },
+    "FN4291001-610": {
+      "available": ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL", "8XL"],
+      "request": [],
+      "sizeGuide": "https://goodsports.by/info/fn-odezhda-tablitsa-razmerov"
+    },
+    "WFN4201001-000": {
+      "available": ["XS", "S", "M", "L", "XL"],
+      "request": ["2XL", "3XL", "4XL", "5XL", "6XL", "7XL", "8XL", "9XL", "10XL"],
+      "sizeGuide": "https://goodsports.by/info/fn-odezhda-tablitsa-razmerov"
+    },
+    "WFN4201001-100": {
+      "available": ["XS", "S", "XL"],
+      "request": ["M", "L", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL", "8XL"],
+      "sizeGuide": "https://goodsports.by/info/fn-odezhda-tablitsa-razmerov"
+    }
+  }
+}

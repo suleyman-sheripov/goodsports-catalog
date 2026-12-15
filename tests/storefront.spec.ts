@@ -154,8 +154,10 @@ test('approved tree: every section, group and leaf matches the source with worki
       if(isMobile) await page.locator('[data-select-group="'+group.id+'"]').click();
       const groupEl = isMobile ? page.locator('#catalog-content') : page.locator('#browse-panel .tree-group').nth(index);
       const leaves = groupEl.locator('.tree-leaf');
-      await expect(leaves).toHaveCount(group.leaves.length);
-      for (const [j, leaf] of group.leaves.entries()) {
+      // Both legacy knee-pad paths now resolve through the existing bandazhi entry.
+      const visible = group.leaves.filter((l: {key:string}) => l.key !== 'nakolenniki');
+      await expect(leaves).toHaveCount(visible.length);
+      for (const [j, leaf] of visible.entries()) {
         const item = leaves.nth(j);
         const name = await item.evaluate(e => e.firstChild?.textContent);
         expect(name).toBe(leaf.name);
@@ -170,7 +172,8 @@ test('approved tree: every section, group and leaf matches the source with worki
     if (isMobile) await page.getByRole('button',{name:'Закрыть каталог'}).click();
     else await page.keyboard.press('Escape');
   }
-  expect(visited).toHaveLength(376);
+  expect(visited).toHaveLength(374);
+  expect(visited.filter(x=>x==='Бандажи и наколенники')).toHaveLength(3);
 });
 
 test('opens category, product, browser back and direct group routes', async ({ page }, testInfo) => {
@@ -235,13 +238,13 @@ test('adult size selections, category illustrations and card basket', async ({pa
     await page.locator('#catalog-trigger').click();
     await expect(page.locator('.catalog-tab img')).toHaveCount(11);
     await expect(page.locator('.desktop-catalog-frame .menu-feature')).toHaveCount(0);
-    await page.locator('.desktop-catalog-frame .size-choice').filter({hasText:'3XL'}).click();
+    await page.locator('.desktop-catalog-frame .size-choice').filter({hasText:/^3XL$/}).click();
     await expect(page).toHaveURL(/size=3XL/);
   } else {
     await page.locator('[data-mobile-catalog]').click();
     await page.locator('[data-select-section=adults]').click();
     await page.locator('[data-select-group=adults-plus]').click();
-    await page.locator('#catalog-content .size-choice').filter({hasText:'3XL'}).click();
+    await page.locator('#catalog-content .size-choice').filter({hasText:/^3XL$/}).click();
   }
   await expect(page.locator('.size-links [aria-current]')).toHaveText('3XL');
   await expect(page.locator('.card-cart').first()).toBeVisible();
@@ -352,7 +355,7 @@ test('all desktop sections keep the same centered dialog and navigation link', a
       expect(await dialog.boundingBox()).toEqual(box);
       expect(await link.boundingBox()).toEqual(anchor);
     }
-    await expect(dialog.locator('.tree-unavailable small')).toHaveText('Пока недоступно');
+    await expect(dialog.locator('.tree-unavailable')).toHaveCount(0);
     await expect(dialog.locator('.catalog-quick a').last()).toBeInViewport();
   }
 });
@@ -414,4 +417,58 @@ test('home previews, shoe filters, logo destinations and support', async ({page}
     if (params.has('sole')) await expect(page.locator('.page-description')).toContainText('Подошва ' + params.get('sole'));
     if (params.has('section')) await expect(items).toHaveCount(params.get('section') === 'new' ? 8 : 5);
   }
+});
+
+test('legacy knee pad links keep both paths and following bookmarks intact', async ({page}) => {
+  for (const [group, index] of [['accessories-2',5],['recovery-2',2]] as const) {
+    await page.goto('?category=nakolenniki&catalog-path='+group+':'+index);
+    await expect(page.locator('h1')).toHaveText('Бандажи и наколенники');
+    await expect(page.locator('.assortment-link a')).toHaveAttribute('href','https://goodsports.by/bandazhi');
+    await expect(page.locator('.product-grid .card-title').first()).toContainText('Наколенники');
+    await page.goto('?catalog-group='+group);
+    const more = page.locator('[aria-controls=extra-categories]');
+    if (await more.count()) await more.click();
+    await expect(page.locator('.group-shortcuts a').filter({hasText:'Тейпы'})).toHaveAttribute('href',new RegExp(group+'%3A'+(index+1)));
+  }
+  await page.goto('?category=dzhinsy');
+  await expect(page.locator('.empty-state')).toContainText('Нет товаров');
+  await expect(page.locator('.product-grid .card')).toHaveCount(0);
+});
+
+test('all adult sizes are reachable and stock stays distinct from requests', async ({page},testInfo) => {
+  await page.goto('./');
+  const mobile = testInfo.project.name==='mobile';
+  if(mobile){
+    await page.locator('[data-mobile-catalog]').click();
+    await page.locator('[data-select-section=adults]').click();
+    await page.locator('[data-select-group=adults-plus]').click();
+  } else {
+    await page.locator('.browse-item button').first().hover();
+    await expect(page.locator('#browse-panel .size-choice')).toHaveCount(15);
+    await page.keyboard.press('Escape');
+    await page.locator('#catalog-trigger').click();
+  }
+  const sizes=page.locator('#catalog-dialog .size-choice:visible');
+  await expect(sizes).toHaveCount(15);
+  await sizes.last().click();
+  await expect(page.locator('.size-links [aria-current]')).toHaveText('16XL');
+  await expect(page.locator('.size-source a')).toHaveAttribute('href','https://goodsports.by/vetrovki/filter?sizes=127');
+  await expect(page.locator('.card-title')).toContainText('Storm Black');
+  await page.locator('.card-cart').first().click();
+  await expect(page.locator('#basket fieldset [aria-pressed=true]')).toHaveText('16XL');
+  await page.keyboard.press('Escape');
+  await page.locator('.card-title').first().click();
+  await expect(page.locator('.product-sizes [aria-pressed=true]')).toHaveText('16XL');
+  await page.goto('?catalog-group=adults-plus&size=14XL');
+  await expect(page.locator('.size-source a[href*="shorty"]')).toHaveAttribute('href','https://goodsports.by/shorty/filter?sizes=125');
+  await expect(page.locator('.card-title').filter({hasText:'Шорты'})).toHaveCount(0);
+});
+
+test('full catalog includes the store’s standalone links outside the hover groups', async ({page}, testInfo) => {
+  const mobile = testInfo.project.name === 'mobile';
+  await page.goto('./');
+  await page.locator(mobile ? '[data-mobile-catalog]' : '#catalog-trigger').click();
+  const links = page.locator(mobile ? '.tree-quick' : '.catalog-direct');
+  await expect(links.getByText('Нанесение', {exact:true})).toHaveAttribute('href', 'https://goodsports.by/nanesenie');
+  await expect(links.getByText('Спортивное питание', {exact:true})).toHaveAttribute('href', 'https://goodsports.by/sportivnoe-pitanie');
 });

@@ -1,11 +1,24 @@
 // Approved catalog, shared by the header, the mobile picker and landing pages.
 import approvedTree from './catalog-tree.json';
-// Size selections are derived from the product snapshot and have no external category URL.
+import snapshot from './store-snapshot.json';
+
 export const largeSizes = {
   id: 'adults-plus', name: 'Большие размеры',
-  leaves: ['2XL','3XL','4XL','5XL','6XL'].map(size => ({ size, name: size })),
+  leaves: Object.keys(snapshot.filterIds).map(size => ({ size, name: size })),
 };
-export const tree = approvedTree.map(s => s.id === 'adults' ? {...s, groups:[...s.groups,largeSizes]} : s);
+
+// GoodSports lists knee pads only under /bandazhi. Keep original path indices
+// for bookmarks, including the leaves after the duplicate in both groups.
+function storefrontGroup(group) {
+  if (!group.leaves.some(l => l.key === 'nakolenniki')) return group;
+  const source = group.leaves;
+  return { ...group, source, leaves: source.filter(l => l.key !== 'nakolenniki') };
+}
+export const tree = approvedTree.map(section => {
+  const groups = section.groups.map(storefrontGroup);
+  if (section.id === 'adults') groups.push(largeSizes);
+  return { ...section, groups };
+});
 export const treeSections = new Map(tree.map(section => [section.id, section]));
 export const treeGroups = new Map(tree.flatMap(section => section.groups.map(group => [group.id, { section, group }])));
 export const mapUrl = 'https://suleyman-goodsports-catalog-map.kilus.chatgpt.site/';
@@ -29,7 +42,7 @@ export function leafHref(section, group, leaf, store, selectedAudience = '') {
   // Keep real product cards where a matching local assortment exists, otherwise
   // go straight to the verified destination rather than showing an empty list.
   if (!hasProducts) return leaf.url;
-  return '?' + new URLSearchParams({ category: key, from: section.id, ...(audience ? { audience } : {}), 'catalog-path': group.id + ':' + group.leaves.indexOf(leaf) });
+  return '?' + new URLSearchParams({ category: key, from: section.id, ...(audience ? { audience } : {}), 'catalog-path': group.id + ':' + (group.source || group.leaves).indexOf(leaf) });
 }
 export function leafMarkup(section, group, leaf, store, safe, selectedAudience = '') {
   const href = leafHref(section, group, leaf, store, selectedAudience);
@@ -40,7 +53,9 @@ export function leafMarkup(section, group, leaf, store, safe, selectedAudience =
 export function findPath(value) {
   const [groupId, index] = (value || '').split(':');
   const entry = treeGroups.get(groupId);
-  const leaf = entry?.group.leaves[Number(index)];
+  const source = entry?.group.source || entry?.group.leaves;
+  const original = source?.[Number(index)];
+  const leaf = original?.key === 'nakolenniki' ? source.find(l => l.key === 'bandazhi') : original;
   return leaf ? { ...entry, leaf } : null;
 }
 export function initCatalogNavigation({ store, safe, icon, header, dialog, mobile, query }) {
@@ -127,7 +142,10 @@ export function initCatalogNavigation({ store, safe, icon, header, dialog, mobil
   const openSection = dialog.querySelector('#open-section');
   let desktopSection = treeSections.get(current) || tree[0];
   let desktopHoverTimer;
+  // These are direct links in the store's full menu, outside the hover strip.
+  const directLinks = '<a href="https://goodsports.by/nanesenie">Нанесение</a><a href="https://goodsports.by/sportivnoe-pitanie">Спортивное питание</a>';
   desktopTabs.innerHTML = tree.map(s=>'<button class="catalog-tab" type="button" data-desktop-section="'+s.id+'" aria-controls="desktop-catalog-content" aria-pressed="false"><img src="media/guide/'+s.id+'.webp" width="38" height="38" alt=""><span>'+safe(s.name)+'</span></button>').join('');
+  desktopTabs.insertAdjacentHTML('beforeend', '<div class="catalog-direct">'+directLinks+'</div>');
   function renderDesktop(s=desktopSection) {
     desktopSection=s;
     desktopTitle.textContent=s.name;
@@ -136,8 +154,10 @@ export function initCatalogNavigation({ store, safe, icon, header, dialog, mobil
     const columns=[[],[],[]], weight=[0,0,0];
     s.groups.forEach((g,index)=>{
       const i=s.id==="adults" ? index%3 : index<3 ? index : weight.indexOf(Math.min(...weight));
-      const links=g.leaves.slice(0,7).map(l=>leafMarkup(s,g,l,store,safe).replace('class="tree-leaf','class="catalog-link tree-leaf')).join('');
-      columns[i].push('<section class="catalog-group"><div class="group-heading"><h3>'+safe(g.name)+'</h3></div>'+links+'<a class="group-all" href="'+safe(groupHref(g))+'" aria-label="Смотреть все: '+safe(g.name)+'">Смотреть все</a></section>');
+      const items = g === largeSizes ? g.leaves : g.leaves.slice(0,7);
+      const links=items.map(l=>leafMarkup(s,g,l,store,safe).replace('class="tree-leaf','class="catalog-link tree-leaf')).join('');
+      const body = g === largeSizes ? '<div class="catalog-sizes">'+links+'</div>' : links;
+      columns[i].push('<section class="catalog-group"><div class="group-heading"><h3>'+safe(g.name)+'</h3></div>'+body+'<a class="group-all" href="'+safe(groupHref(g))+'" aria-label="Смотреть все: '+safe(g.name)+'">Смотреть все</a></section>');
       weight[i]+=Math.min(g.leaves.length,7)+2;
     });
     desktopContent.innerHTML='<div class="catalog-columns">'+columns.map(items=>'<div class="catalog-column">'+items.join('')+'</div>').join('')+'</div><div class="end-link"><a class="tree-map-link" href="'+mapUrl+'">Полная карта каталога</a></div>';
@@ -181,7 +201,7 @@ export function initCatalogNavigation({ store, safe, icon, header, dialog, mobil
   // Illustrated, sequential picker for mobile only.
   const positionKey=()=>group?.id||section?.id||'root';
   const remember=()=>positions.set(positionKey(),content.scrollTop);
-  const quick='<nav class="tree-quick" aria-label="Другие подборки"><a href="?section=all">Все товары</a><a href="?section=new">Новинки</a><a href="?section=adults&amp;audience=women">Женщинам</a><a href="?section=adults&amp;audience=men">Мужчинам</a><a href="?section=brands">Бренды</a><a href="?section=premium">Премиум</a><a href="?section=style">Стиль</a></nav>';
+  const quick='<nav class="tree-quick" aria-label="Другие подборки"><a href="?section=all">Все товары</a><a href="?section=new">Новинки</a><a href="?section=adults&amp;audience=women">Женщинам</a><a href="?section=adults&amp;audience=men">Мужчинам</a><a href="?section=brands">Бренды</a><a href="?section=premium">Премиум</a><a href="?section=style">Стиль</a>'+directLinks+'</nav>';
   function renderPicker(focus = true) {
     const label=group?.name||section?.name||'Каталог';
     title.textContent=label;back.hidden=!section;

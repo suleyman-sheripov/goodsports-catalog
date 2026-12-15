@@ -1,3 +1,4 @@
+import snapshot from './store-snapshot.json';
 import { mountBasket } from './basket';
 import { largeSizes, tree, treeSections, treeGroups, sectionHref, groupHref, leafKey, leafAudience, leafMarkup, findPath, initCatalogNavigation, mapUrl } from './catalog-navigation';
 import { mountHomeBanner, mountPromoBanners, mountProductCards, mountProductPage, unmountProductCards } from './views';
@@ -5,12 +6,25 @@ import { initMobileHeader } from './mobile-header';
 
 export function startStorefront() {
 
-  const store = window.GS_STORE;
+  const source = window.GS_STORE;
   const tabs = window.GS_CATALOG;
   const main = document.querySelector('#main');
-  if (!store || !tabs || !window.GS_BROWSE) {
+  if (!source || !tabs || !window.GS_BROWSE) {
     main.innerHTML = '<div class="shell empty-state" role="alert"><strong>Витрина не загрузилась</strong><p>Обновите страницу или откройте магазин.</p><a class="store-link" href="https://goodsports.by/">Открыть GOODSPORTS.BY</a></div>';
     return;
+  }
+  // The published catalog is static. Retain every category URL even when
+  // its source page has stopped listing the products from the earlier import.
+  const store = { ...source, categories: { ...source.categories } };
+  for (const key of snapshot.emptyCategories) {
+    if (store.categories[key]) store.categories[key] = { ...store.categories[key], products: [] };
+  }
+  const details = { ...window.GS_PRODUCT_DETAILS };
+  const order = ['3XS','2XS','XS','S','M','L','XL', ...Object.keys(snapshot.filterIds)];
+  for (const [sku, data] of Object.entries(snapshot.products)) {
+    const sizes = order.filter(label => data.available.includes(label) || data.request.includes(label))
+      .map(label => ({ label, available: data.available.includes(label) }));
+    details[sku] = { ...details[sku], sizes, sizeGuide: data.sizeGuide };
   }
   const { sports, collections } = window.GS_BROWSE;
   const header = document.querySelector('#header');
@@ -18,6 +32,8 @@ export function startStorefront() {
   const mobileCatalogTrigger = document.querySelector('[data-mobile-catalog]');
   const mobile = window.matchMedia('(max-width: 760px)');
   const query = new URLSearchParams(location.search);
+  if (query.get('category') === 'nakolenniki') query.set('category', 'bandazhi');
+  const selectedSize = largeSizes.leaves.find(l => l.size === query.get('size'))?.size;
   const localPrefix = 'gs-catalog-favorites';
   const base = 'https://goodsports.by';
   const catalogById = new Map(tabs.map(tab => [tab.id, tab]));
@@ -27,6 +43,7 @@ export function startStorefront() {
   for (const sport of sports) groupById.set(sport.id, { group: sport, tab: catalogById.get('sports') });
   const audiences = { adults: 'Взрослым', women: 'Женщинам', men: 'Мужчинам', kids: 'Детям' };
   const labels = {
+    nakolenniki: 'Бандажи и наколенники',
     'miach-dlia-futbola': 'Футбольные мячи', 'miach-dlia-futzala': 'Футзальные мячи',
     'miach-dlia-basketbola': 'Баскетбольные мячи', 'miach-dlia-voleibola': 'Волейбольные мячи',
     'miach-dlia-gandbola': 'Гандбольные мячи', 'miach-boevoi': 'Боевые мячи',
@@ -158,7 +175,7 @@ export function startStorefront() {
   }
 
   function cardModel(product) {
-    const context = Object.fromEntries(['catalog-path','catalog-group','catalog-section'].filter(k=>query.has(k)).map(k=>[k,query.get(k)]));
+    const context = Object.fromEntries(['catalog-path','catalog-group','catalog-section','size'].filter(k=>query.has(k)).map(k=>[k,query.get(k)]));
     return { product, href: route({ product: product.sku, ...context }), price: priceFor(product) };
   }
 
@@ -186,14 +203,14 @@ export function startStorefront() {
     }
 
     const product = store.products[sku];
-    const detail = window.GS_PRODUCT_DETAILS?.[sku] || {};
+    const detail = details[sku] || {};
     const category = Object.entries(store.categories).find(([, value]) => value.products?.includes(sku));
     const approved = findPath(query.get('catalog-path'));
     const approvedGroup = treeGroups.get(query.get('catalog-group'));
     const approvedSection = treeSections.get(query.get('catalog-section'));
     const categoryContext = approved && store.categories[leafKey(approved.leaf,store)]?.products?.includes(sku)
       ? { href: route({ category: leafKey(approved.leaf,store), from: approved.section.id, audience: leafAudience(approved.section), 'catalog-path':query.get('catalog-path') }), label: approved.leaf.name }
-      : approvedGroup ? { href:groupHref(approvedGroup.group),label:approvedGroup.group.name }
+      : approvedGroup ? { href:groupHref(approvedGroup.group) + (approvedGroup.group === largeSizes && selectedSize ? '&size='+selectedSize : ''),label:approvedGroup.group.name }
       : approvedSection ? {href:sectionHref(approvedSection),label:approvedSection.name}
       : { href: category ? categoryRoute(category[0]) : sectionRoute('all'), label: category ? categoryName(category[0]) : 'Каталог' };
     const related = (category?.[1].products || []).filter(id => id !== sku).slice(0, 8);
@@ -461,11 +478,12 @@ export function startStorefront() {
     const candidates = from === 'premium' ? premiumIds([key]) : idsFor([key], audience);
     const ids = hasSole ? candidates.filter(sku => {
       const model = store.products[sku];
-      const type = window.GS_PRODUCT_DETAILS?.[sku]?.specs?.find(([name]) => name === 'Тип подошвы')?.[1];
+      const type = details[sku]?.specs?.find(([name]) => name === 'Тип подошвы')?.[1];
       return new RegExp('\\b' + sole + '\\b', 'i').test(type || model.title);
     }) : candidates;
-    if (key === 'nakolenniki' && !ids.length) {
-      page(title, trail, '<div class="empty-state"><strong>Категория пока недоступна</strong><p>Когда появится рабочая страница, здесь будет доступен ассортимент.</p><a class="store-link" href="?menu=accessories">Вернуться в каталог</a></div>');
+    if (snapshot.emptyCategories.includes(key)) {
+      page(title, trail, '<p class="empty-state">Нет товаров в категории «' + safe(title) + '»</p>' +
+        externalLink(cat.url, 'Открыть категорию на GoodSports.by'));
       return;
     }
     const nativeUrl = cat.variants?.[audience] || approvedPath?.leaf.url || cat.url;
@@ -485,16 +503,21 @@ export function startStorefront() {
   function renderTreeLanding(section, group, selectedAudience = '') {
     const audience = section.id === 'adults' && ['women','men'].includes(selectedAudience) ? selectedAudience : '';
     if (group === largeSizes) {
-      const size = largeSizes.leaves.find(l=>l.size === query.get('size'))?.size;
+      const size = selectedSize;
       const all = groupHref(group, audience);
-      const keys = section.groups.slice(0,3).flatMap(g => g.leaves.map(l => leafKey(l,store)));
-      const ids = idsFor(keys, audience || 'adults').filter(sku => window.GS_PRODUCT_DETAILS?.[sku]?.sizes?.some(
+      const keys = size ? snapshot.categoriesBySize[size] : [...new Set(Object.values(snapshot.categoriesBySize).flat())];
+      const ids = idsFor(keys, audience || 'adults').filter(sku => details[sku]?.sizes?.some(
         option => option.available && largeSizes.leaves.some(l => l.size===option.label && (!size || l.size===size))
       ));
       const filters = '<nav class="size-links" aria-label="Размер">' + [null,...largeSizes.leaves].map(l=>
         '<a href="'+safe(all+(l?'&size='+l.size:''))+'"'+(size===l?.size?' aria-current="page"':'')+'>'+(l?.name||'Все')+'</a>').join('') + '</nav>';
+      const sourceLinks = size ? '<details class="size-source"'+(keys.length <= 3 || !ids.length ? ' open' : '')+'>' +
+        '<summary>Все категории ' + size + ' на GoodSports.by</summary><div>' +
+        keys.map(key => '<a href="' + safe(base + '/' + key + '/filter?sizes=' + snapshot.filterIds[size]) + '">' +
+          safe(categoryName(key)) + '</a>').join('') +
+        '</div><p>Для некоторых моделей магазин принимает заявки. Наличие уточняйте в карточке товара.</p></details>' : '';
       page(group.name, [['Каталог','?menu=adults'],[section.name,sectionHref(section,audience)],[group.name,'']],
-        filters + (ids.length ? listProducts(ids, !audience) : '<p>Для этого размера в подборке пока нет моделей.</p>'));
+        filters + sourceLinks + listProducts(ids, !audience));
       bindList(ids);
       return;
     }
@@ -584,7 +607,7 @@ export function startStorefront() {
     document.querySelector('#site-query').value = text;
     const words = normalize(text).split(/\s+/).filter(Boolean);
     const matches = data => words.length && words.every(word => normalize(data).includes(word));
-    const categoryKeys = Object.keys(store.categories).filter(key => matches([categoryName(key), searchAliases[key]].join(' ')));
+    const categoryKeys = Object.keys(store.categories).filter(key => key !== 'nakolenniki' && matches([categoryName(key), searchAliases[key]].join(' ')));
     const ids = Object.values(store.products).filter(product => matches([product.title, product.brand, product.sku, product.alt].join(' '))).map(product => product.sku);
     const categoryResults = categoryKeys.length ? '<h2 class="list-heading">Категории</h2>' + chips(categoryKeys) : '';
     const productResults = ids.length ? '<h2 class="list-heading">Товары</h2>' + listProducts(ids) : '';
@@ -602,7 +625,7 @@ export function startStorefront() {
   }
 
   iconsIn(document);
-  mountBasket(store.products, window.GS_PRODUCT_DETAILS || {}, priceFor);
+  mountBasket(store.products, details, priceFor);
   initCatalogNavigation({ store, safe, icon, header, dialog, mobile, query });
   initMobileHeader(header, dialog, mobile);
   const audience = cleanAudience(query.get('audience'));
