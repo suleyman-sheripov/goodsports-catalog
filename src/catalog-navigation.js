@@ -62,13 +62,8 @@ export function leafHref(section, group, leaf, store, selectedAudience = '') {
   if (!leaf.url) return '';
   const key = leafKey(leaf, store);
   const audience = selectedAudience || leafAudience(section);
-  const hasProducts = key && store.categories[key].products?.some(sku => {
-    const tags = store.products[sku]?.audience || [];
-    return !audience || !tags.length || (audience === 'adults' ? tags.includes('men') || tags.includes('women') : tags.includes(audience));
-  });
-  // Keep real product cards where a matching local assortment exists, otherwise
-  // go straight to the verified destination rather than showing an empty list.
-  if (!hasProducts) return leaf.url;
+  // Keep the visitor inside the demo, including categories awaiting models.
+  if (!key) return leaf.url;
   if (group.collectionBlock) return '?' + new URLSearchParams({category:key,from:section.id, ...(audience ? {audience} : {}), via:group.collectionBlock});
   return '?' + new URLSearchParams({ category: key, from: section.id, ...(audience ? { audience } : {}), 'catalog-path': group.id + ':' + (group.source || group.leaves).indexOf(leaf) });
 }
@@ -97,7 +92,12 @@ export function groupDestination(group) {
   if (group.direct) return '?category='+group.direct+'&from=balls&catalog-path='+group.id+'%3A0';
   return groupHref(group);
 }
-const preview = group => group.sizeData ? group.leaves : group.leaves.filter(l => l.featured);
+function preview(group) {
+  if (group.direct) return [];
+  if (group.sizeData) return group.leaves;
+  const featured = group.leaves.filter(l => l.featured);
+  return featured.length ? featured : group.leaves.slice(0, 7);
+}
 
 export function initCatalogNavigation({ store, safe, icon, header, dialog, mobile, query }) {
   const desktopTrigger = document.querySelector('#catalog-trigger');
@@ -225,12 +225,12 @@ export function initCatalogNavigation({ store, safe, icon, header, dialog, mobil
       const links = shown.map(l=>leafMarkup(s,g,l,store,safe).replace('class="tree-leaf','class="catalog-link tree-leaf')).join('');
       const url = safe(groupDestination(g));
       const label = g.cta || 'Смотреть все';
-      const action = g.switch
+      const action = g.direct ? '' : g.switch
         ? '<button class="group-all" type="button" data-switch="'+g.switch+'">Все аксессуары</button>'
         : '<a class="group-all" href="'+url+'" aria-label="'+safe(label+': '+g.name)+'">'+safe(label)+'</a>';
       const cross = g.cross ? '<a class="group-all cross-link" href="'+g.cross.href+'">'+g.cross.name+'</a>' : '';
       return '<section class="catalog-group'+(shown.length?'':' compact-group')+'" data-group="'+g.id+'">' +
-        '<h3><a href="'+url+'">'+safe(g.name)+'</a></h3>'+
+        '<h3><a'+(g.direct?' class="tree-all"':'')+' href="'+url+'">'+safe(g.name)+'</a></h3>'+
         (g.sizeData ? '<div class="catalog-sizes">'+links+'</div>' : links) + action + cross + '</section>';
     });
     desktopContent.innerHTML='<div class="full-groups">'+blocks.join('')+'</div>'+
@@ -309,7 +309,7 @@ export function initCatalogNavigation({ store, safe, icon, header, dialog, mobil
       const action=group.switch ? '<button type="button" class="tree-all" data-switch="'+group.switch+'">Все аксессуары</button>' :
         '<a class="tree-all" href="'+safe(groupDestination(group))+'">'+safe(group.cta||'Смотреть все')+'</a>';
       content.innerHTML='<div class="tree-leaf-list">'+items.map(l=>leafMarkup(section,group,l,store,safe)).join('')+'</div>'+
-        '<div class="tree-section-intro">'+action+'</div>';
+        '<div class="tree-section-intro">'+action+(group.cross?'<a class="tree-all" href="'+safe(group.cross.href)+'">'+safe(group.cross.name)+'</a>':'')+'</div>';
     }
     content.scrollTop=positions.get(positionKey())||0;
     if(focus){

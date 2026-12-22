@@ -552,8 +552,8 @@ test('shoe sizes from 48 and links after the quick catalog lists', async ({page}
   if (mobile) {
     await page.locator('[data-mobile-catalog]').click();
     await page.locator('[data-select-section=shoes]').click();
-    await page.locator('#catalog-content a[href="?catalog-group=shoes-sizes"]').click();
-    await page.locator('.group-shortcuts a[href="?catalog-group=shoes-plus"]').click();
+    await page.locator('[data-select-group=shoes-sizes]').click();
+    await page.locator('#catalog-content a[href="?catalog-group=shoes-plus"]').click();
   } else {
     await page.locator('[data-tree-section=shoes]').hover();
     await expect(page.locator('#browse-panel .tree-group .browse-links + .tree-all:last-child')).toHaveCount(5);
@@ -584,7 +584,9 @@ test('full catalog uses featured leaves, preserving all the links in the directo
     await expect(area.locator(mobile?'.tree-group-row':'.catalog-group')).toHaveCount(section.groups.length);
     for(const [index,g] of section.groups.entries()){
       if(g.sizes) continue;
-      const names=g.leaves.filter((l:{featured?:boolean})=>l.featured).map((l:{name:string})=>l.name);
+      const highlighted=g.leaves.filter((l:{featured?:boolean})=>l.featured);
+      const names=(highlighted.length ? highlighted : g.leaves.slice(0,7)).map((l:{name:string})=>l.name);
+      if(section.id==='clothing') expect(names).toHaveLength([7,6,7,3,6,7,3][index]);
       if(mobile){
         const row=area.locator('.tree-group-row').nth(index);
         if(!names.length){await expect(row).toHaveAttribute('href',/^\?/);continue;}
@@ -623,4 +625,36 @@ test('accessory switch, team, children and custom collections',async({page},test
     await expect(page.locator('h1')).toBeVisible();
     await expect(page.locator('.product-grid .card').first()).toBeVisible();
   }
+});
+
+test('age stays scoped from a catalog group through the boots listing', async ({page}) => {
+  await page.goto('?catalog-group=adults-form');
+  const titles = page.locator('#product-list .card-title');
+  await expect(titles.first()).toBeVisible();
+  expect((await titles.allTextContents()).join(' ')).not.toMatch(/детск|юниор|\bkids?\b/i);
+  await page.goto('?catalog-group=kids-shoes');
+  await page.locator('.group-shortcuts a').filter({hasText:/^Бутсы$/}).click();
+  await page.reload();
+  await expect(titles.first()).toContainText(/детск|kid/i);
+  expect((await titles.allTextContents()).join(' ')).not.toMatch(/мужск|женск|взросл/i);
+});
+
+test('badminton and basketball keep their own assortment when drilling down', async ({page}) => {
+  await page.goto('?catalog-group=sports-badminton');
+  const links=page.locator('.group-shortcuts a');
+  await expect(links).toHaveText(['Кроссовки для бадминтона','Ракетки для бадминтона','Аксессуары для бадминтона']);
+  const titles=page.locator('#product-list .card-title');
+  await expect(titles.first()).toBeVisible();
+  expect((await titles.allTextContents()).join(' ')).not.toMatch(/волейбол|гандбол/i);
+  await links.first().click();
+  await expect(page.locator('h1')).toHaveText('Кроссовки для бадминтона');
+  await expect(page.locator('.catalog-pending')).toContainText('Пока нет моделей');
+  await page.goto('?collection=basketball');
+  await expect(titles.first()).toBeVisible();
+  await page.locator('.collection-links a').filter({hasText:'Тактические доски'}).click();
+  await page.reload();
+  await expect(page.locator('.catalog-pending')).toContainText('Пока нет моделей');
+  await expect(titles).toHaveCount(0);
+  await page.goto('?category=takticheskie-doski');
+  await expect(titles.first()).toBeVisible();
 });

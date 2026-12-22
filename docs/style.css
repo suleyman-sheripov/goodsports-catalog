@@ -1539,8 +1539,16 @@ body:has(dialog[open]){overflow:hidden}
 .full-groups .catalog-group {min-width:0;display:flex;flex-direction:column;align-items:flex-start;overflow-wrap:anywhere}
 .full-groups .catalog-group h3 {margin:0 0 6px}
 .full-groups .catalog-sizes {width:100%}
-.full-groups .compact-group {padding-bottom:14px;border-bottom:1px solid var(--line)}
-.full-groups [data-group="clothing-form"] {grid-row:span 2}
+.full-groups .compact-group h3 .tree-all {font:inherit;margin:0}
+@media(min-width:1101px) {
+  .full-groups [data-group="clothing-underwear"],.full-groups [data-group="clothing-form"] {grid-row:span 2}
+  .full-groups:has([data-group="clothing-tops"]) {row-gap:20px}
+  .full-groups:has([data-group="clothing-tops"]) .catalog-link {padding-block:3px}
+}
+@media(min-width:761px) and (min-height:781px) {
+  .desktop-catalog-frame .catalog-tab {min-height:43px;padding-block:2px}
+  .desktop-catalog-frame .catalog-tab img {width:35px;height:35px}
+}
 .full-groups .group-all {border:0;text-align:left;white-space:normal}
 .full-groups .cross-link {margin-top:0}
 .full-groups+.end-link {margin-top:26px}
@@ -1595,3 +1603,5 @@ body:has(dialog[open]){overflow:hidden}
   .full-directory>section {scroll-margin-top:68px}
   .tree-section-intro .team-link {font-size:13px}
 }
+.catalog-pending {display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-block:20px 34px}
+.catalog-pending span {padding:6px 12px;border-radius:6px;background:#e6e9eb;color:#485158;font-size:14px;font-weight:500}

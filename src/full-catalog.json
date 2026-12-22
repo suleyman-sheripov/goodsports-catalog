@@ -216,37 +216,44 @@
           {
             "name": "Ветровки",
             "key": "vetrovki",
-            "url": "https://goodsports.by/vetrovki/filter?attributes=458,836,8421"
+            "url": "https://goodsports.by/vetrovki/filter?attributes=458,836,8421",
+            "featured": true
           },
           {
             "name": "Пуховики",
             "key": "pukhoviki",
-            "url": "https://goodsports.by/pukhoviki/filter?attributes=2085,2086,8426"
+            "url": "https://goodsports.by/pukhoviki/filter?attributes=2085,2086,8426",
+            "featured": true
           },
           {
             "name": "Демисезонные куртки",
             "key": "demisezonnye-kurtki",
-            "url": "https://goodsports.by/demisezonnye-kurtki/filter?attributes=1692,1701,7593"
+            "url": "https://goodsports.by/demisezonnye-kurtki/filter?attributes=1692,1701,7593",
+            "featured": true
           },
           {
             "name": "Жилеты",
             "key": "zhilety",
-            "url": "https://goodsports.by/zhilety/filter?attributes=1494,1496,7899"
+            "url": "https://goodsports.by/zhilety/filter?attributes=1494,1496,7899",
+            "featured": true
           },
           {
             "name": "Бомберы",
             "key": "bombery",
-            "url": "https://goodsports.by/bombery/filter?attributes=602,610,8422"
+            "url": "https://goodsports.by/bombery/filter?attributes=602,610,8422",
+            "featured": true
           },
           {
             "name": "Анораки",
             "key": "anoraki",
-            "url": "https://goodsports.by/anoraki/filter?attributes=514,524,8438"
+            "url": "https://goodsports.by/anoraki/filter?attributes=514,524,8438",
+            "featured": true
           },
           {
             "name": "Дождевики",
             "key": "dozhdeviki",
-            "url": "https://goodsports.by/dozhdeviki/filter?attributes=1469,1478,8428"
+            "url": "https://goodsports.by/dozhdeviki/filter?attributes=1469,1478,8428",
+            "featured": true
           }
         ]
       },
@@ -1173,31 +1180,38 @@
         "leaves": [
           {
             "name": "Футболки",
-            "key": "futbolki"
+            "key": "futbolki",
+            "featured": true
           },
           {
             "name": "Олимпийки",
-            "key": "olimpiiki"
+            "key": "olimpiiki",
+            "featured": true
           },
           {
             "name": "Майки",
-            "key": "maiki"
+            "key": "maiki",
+            "featured": true
           },
           {
             "name": "Лонгсливы",
-            "key": "longslivy"
+            "key": "longslivy",
+            "featured": true
           },
           {
             "name": "Толстовки",
-            "key": "tolstovki"
+            "key": "tolstovki",
+            "featured": true
           },
           {
             "name": "Свитшоты",
-            "key": "svitshoty"
+            "key": "svitshoty",
+            "featured": true
           },
           {
             "name": "Худи",
-            "key": "khudi"
+            "key": "khudi",
+            "featured": true
           }
         ]
       },
@@ -1207,27 +1221,33 @@
         "leaves": [
           {
             "name": "Шорты",
-            "key": "shorty"
+            "key": "shorty",
+            "featured": true
           },
           {
             "name": "Брюки",
-            "key": "briuki"
+            "key": "briuki",
+            "featured": true
           },
           {
             "name": "Легинсы и лосины",
-            "key": "legginsy-losiny"
+            "key": "legginsy-losiny",
+            "featured": true
           },
           {
             "name": "Джоггеры",
-            "key": "dzhoggery"
+            "key": "dzhoggery",
+            "featured": true
           },
           {
             "name": "Джинсы",
-            "key": "dzhinsy"
+            "key": "dzhinsy",
+            "featured": true
           },
           {
             "name": "Бриджи",
-            "key": "bridzhi"
+            "key": "bridzhi",
+            "featured": true
           },
           {
             "name": "Кюлоты",
