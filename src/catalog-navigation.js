@@ -1,4 +1,6 @@
-// Approved catalog, shared by the header, the mobile picker and landing pages.
+// The top strip keeps its published tree and numeric bookmark indices.
+// Both full pickers and section pages use the merchandising plan from column D.
+import fullCatalog from './full-catalog.json';
 import approvedTree from './catalog-tree.json';
 import snapshot from './store-snapshot.json';
 
@@ -25,25 +27,38 @@ function storefrontGroup(group) {
   const source = group.leaves;
   return { ...group, source, leaves: source.filter(l => l.key !== 'nakolenniki') };
 }
-export const tree = approvedTree.map(section => {
+const quickTree = approvedTree.map(section => {
   const groups = section.groups.map(storefrontGroup);
   if (section.id === 'adults') groups.push(largeSizes);
   if (section.id === 'shoes') groups.push(largeShoes);
   return { ...section, groups };
 });
+const quickSections = new Map(quickTree.map(s => [s.id,s]));
+export const tree = fullCatalog.map(section => ({
+  ...section,
+  groups: section.groups.map(group => {
+    if (group.sizes) return largeSizes;
+    const leaves = group.direct ? [{key:group.direct,name:group.name}] : group.leaves;
+    return { ...group, planned:true, leaves:leaves.map(l => ({
+      ...l, url:l.url || (l.key ? 'https://goodsports.by/' + l.key : '')
+    })) };
+  })
+}));
 export const treeSections = new Map(tree.map(section => [section.id, section]));
-export const treeGroups = new Map(tree.flatMap(section => section.groups.map(group => [group.id, { section, group }])));
-export const mapUrl = 'https://suleyman-goodsports-catalog-map.kilus.chatgpt.site/';
+export const treeGroups = new Map([...quickTree,...tree].flatMap(section => section.groups.map(group => [group.id, { section, group }])));
+export const mapUrl = '?catalog=all';
 export const sectionHref = (section, audience = '') => '?catalog-section=' + encodeURIComponent(section.id) + (audience ? '&audience=' + encodeURIComponent(audience) : '');
 export const groupHref = (group, audience = '') => '?catalog-group=' + encodeURIComponent(group.id) + (audience ? '&audience=' + encodeURIComponent(audience) : '');
 export function leafKey(leaf, store) {
-  if (store.categories[leaf.key]) return leaf.key;
+  if (!leaf?.key) return '';
+  if (Object.hasOwn(store.categories,leaf.key)) return leaf.key;
   const baseKey = leaf.key.replace(/\/detskie$/, '');
   return store.categories[baseKey] ? baseKey : '';
 }
 export function leafAudience(section) { return section.id === 'kids' ? 'kids' : section.id === 'adults' ? 'adults' : ''; }
 export function leafHref(section, group, leaf, store, selectedAudience = '') {
   if (group.sizeData) return groupHref(group, selectedAudience) + '&size=' + leaf.size;
+  if (leaf.href) return leaf.href;
   if (!leaf.url) return '';
   const key = leafKey(leaf, store);
   const audience = selectedAudience || leafAudience(section);
@@ -54,12 +69,14 @@ export function leafHref(section, group, leaf, store, selectedAudience = '') {
   // Keep real product cards where a matching local assortment exists, otherwise
   // go straight to the verified destination rather than showing an empty list.
   if (!hasProducts) return leaf.url;
+  if (group.collectionBlock) return '?' + new URLSearchParams({category:key,from:section.id, ...(audience ? {audience} : {}), via:group.collectionBlock});
   return '?' + new URLSearchParams({ category: key, from: section.id, ...(audience ? { audience } : {}), 'catalog-path': group.id + ':' + (group.source || group.leaves).indexOf(leaf) });
 }
 export function leafMarkup(section, group, leaf, store, safe, selectedAudience = '') {
   const href = leafHref(section, group, leaf, store, selectedAudience);
   if (group.sizeData) return '<a class="tree-leaf size-choice" href="' + safe(href) + '">' + safe(leaf.name) + '</a>';
-  return href ? '<a class="tree-leaf" data-store-url="' + safe(leaf.url) + '" href="' + safe(href) + '">' + safe(leaf.name) + '</a>' :
+  const source = leaf.url ? ' data-store-url="' + safe(leaf.url) + '"' : '';
+  return href ? '<a class="tree-leaf' + (leaf.href==='?collection=kelme-custom'?' custom-entry':'') + '"' + source + ' href="' + safe(href) + '">' + safe(leaf.name) + '</a>' :
     '<span class="tree-leaf tree-unavailable" aria-disabled="true">' + safe(leaf.name) + '<small>Пока недоступно</small></span>';
 }
 export function findPath(value) {
@@ -70,6 +87,18 @@ export function findPath(value) {
   const leaf = original?.key === 'nakolenniki' ? source.find(l => l.key === 'bandazhi') : original;
   return leaf ? { ...entry, leaf } : null;
 }
+export function teamLink(section) {
+  if (!section.team) return '';
+  const slug = section.id === 'kids' ? 'kids-team' : 'team';
+  return '<a class="team-link" href="?collection='+slug+'">'+section.team+'</a>';
+}
+export function groupDestination(group) {
+  if (group.collection) return '?collection=' + group.collection;
+  if (group.direct) return '?category='+group.direct+'&from=balls&catalog-path='+group.id+'%3A0';
+  return groupHref(group);
+}
+const preview = group => group.sizeData ? group.leaves : group.leaves.filter(l => l.featured);
+
 export function initCatalogNavigation({ store, safe, icon, header, dialog, mobile, query }) {
   const desktopTrigger = document.querySelector('#catalog-trigger');
   const mobileTrigger = document.querySelector('[data-mobile-catalog]');
@@ -120,10 +149,10 @@ export function initCatalogNavigation({ store, safe, icon, header, dialog, mobil
   const firstItem = document.createElement('li');
   firstItem.className = 'browse-item';
   firstItem.append(stripLink);
-  strip.innerHTML = tree.map(s=>'<li class="browse-item"><button type="button" data-tree-section="'+s.id+'" aria-expanded="false" aria-controls="browse-panel"'+(current===s.id?' aria-current="true"':'')+'>'+safe(s.name)+'</button></li>').join('');
+  strip.innerHTML = quickTree.map(s=>'<li class="browse-item"><button type="button" data-tree-section="'+s.id+'" aria-expanded="false" aria-controls="browse-panel"'+(current===s.id?' aria-current="true"':'')+'>'+safe(s.name)+'</button></li>').join('');
   strip.prepend(firstItem);
   const controls = Array.from(strip.querySelectorAll('a,button'));
-  const from = el => treeSections.get(el?.closest?.('[data-tree-section]')?.dataset.treeSection);
+  const from = el => quickSections.get(el?.closest?.('[data-tree-section]')?.dataset.treeSection);
   // The direct link shares the strip with section buttons but has no flyout.
   stripLink.addEventListener('focus',()=>closeBrowse());
   stripLink.addEventListener('pointerenter',e=>{
@@ -178,23 +207,46 @@ export function initCatalogNavigation({ store, safe, icon, header, dialog, mobil
   const directLinks = '<a href="https://goodsports.by/nanesenie">Нанесение</a><a href="https://goodsports.by/sportivnoe-pitanie">Спортивное питание</a>';
   desktopTabs.innerHTML = tree.map(s=>'<button class="catalog-tab" type="button" data-desktop-section="'+s.id+'" aria-controls="desktop-catalog-content" aria-pressed="false"><img src="media/guide/'+s.id+'.webp" width="38" height="38" alt=""><span>'+safe(s.name)+'</span></button>').join('');
   desktopTabs.insertAdjacentHTML('beforeend', '<div class="catalog-direct">'+directLinks+'</div>');
-  function renderDesktop(s=desktopSection) {
+  const narrowDesktop=window.matchMedia('(max-width:1100px)');
+  function positionTeamLink() {
+    const link=desktopFrame.querySelector('.team-link');
+    if (!link) return;
+    if (narrowDesktop.matches) desktopContent.prepend(link);
+    else openSection.after(link);
+  }
+  narrowDesktop.addEventListener('change',positionTeamLink);
+  function renderDesktop(s=desktopSection, expanded=false) {
     desktopSection=s;
     desktopTitle.textContent=s.name;
     desktopTabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.desktopSection===s.id)));
     openSection.href = sectionHref(s);
-    const columns=[[],[],[]], weight=[0,0,0];
-    s.groups.forEach((g,index)=>{
-      const i=s.id==="adults" ? index%3 : index<3 ? index : weight.indexOf(Math.min(...weight));
-      const items = g.sizeData ? g.leaves : g.leaves.slice(0,7);
-      const links=items.map(l=>leafMarkup(s,g,l,store,safe).replace('class="tree-leaf','class="catalog-link tree-leaf')).join('');
-      const body = g.sizeData ? '<div class="catalog-sizes">'+links+'</div>' : links;
-      columns[i].push('<section class="catalog-group"><div class="group-heading"><h3>'+safe(g.name)+'</h3></div>'+body+'<a class="group-all" href="'+safe(groupHref(g))+'" aria-label="Смотреть все: '+safe(g.name)+'">Смотреть все</a></section>');
-      weight[i]+=Math.min(g.leaves.length,7)+2;
+    const blocks = s.groups.map(g => {
+      const shown = expanded ? g.leaves : preview(g);
+      const links = shown.map(l=>leafMarkup(s,g,l,store,safe).replace('class="tree-leaf','class="catalog-link tree-leaf')).join('');
+      const url = safe(groupDestination(g));
+      const label = g.cta || 'Смотреть все';
+      const action = g.switch
+        ? '<button class="group-all" type="button" data-switch="'+g.switch+'">Все аксессуары</button>'
+        : '<a class="group-all" href="'+url+'" aria-label="'+safe(label+': '+g.name)+'">'+safe(label)+'</a>';
+      const cross = g.cross ? '<a class="group-all cross-link" href="'+g.cross.href+'">'+g.cross.name+'</a>' : '';
+      return '<section class="catalog-group'+(shown.length?'':' compact-group')+'" data-group="'+g.id+'">' +
+        '<h3><a href="'+url+'">'+safe(g.name)+'</a></h3>'+
+        (g.sizeData ? '<div class="catalog-sizes">'+links+'</div>' : links) + action + cross + '</section>';
     });
-    desktopContent.innerHTML='<div class="catalog-columns">'+columns.map(items=>'<div class="catalog-column">'+items.join('')+'</div>').join('')+'</div><div class="end-link"><a class="tree-map-link" href="'+mapUrl+'">Полная карта каталога</a></div>';
+    desktopContent.innerHTML='<div class="full-groups">'+blocks.join('')+'</div>'+
+      '<div class="end-link"><a class="tree-map-link" href="'+mapUrl+'">Полная карта каталога</a></div>';
+    desktopFrame.querySelector('.team-link')?.remove();
+    openSection.insertAdjacentHTML('afterend',teamLink(s));
+    positionTeamLink();
     desktopContent.scrollTop=0;
   }
+  desktopContent.addEventListener('click',e=>{
+    const jump=e.target.closest('[data-switch]');
+    if (!jump) return;
+    clearTimeout(desktopHoverTimer);
+    renderDesktop(treeSections.get(jump.dataset.switch),true);
+    desktopTitle.focus({preventScroll:true});
+  });
   function openDesktop(event, initialSection) {
     if(dialog.open){dialog.close();return;}
     closeBrowse();
@@ -231,6 +283,7 @@ export function initCatalogNavigation({ store, safe, icon, header, dialog, mobil
     renderDesktop(tree[next]);desktopTabs.children[next].focus();
   });
   // Illustrated, sequential picker for mobile only.
+  let accessoryOrigin = null;
   const positionKey=()=>group?.id||section?.id||'root';
   const remember=()=>positions.set(positionKey(),content.scrollTop);
   const quick='<nav class="tree-quick" aria-label="Другие подборки"><a href="?section=all">Все товары</a><a href="?section=adults&amp;audience=women">Женщинам</a><a href="?section=adults&amp;audience=men">Мужчинам</a><a href="?section=brands">Бренды</a><a href="?section=premium">Премиум</a><a href="?section=style">Стиль</a>'+directLinks+'</nav>';
@@ -244,9 +297,19 @@ export function initCatalogNavigation({ store, safe, icon, header, dialog, mobil
       content.innerHTML='<div class="tree-sections">'+tree.map(s=>'<button class="tree-section-card" data-select-section="'+s.id+'" type="button"><img src="media/guide/'+s.id+'.webp" alt="" width="88" height="88"><span>'+safe(s.name)+'</span></button>').join('')+'</div>'+quick+'<a class="tree-map-link" href="'+mapUrl+'">Полная карта каталога</a>';
       content.querySelector('.tree-sections').prepend(arrivals);
     } else if(!group) {
-      content.innerHTML='<div class="tree-section-intro">'+all(section,sectionHref(section))+'</div><div class="tree-group-list">'+section.groups.map(g=>'<button data-select-group="'+g.id+'" class="tree-group-row" type="button"><span>'+safe(g.name)+'</span><small>'+g.leaves.length+'</small>'+icon('chevron-right')+'</button>').join('')+'</div>';
+      content.innerHTML='<div class="tree-section-intro">'+all(section,sectionHref(section))+teamLink(section)+'</div>'+
+        '<div class="tree-group-list">'+section.groups.map(g=>{
+          const inner='<span>'+safe(g.name)+'</span>'+icon('chevron-right');
+          if (!preview(g).length && !accessoryOrigin)
+            return '<a class="tree-group-row" href="'+safe(groupDestination(g))+'">'+inner+'</a>';
+          return '<button data-select-group="'+g.id+'" class="tree-group-row" type="button">'+inner+'</button>';
+        }).join('')+'</div>';
     } else {
-      content.innerHTML='<div class="tree-section-intro">'+all(group,groupHref(group))+'</div><div class="tree-leaf-list">'+group.leaves.map(l=>leafMarkup(section,group,l,store,safe)).join('')+'</div>';
+      const items=accessoryOrigin ? group.leaves : preview(group);
+      const action=group.switch ? '<button type="button" class="tree-all" data-switch="'+group.switch+'">Все аксессуары</button>' :
+        '<a class="tree-all" href="'+safe(groupDestination(group))+'">'+safe(group.cta||'Смотреть все')+'</a>';
+      content.innerHTML='<div class="tree-leaf-list">'+items.map(l=>leafMarkup(section,group,l,store,safe)).join('')+'</div>'+
+        '<div class="tree-section-intro">'+action+'</div>';
     }
     content.scrollTop=positions.get(positionKey())||0;
     if(focus){
@@ -264,7 +327,7 @@ export function initCatalogNavigation({ store, safe, icon, header, dialog, mobil
     dialog.classList.add('tree-picker');
     desktopFrame.hidden=true;mobileFrame.hidden=false;
     dialog.setAttribute('aria-labelledby','catalog-title');
-    section=initialSection;group=null;positions.clear();restoreIndex='';
+    section=initialSection;group=null;accessoryOrigin=null;positions.clear();restoreIndex='';
     header.removeAttribute('data-scroll-hidden');
     dialog.style.setProperty('--tree-top',(mobile.matches ? header.offsetHeight : Math.max(0, header.getBoundingClientRect().bottom))+'px');
     desktopTrigger.setAttribute('aria-expanded','true');mobileTrigger.setAttribute('aria-expanded','true');
@@ -280,15 +343,23 @@ export function initCatalogNavigation({ store, safe, icon, header, dialog, mobil
   mobileTrigger.addEventListener('click',openPicker);
   content.addEventListener('click',e=>{
     const s=e.target.closest('[data-select-section]'),g=e.target.closest('[data-select-group]');
-    if(s){remember();section=treeSections.get(s.dataset.selectSection);group=null;renderPicker();}
+    if(e.target.closest('[data-switch]')){
+      remember();accessoryOrigin={section:section.id,group:group.id};
+      section=treeSections.get('accessories');group=null;renderPicker();
+    } else if(s){remember();section=treeSections.get(s.dataset.selectSection);group=null;renderPicker();}
     else if(g){remember();group=treeGroups.get(g.dataset.selectGroup).group;renderPicker();}
     else if(e.target.closest('a')) {
       remember();
-      history.replaceState({...history.state, gsCatalogReturn: { section:section?.id, group:group?.id, positions:[...positions] }},'');
+      history.replaceState({...history.state, gsCatalogReturn: { section:section?.id, group:group?.id, accessoryOrigin, positions:[...positions] }},'');
     }
   });
   back.addEventListener('click',()=>{
-    remember();restoreIndex=group?.id||section?.id||'';if(group)group=null;else section=null;renderPicker();
+    remember();restoreIndex=group?.id||section?.id||'';if(group)group=null;
+    else if(accessoryOrigin){
+      section=treeSections.get(accessoryOrigin.section);
+      group=treeGroups.get(accessoryOrigin.group).group;accessoryOrigin=null;
+    } else section=null;
+    renderPicker();
   });
   dialog.querySelectorAll('[data-close-menu]').forEach(button=>button.addEventListener('click',()=>dialog.close()));
   dialog.addEventListener('click',e=>{if(e.target===dialog&&!mobile.matches)dialog.close();});
@@ -321,6 +392,7 @@ export function initCatalogNavigation({ store, safe, icon, header, dialog, mobil
     if(!dialog.open)openPicker(null,treeSections.get(saved.section)||null);
     section=treeSections.get(saved.section)||null;
     group=treeGroups.get(saved.group)?.group||null;
+    accessoryOrigin=saved.accessoryOrigin||null;
     positions.clear(); saved.positions.forEach(([k,v])=>positions.set(k,v));
     renderPicker(false);
   });

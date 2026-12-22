@@ -1,0 +1,2382 @@
+[
+  {
+    "id": "adults",
+    "name": "Взрослым",
+    "groups": [
+      {
+        "id": "adults-form",
+        "name": "Спортивная форма",
+        "leaves": [
+          {
+            "name": "Футбольная форма",
+            "featured": true,
+            "key": "futbolnaia-forma",
+            "url": "https://goodsports.by/futbolnaia-forma/filter?attributes=384,437,8420"
+          },
+          {
+            "name": "Баскетбольная форма",
+            "featured": true,
+            "key": "basketbolnaia-forma",
+            "url": "https://goodsports.by/basketbolnaia-forma/filter?attributes=385,387,8419"
+          },
+          {
+            "name": "Вратарская форма",
+            "featured": true,
+            "key": "vratarskaia-forma",
+            "url": "https://goodsports.by/vratarskaia-forma/filter?attributes=894,8434"
+          },
+          {
+            "name": "Волейбольная форма",
+            "featured": true,
+            "key": "voleibolnaia-forma",
+            "url": "https://goodsports.by/voleibolnaia-forma/filter?attributes=401,885,8437"
+          },
+          {
+            "name": "Теннисная форма",
+            "featured": true,
+            "key": "tennisnaia-forma",
+            "url": "https://goodsports.by/tennisnaia-forma/filter?attributes=3052,3053,8436"
+          },
+          {
+            "name": "Велосипедная форма",
+            "featured": true,
+            "key": "velosipednaia-ekipirovka"
+          },
+          {
+            "name": "Легкоатлетическая форма",
+            "featured": true,
+            "key": "legkoatleticheskaia"
+          },
+          {
+            "name": "Судейская форма",
+            "key": "sudeiskaia-forma"
+          },
+          {
+            "name": "Гандбольная форма",
+            "key": "gandbolnaia",
+            "url": "https://goodsports.by/gandbolnaia/filter?attributes=940,942,8425"
+          },
+          {
+            "name": "Купальные костюмы",
+            "key": "kupalnye-kostiumy"
+          },
+          {
+            "name": "Экипировка для единоборств",
+            "key": "dlia-edinoborstv"
+          },
+          {
+            "name": "Хоккейная форма",
+            "key": "khokkeinaia-forma"
+          },
+          {
+            "name": "Форма на заказ · KELME Custom",
+            "featured": true,
+            "href": "?collection=kelme-custom",
+            "key": "futbolnaia-forma-kelme-custom"
+          }
+        ]
+      },
+      {
+        "id": "adults-apparel",
+        "name": "Одежда",
+        "leaves": [
+          {
+            "name": "Спортивные костюмы",
+            "featured": true,
+            "key": "sportivnye-kostiumy",
+            "url": "https://goodsports.by/sportivnye-kostiumy/filter?attributes=391,2214,6693"
+          },
+          {
+            "name": "Футболки",
+            "featured": true,
+            "key": "futbolki",
+            "url": "https://goodsports.by/futbolki/filter?attributes=271,1492,6706"
+          },
+          {
+            "name": "Термобельё",
+            "featured": true,
+            "key": "termobele",
+            "url": "https://goodsports.by/termobele/filter?attributes=2354,2357,6981"
+          },
+          {
+            "name": "Шорты",
+            "featured": true,
+            "key": "shorty",
+            "url": "https://goodsports.by/shorty/filter?attributes=429,685,7530"
+          },
+          {
+            "name": "Брюки",
+            "featured": true,
+            "key": "briuki",
+            "url": "https://goodsports.by/briuki/filter?attributes=415,490,7212"
+          },
+          {
+            "name": "Олимпийки",
+            "featured": true,
+            "key": "olimpiiki",
+            "url": "https://goodsports.by/olimpiiki/filter?attributes=487,848,7643"
+          },
+          {
+            "name": "Майки",
+            "featured": true,
+            "key": "maiki",
+            "url": "https://goodsports.by/maiki/filter?attributes=1777,1784,8358"
+          },
+          {
+            "name": "Лонгсливы",
+            "key": "longslivy",
+            "url": "https://goodsports.by/longslivy/filter?attributes=934,1751,8424"
+          },
+          {
+            "name": "Толстовки",
+            "key": "tolstovki",
+            "url": "https://goodsports.by/tolstovki/filter?attributes=1989,2385,6698"
+          },
+          {
+            "name": "Бра",
+            "key": "bra"
+          },
+          {
+            "name": "Свитшоты",
+            "key": "svitshoty",
+            "url": "https://goodsports.by/svitshoty/filter?attributes=2156,2160,7877"
+          },
+          {
+            "name": "Худи",
+            "key": "khudi",
+            "url": "https://goodsports.by/khudi/filter?attributes=2016,2163,8427"
+          },
+          {
+            "name": "Легинсы, лосины",
+            "key": "legginsy-losiny",
+            "url": "https://goodsports.by/legginsy-losiny/filter?attributes=1721,2330,8442"
+          },
+          {
+            "name": "Купальники",
+            "key": "kupalniki",
+            "url": "https://goodsports.by/kupalniki/zhenskie"
+          },
+          {
+            "name": "Джоггеры",
+            "key": "dzhoggery",
+            "url": "https://goodsports.by/dzhoggery/filter?attributes=766,1444,8423"
+          },
+          {
+            "name": "Джинсы",
+            "key": "dzhinsy"
+          },
+          {
+            "name": "Купальные костюмы",
+            "key": "kupalnye-kostiumy"
+          },
+          {
+            "name": "Бриджи",
+            "key": "bridzhi",
+            "url": "https://goodsports.by/bridzhi/filter?attributes=656,668,8440"
+          },
+          {
+            "name": "Плавки",
+            "key": "plavki",
+            "url": "https://goodsports.by/plavki/filter?attributes=3631,7857,8431"
+          },
+          {
+            "name": "Комбинезоны",
+            "key": "kombinezony"
+          },
+          {
+            "name": "Кюлоты",
+            "key": "kyuloty"
+          },
+          {
+            "name": "Платья",
+            "key": "platia",
+            "url": "https://goodsports.by/platia/zhenskie"
+          },
+          {
+            "name": "Юбки",
+            "key": "iubki",
+            "url": "https://goodsports.by/iubki/zhenskie"
+          },
+          {
+            "name": "Компрессионное бельё",
+            "key": "kompressionnoe-bele",
+            "url": "https://goodsports.by/kompressionnoe-bele/filter?attributes=5718,5719,6767"
+          },
+          {
+            "name": "Нижнее бельё",
+            "key": "nizhnee-bele",
+            "url": "https://goodsports.by/nizhnee-bele/filter?attributes=8394,8395"
+          }
+        ]
+      },
+      {
+        "id": "adults-outerwear",
+        "name": "Верхняя одежда",
+        "leaves": [
+          {
+            "name": "Ветровки",
+            "key": "vetrovki",
+            "url": "https://goodsports.by/vetrovki/filter?attributes=458,836,8421"
+          },
+          {
+            "name": "Пуховики",
+            "key": "pukhoviki",
+            "url": "https://goodsports.by/pukhoviki/filter?attributes=2085,2086,8426"
+          },
+          {
+            "name": "Демисезонные куртки",
+            "key": "demisezonnye-kurtki",
+            "url": "https://goodsports.by/demisezonnye-kurtki/filter?attributes=1692,1701,7593"
+          },
+          {
+            "name": "Жилеты",
+            "key": "zhilety",
+            "url": "https://goodsports.by/zhilety/filter?attributes=1494,1496,7899"
+          },
+          {
+            "name": "Бомберы",
+            "key": "bombery",
+            "url": "https://goodsports.by/bombery/filter?attributes=602,610,8422"
+          },
+          {
+            "name": "Анораки",
+            "key": "anoraki",
+            "url": "https://goodsports.by/anoraki/filter?attributes=514,524,8438"
+          },
+          {
+            "name": "Дождевики",
+            "key": "dozhdeviki",
+            "url": "https://goodsports.by/dozhdeviki/filter?attributes=1469,1478,8428"
+          }
+        ]
+      },
+      {
+        "id": "adults-shoes",
+        "name": "Обувь",
+        "leaves": [
+          {
+            "name": "Футзалки",
+            "featured": true,
+            "key": "futzalki",
+            "url": "https://goodsports.by/futzalki/filter?attributes=1219,7120"
+          },
+          {
+            "name": "Шиповки (сороконожки)",
+            "featured": true,
+            "key": "shipovki",
+            "url": "https://goodsports.by/shipovki/filter?attributes=1263,8112"
+          },
+          {
+            "name": "Повседневные кроссовки",
+            "featured": true,
+            "key": "krossovki",
+            "url": "https://goodsports.by/krossovki/filter?attributes=1159,1560,6673"
+          },
+          {
+            "name": "Бутсы",
+            "featured": true,
+            "key": "butsy",
+            "url": "https://goodsports.by/butsy/filter?attributes=779,6957"
+          },
+          {
+            "name": "Волейбольные кроссовки",
+            "featured": true,
+            "key": "universalnye/krossovki-dlya-voleibola",
+            "url": "https://goodsports.by/universalnye/filter?attributes=3282,3283,3398,8430"
+          },
+          {
+            "name": "Баскетбольные кроссовки",
+            "featured": true,
+            "key": "basketbolnye-krossovki",
+            "url": "https://goodsports.by/basketbolnye-krossovki/filter?attributes=568,8110"
+          },
+          {
+            "name": "Легкоатлетические шиповки",
+            "featured": true,
+            "key": "legkoatleticheskie-shipovki",
+            "url": "https://goodsports.by/legkoatleticheskie-shipovki/filter?attributes=2640,3278,6676"
+          },
+          {
+            "name": "Кроссовки для бадминтона",
+            "key": "universalnye/krossovki-dlya-badmintona",
+            "url": "https://goodsports.by/universalnye/filter?attributes=3282,3283,3400,8430"
+          },
+          {
+            "name": "Кроссовки для бега",
+            "key": "krossovki/dlya-bega",
+            "url": "https://goodsports.by/krossovki/filter?attributes=1159,1560,2854,6673"
+          },
+          {
+            "name": "Гандбольные кроссовки",
+            "key": "universalnye/krossovki-dlya-gandbola",
+            "url": "https://goodsports.by/universalnye/filter?attributes=3282,3283,3399,8430"
+          },
+          {
+            "name": "Борцовки",
+            "key": "bortsovki",
+            "url": "https://goodsports.by/bortsovki/filter?attributes=3110,8433"
+          },
+          {
+            "name": "Шлёпанцы",
+            "key": "shlepantsy",
+            "url": "https://goodsports.by/shlepantsy/filter?attributes=2647,3475,8298"
+          },
+          {
+            "name": "Боксёрские ботинки",
+            "key": "bokserskie"
+          },
+          {
+            "name": "Штангетки",
+            "key": "shtangetki"
+          },
+          {
+            "name": "Ботинки",
+            "key": "botinki",
+            "url": "https://goodsports.by/botinki/filter?attributes=7802,7803,7804"
+          },
+          {
+            "name": "Кроссовки для тенниса",
+            "key": "krossovki-dlia-tennisa",
+            "url": "https://goodsports.by/krossovki-dlia-tennisa/filter?attributes=5941,5942"
+          },
+          {
+            "name": "Кроссовки для падела",
+            "key": "krossovki-dlia-padela"
+          },
+          {
+            "name": "Сапожки для разогрева",
+            "key": "sapozhki-dlia-razogreva"
+          },
+          {
+            "name": "Сапоги и полусапоги",
+            "key": "sapogi-i-polusapogi"
+          },
+          {
+            "name": "Получешки",
+            "key": "polucheshki"
+          },
+          {
+            "name": "Тапочки",
+            "key": "tapochki"
+          },
+          {
+            "name": "Сандалии",
+            "key": "sandalii"
+          },
+          {
+            "name": "Туфли и балетки",
+            "key": "tufli-i-baletki"
+          }
+        ]
+      },
+      {
+        "id": "adults-accessories",
+        "name": "Аксессуары",
+        "leaves": [
+          {
+            "name": "Рюкзаки",
+            "featured": true,
+            "key": "riukzaki"
+          },
+          {
+            "name": "Гетры",
+            "featured": true,
+            "key": "getry"
+          },
+          {
+            "name": "Носки",
+            "featured": true,
+            "key": "noski"
+          },
+          {
+            "name": "Шапки",
+            "featured": true,
+            "key": "shapki"
+          },
+          {
+            "name": "Сумки",
+            "featured": true,
+            "key": "sumki"
+          },
+          {
+            "name": "Вратарские перчатки",
+            "featured": true,
+            "key": "vratarskie-perchatki"
+          },
+          {
+            "name": "Бейсболки",
+            "featured": true,
+            "key": "beisbolki"
+          }
+        ],
+        "switch": "accessories"
+      },
+      {
+        "id": "adults-plus",
+        "name": "Большие размеры",
+        "leaves": [],
+        "sizes": "adults"
+      }
+    ],
+    "url": "https://goodsports.by/products/filter?genders=%D0%B2%D0%B7%D1%80%D0%BE%D1%81%D0%BB%D1%8B%D0%B9,%D0%B6%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9,%D0%BC%D1%83%D0%B6%D1%81%D0%BA%D0%BE%D0%B9,%D1%83%D0%BD%D0%B8%D1%81%D0%B5%D0%BA%D1%81",
+    "team": "Экипировать команду"
+  },
+  {
+    "id": "kids",
+    "name": "Детям",
+    "groups": [
+      {
+        "id": "kids-form",
+        "name": "Спортивная форма",
+        "leaves": [
+          {
+            "name": "Футбольная форма",
+            "featured": true,
+            "key": "futbolnaia-forma/detskaya"
+          },
+          {
+            "name": "Вратарская форма",
+            "featured": true,
+            "key": "vratarskaia-forma/detskaya"
+          },
+          {
+            "name": "Баскетбольная форма",
+            "featured": true,
+            "key": "basketbolnaia-forma/detskaya"
+          },
+          {
+            "name": "Манишки",
+            "featured": true,
+            "key": "manishki/detskie"
+          }
+        ]
+      },
+      {
+        "id": "kids-apparel",
+        "name": "Одежда",
+        "leaves": [
+          {
+            "name": "Спортивные костюмы",
+            "featured": true,
+            "key": "sportivnye-kostiumy/detskie"
+          },
+          {
+            "name": "Термобельё",
+            "featured": true,
+            "key": "termobele"
+          },
+          {
+            "name": "Футболки",
+            "featured": true,
+            "key": "futbolki"
+          },
+          {
+            "name": "Брюки",
+            "featured": true,
+            "key": "briuki/detskie"
+          },
+          {
+            "name": "Шорты",
+            "featured": true,
+            "key": "shorty"
+          },
+          {
+            "name": "Толстовки",
+            "featured": true,
+            "key": "tolstovki"
+          },
+          {
+            "name": "Олимпийки",
+            "featured": true,
+            "key": "olimpiiki"
+          },
+          {
+            "name": "Лонгсливы",
+            "key": "longslivy"
+          },
+          {
+            "name": "Майки",
+            "key": "maiki"
+          },
+          {
+            "name": "Свитшоты",
+            "key": "svitshoty"
+          },
+          {
+            "name": "Худи",
+            "key": "khudi"
+          },
+          {
+            "name": "Легинсы и лосины",
+            "key": "legginsy-losiny/detskie"
+          },
+          {
+            "name": "Купальники",
+            "key": "kupalniki"
+          },
+          {
+            "name": "Бриджи",
+            "key": "bridzhi"
+          },
+          {
+            "name": "Плавки",
+            "key": "plavki"
+          },
+          {
+            "name": "Платья",
+            "key": "platia/detskie"
+          },
+          {
+            "name": "Юбки",
+            "key": "iubki/detskie"
+          },
+          {
+            "name": "Кюлоты",
+            "key": "kyuloty"
+          },
+          {
+            "name": "Джоггеры",
+            "key": "dzhoggery"
+          },
+          {
+            "name": "Компрессионное белье",
+            "key": "kompressionnoe-bele"
+          }
+        ]
+      },
+      {
+        "id": "kids-outerwear",
+        "name": "Верхняя одежда",
+        "leaves": [
+          {
+            "name": "Ветровки",
+            "featured": true,
+            "key": "vetrovki/detskie"
+          },
+          {
+            "name": "Пуховики",
+            "featured": true,
+            "key": "pukhoviki"
+          },
+          {
+            "name": "Демисезонные куртки",
+            "featured": true,
+            "key": "demisezonnye-kurtki/detskie"
+          },
+          {
+            "name": "Жилеты",
+            "featured": true,
+            "key": "zhilety"
+          },
+          {
+            "name": "Бомберы",
+            "featured": true,
+            "key": "bombery/detskie"
+          },
+          {
+            "name": "Дождевики",
+            "featured": true,
+            "key": "dozhdeviki"
+          }
+        ]
+      },
+      {
+        "id": "kids-shoes",
+        "name": "Обувь",
+        "leaves": [
+          {
+            "name": "Бутсы",
+            "featured": true,
+            "key": "butsy/detskie"
+          },
+          {
+            "name": "Футзалки",
+            "featured": true,
+            "key": "futzalki/detskie"
+          },
+          {
+            "name": "Шиповки",
+            "featured": true,
+            "key": "shipovki/detskie"
+          },
+          {
+            "name": "Кроссовки",
+            "featured": true,
+            "key": "krossovki/detskie"
+          },
+          {
+            "name": "Баскетбольные кроссовки",
+            "featured": true,
+            "key": "basketbolnye-krossovki/detskie"
+          },
+          {
+            "name": "Борцовки",
+            "featured": true,
+            "key": "bortsovki",
+            "url": "https://goodsports.by/bortsovki/detskie"
+          },
+          {
+            "name": "Волейбольные кроссовки",
+            "featured": true,
+            "key": "universalnye/krossovki-dlya-voleibola"
+          },
+          {
+            "name": "Ботинки",
+            "key": "botinki"
+          },
+          {
+            "name": "Кроссовки для бадминтона",
+            "key": "universalnye/krossovki-dlya-badmintona"
+          },
+          {
+            "name": "Гандбольные кроссовки",
+            "key": "universalnye/krossovki-dlya-gandbola"
+          },
+          {
+            "name": "Кроссовки для бега",
+            "key": "krossovki/dlya-bega"
+          },
+          {
+            "name": "Шлёпанцы",
+            "key": "shlepantsy"
+          },
+          {
+            "name": "Повседневные кроссовки",
+            "key": "krossovki/detskie"
+          },
+          {
+            "name": "Легкоатлетические шиповки",
+            "key": "legkoatleticheskie-shipovki"
+          },
+          {
+            "name": "Кроссовки для тенниса",
+            "key": "krossovki-dlia-tennisa"
+          },
+          {
+            "name": "Сандалии",
+            "key": "sandalii"
+          },
+          {
+            "name": "Туфли и балетки",
+            "key": "tufli-i-baletki"
+          },
+          {
+            "name": "Сапожки для разогрева",
+            "key": "sapozhki-dlia-razogreva"
+          },
+          {
+            "name": "Получешки",
+            "key": "polucheshki"
+          },
+          {
+            "name": "Сапоги и полусапоги",
+            "key": "sapogi-i-polusapogi"
+          },
+          {
+            "name": "Тапочки",
+            "key": "tapochki"
+          }
+        ]
+      },
+      {
+        "id": "kids-accessories",
+        "name": "Аксессуары",
+        "leaves": [
+          {
+            "name": "Рюкзаки",
+            "featured": true,
+            "key": "riukzaki"
+          },
+          {
+            "name": "Гетры",
+            "featured": true,
+            "key": "getry/detskie"
+          },
+          {
+            "name": "Носки",
+            "featured": true,
+            "key": "noski/detskie"
+          },
+          {
+            "name": "Сумки",
+            "featured": true,
+            "key": "sumki"
+          },
+          {
+            "name": "Вратарские перчатки",
+            "featured": true,
+            "key": "vratarskie-perchatki"
+          },
+          {
+            "name": "Футбольные щитки",
+            "featured": true,
+            "key": "shchitki"
+          },
+          {
+            "name": "Мешки для обуви",
+            "featured": true,
+            "key": "meshok-riukzak"
+          }
+        ],
+        "switch": "accessories"
+      },
+      {
+        "id": "kids-classes",
+        "name": "В спортивную секцию",
+        "leaves": [
+          {
+            "name": "На футбол",
+            "featured": true,
+            "href": "?collection=kids-football",
+            "include": [
+              "futbolnaia-forma/detskaya",
+              "vratarskaia-forma/detskaya",
+              "manishki/detskie",
+              "termobele",
+              "butsy/detskie",
+              "shipovki/detskie",
+              "getry/detskie",
+              "shchitki",
+              "vratarskie-perchatki",
+              "riukzaki",
+              "sumki",
+              "miach-dlia-futbola"
+            ]
+          },
+          {
+            "name": "На футзал",
+            "featured": true,
+            "href": "?collection=kids-futsal",
+            "include": [
+              "futbolnaia-forma/detskaya",
+              "vratarskaia-forma/detskaya",
+              "manishki/detskie",
+              "futzalki/detskie",
+              "getry/detskie",
+              "shchitki",
+              "vratarskie-perchatki",
+              "riukzaki",
+              "sumki",
+              "miach-dlia-futzala"
+            ]
+          },
+          {
+            "name": "На баскетбол",
+            "featured": true,
+            "href": "?collection=kids-basketball",
+            "include": [
+              "basketbolnaia-forma/detskaya",
+              "maiki",
+              "shorty",
+              "basketbolnye-krossovki/detskie",
+              "noski/detskie",
+              "rukava",
+              "bandazhi",
+              "riukzaki",
+              "miach-dlia-basketbola"
+            ]
+          },
+          {
+            "name": "На волейбол",
+            "featured": true,
+            "href": "?collection=kids-volleyball",
+            "include": [
+              "futbolki",
+              "shorty",
+              "legginsy-losiny/detskie",
+              "universalnye/krossovki-dlya-voleibola",
+              "bandazhi",
+              "noski/detskie",
+              "riukzaki",
+              "sumki",
+              "miach-dlia-voleibola"
+            ]
+          },
+          {
+            "name": "На борьбу",
+            "featured": true,
+            "href": "?collection=kids-wrestling",
+            "include": [
+              "futbolki",
+              "shorty",
+              "kompressionnoe-bele",
+              "bortsovki",
+              "sumki",
+              "riukzaki",
+              "polotentsa"
+            ]
+          },
+          {
+            "name": "На физкультуру",
+            "featured": true,
+            "href": "?collection=kids-pe",
+            "include": [
+              "sportivnye-kostiumy/detskie",
+              "futbolki",
+              "shorty",
+              "briuki/detskie",
+              "olimpiiki",
+              "krossovki/detskie",
+              "noski/detskie",
+              "meshok-riukzak",
+              "riukzaki"
+            ]
+          }
+        ]
+      }
+    ],
+    "team": "Экипировать детскую команду"
+  },
+  {
+    "id": "sports",
+    "name": "Виды спорта",
+    "groups": [
+      {
+        "id": "sports-football",
+        "name": "Футбол и футзал",
+        "leaves": [
+          {
+            "name": "Футбольная форма",
+            "featured": true,
+            "key": "futbolnaia-forma"
+          },
+          {
+            "name": "Футзалки",
+            "featured": true,
+            "key": "futzalki"
+          },
+          {
+            "name": "Шиповки (сороконожки)",
+            "featured": true,
+            "key": "shipovki"
+          },
+          {
+            "name": "Бутсы",
+            "featured": true,
+            "key": "butsy"
+          },
+          {
+            "name": "Гетры",
+            "featured": true,
+            "key": "getry"
+          },
+          {
+            "name": "Футбольные мячи",
+            "featured": true,
+            "key": "miach-dlia-futbola"
+          },
+          {
+            "name": "Футзальные мячи",
+            "featured": true,
+            "key": "miach-dlia-futzala"
+          },
+          {
+            "name": "Вратарская форма",
+            "featured": true,
+            "key": "vratarskaia-forma"
+          },
+          {
+            "name": "Судейская форма",
+            "key": "sudeiskaia-forma"
+          },
+          {
+            "name": "Вратарские перчатки",
+            "key": "vratarskie-perchatki"
+          },
+          {
+            "name": "Футбольные щитки",
+            "key": "shchitki"
+          },
+          {
+            "name": "Манишки",
+            "key": "manishki"
+          },
+          {
+            "name": "Футбольная форма KELME CUSTOM",
+            "href": "?collection=kelme-custom",
+            "key": "futbolnaia-forma-kelme-custom"
+          }
+        ]
+      },
+      {
+        "id": "sports-basketball",
+        "name": "Баскетбол",
+        "leaves": [
+          {
+            "name": "Баскетбольная форма",
+            "featured": true,
+            "key": "basketbolnaia-forma"
+          },
+          {
+            "name": "Баскетбольные кроссовки",
+            "featured": true,
+            "key": "basketbolnye-krossovki"
+          },
+          {
+            "name": "Баскетбольные мячи",
+            "featured": true,
+            "key": "miach-dlia-basketbola"
+          }
+        ],
+        "collection": "basketball",
+        "cta": "Всё для баскетбола"
+      },
+      {
+        "id": "sports-volleyball",
+        "name": "Волейбол",
+        "leaves": [
+          {
+            "name": "Волейбольная форма",
+            "featured": true,
+            "key": "voleibolnaia-forma"
+          },
+          {
+            "name": "Волейбольные кроссовки",
+            "featured": true,
+            "key": "universalnye/krossovki-dlya-voleibola"
+          },
+          {
+            "name": "Волейбольные мячи",
+            "featured": true,
+            "key": "miach-dlia-voleibola"
+          }
+        ],
+        "collection": "volleyball",
+        "cta": "Всё для волейбола"
+      },
+      {
+        "id": "sports-handball",
+        "name": "Гандбол",
+        "leaves": [
+          {
+            "name": "Гандбольная форма",
+            "featured": true,
+            "key": "gandbolnaia"
+          },
+          {
+            "name": "Гандбольные кроссовки",
+            "featured": true,
+            "key": "universalnye/krossovki-dlya-gandbola"
+          },
+          {
+            "name": "Гандбольные мячи",
+            "featured": true,
+            "key": "miach-dlia-gandbola"
+          }
+        ],
+        "collection": "handball",
+        "cta": "Всё для гандбола"
+      },
+      {
+        "id": "sports-running",
+        "name": "Бег и лёгкая атлетика",
+        "leaves": [
+          {
+            "name": "Легкоатлетические шиповки",
+            "featured": true,
+            "key": "legkoatleticheskie-shipovki"
+          },
+          {
+            "name": "Кроссовки для бега",
+            "featured": true,
+            "key": "krossovki/dlya-bega"
+          },
+          {
+            "name": "Легкоатлетическая форма",
+            "featured": true,
+            "key": "legkoatleticheskaia"
+          },
+          {
+            "name": "Держатели для номеров",
+            "featured": true,
+            "key": "derzhateli-dlia-nomerov"
+          },
+          {
+            "name": "Мячи для метания",
+            "featured": true,
+            "key": "miach-dlia-metaniia"
+          }
+        ],
+        "collection": "running",
+        "cta": "Всё для бега и лёгкой атлетики"
+      },
+      {
+        "id": "sports-racket",
+        "name": "Ракеточные виды спорта",
+        "leaves": [
+          {
+            "name": "Бадминтон",
+            "href": "?catalog-group=sports-badminton"
+          },
+          {
+            "name": "Теннис",
+            "href": "?catalog-group=sports-tennis"
+          },
+          {
+            "name": "Падел",
+            "href": "?catalog-group=sports-padel"
+          },
+          {
+            "name": "Настольный теннис",
+            "href": "?catalog-group=sports-table-tennis"
+          }
+        ]
+      },
+      {
+        "id": "sports-badminton",
+        "name": "Бадминтон",
+        "leaves": [
+          {
+            "name": "Кроссовки для бадминтона",
+            "featured": true,
+            "key": "universalnye/krossovki-dlya-badmintona"
+          },
+          {
+            "name": "Ракетки для бадминтона",
+            "featured": true,
+            "key": "raketki/filter?attributes=3737"
+          },
+          {
+            "name": "Аксессуары для бадминтона",
+            "featured": true,
+            "key": "aksessuary-dlia-tennisa-badmintona/filter?attributes=4053"
+          }
+        ]
+      },
+      {
+        "id": "sports-tennis",
+        "name": "Теннис",
+        "leaves": [
+          {
+            "name": "Теннисная форма",
+            "featured": true,
+            "key": "tennisnaia-forma"
+          },
+          {
+            "name": "Кроссовки для тенниса",
+            "featured": true,
+            "key": "krossovki-dlia-tennisa"
+          },
+          {
+            "name": "Теннисные ракетки",
+            "featured": true,
+            "key": "raketki/tennisnye"
+          },
+          {
+            "name": "Теннисные мячи",
+            "featured": true,
+            "key": "tennisnye-miachi"
+          },
+          {
+            "name": "Аксессуары для тенниса",
+            "featured": true,
+            "key": "aksessuary-dlia-tennisa-badmintona/filter?attributes=4054"
+          }
+        ]
+      },
+      {
+        "id": "sports-padel",
+        "name": "Падел",
+        "leaves": [
+          {
+            "name": "Кроссовки для падела",
+            "featured": true,
+            "key": "krossovki-dlia-padela"
+          }
+        ]
+      },
+      {
+        "id": "sports-table-tennis",
+        "name": "Настольный теннис",
+        "leaves": [
+          {
+            "name": "Столы для настольного тенниса",
+            "featured": true,
+            "key": "stoly-dlia-nastolnogo-tennisa"
+          },
+          {
+            "name": "Ракетки для настольного тенниса",
+            "featured": true,
+            "key": "raketki/filter?attributes=3584"
+          }
+        ]
+      },
+      {
+        "id": "sports-combat",
+        "name": "Единоборства",
+        "leaves": [
+          {
+            "name": "Борцовки",
+            "featured": true,
+            "key": "bortsovki"
+          },
+          {
+            "name": "Боксёрские ботинки",
+            "featured": true,
+            "key": "bokserskie"
+          },
+          {
+            "name": "Экипировка для единоборств",
+            "featured": true,
+            "key": "dlia-edinoborstv"
+          },
+          {
+            "name": "Боксёрские мешки",
+            "featured": true,
+            "key": "meshki-bokserskie"
+          }
+        ]
+      },
+      {
+        "id": "sports-other",
+        "name": "Другие виды спорта",
+        "leaves": [
+          {
+            "name": "Плавание",
+            "href": "?collection=swimming"
+          },
+          {
+            "name": "Велоспорт",
+            "key": "velosipednaia-ekipirovka"
+          },
+          {
+            "name": "Художественная гимнастика",
+            "href": "?collection=gymnastics"
+          },
+          {
+            "name": "Скандинавская ходьба",
+            "key": "palki-dlia-khodby"
+          },
+          {
+            "name": "Хоккей",
+            "href": "?collection=hockey"
+          },
+          {
+            "name": "Регби, флорбол, водное поло и гольф",
+            "href": "?collection=ball-games"
+          },
+          {
+            "name": "Фитнес, йога, пилатес и силовые тренировки",
+            "href": "?catalog-section=fitness"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clothing",
+    "name": "Одежда",
+    "groups": [
+      {
+        "id": "clothing-tops",
+        "name": "Верх",
+        "leaves": [
+          {
+            "name": "Футболки",
+            "key": "futbolki"
+          },
+          {
+            "name": "Олимпийки",
+            "key": "olimpiiki"
+          },
+          {
+            "name": "Майки",
+            "key": "maiki"
+          },
+          {
+            "name": "Лонгсливы",
+            "key": "longslivy"
+          },
+          {
+            "name": "Толстовки",
+            "key": "tolstovki"
+          },
+          {
+            "name": "Свитшоты",
+            "key": "svitshoty"
+          },
+          {
+            "name": "Худи",
+            "key": "khudi"
+          }
+        ]
+      },
+      {
+        "id": "clothing-bottoms",
+        "name": "Низ",
+        "leaves": [
+          {
+            "name": "Шорты",
+            "key": "shorty"
+          },
+          {
+            "name": "Брюки",
+            "key": "briuki"
+          },
+          {
+            "name": "Легинсы и лосины",
+            "key": "legginsy-losiny"
+          },
+          {
+            "name": "Джоггеры",
+            "key": "dzhoggery"
+          },
+          {
+            "name": "Джинсы",
+            "key": "dzhinsy"
+          },
+          {
+            "name": "Бриджи",
+            "key": "bridzhi"
+          },
+          {
+            "name": "Кюлоты",
+            "key": "kyuloty"
+          },
+          {
+            "name": "Юбки",
+            "key": "iubki"
+          }
+        ]
+      },
+      {
+        "id": "clothing-outerwear",
+        "name": "Верхняя одежда",
+        "leaves": [
+          {
+            "name": "Пуховики",
+            "key": "pukhoviki"
+          },
+          {
+            "name": "Ветровки",
+            "key": "vetrovki"
+          },
+          {
+            "name": "Демисезонные куртки",
+            "key": "demisezonnye-kurtki"
+          },
+          {
+            "name": "Жилеты",
+            "key": "zhilety"
+          },
+          {
+            "name": "Бомберы",
+            "key": "bombery"
+          },
+          {
+            "name": "Анораки",
+            "key": "anoraki"
+          },
+          {
+            "name": "Дождевики",
+            "key": "dozhdeviki"
+          }
+        ]
+      },
+      {
+        "id": "clothing-sets",
+        "name": "Костюмы и платья",
+        "leaves": [
+          {
+            "name": "Спортивные костюмы",
+            "key": "sportivnye-kostiumy"
+          },
+          {
+            "name": "Комбинезоны",
+            "key": "kombinezony"
+          },
+          {
+            "name": "Платья",
+            "key": "platia"
+          }
+        ]
+      },
+      {
+        "id": "clothing-underwear",
+        "name": "Бельё, носки и гетры",
+        "leaves": [
+          {
+            "name": "Термобельё",
+            "key": "termobele"
+          },
+          {
+            "name": "Гетры",
+            "key": "getry"
+          },
+          {
+            "name": "Спортивные бра",
+            "key": "bra"
+          },
+          {
+            "name": "Носки",
+            "key": "noski"
+          },
+          {
+            "name": "Компрессионное бельё",
+            "key": "kompressionnoe-bele"
+          },
+          {
+            "name": "Нижнее бельё",
+            "key": "nizhnee-bele"
+          }
+        ]
+      },
+      {
+        "id": "clothing-form",
+        "name": "Спортивная форма",
+        "leaves": [
+          {
+            "name": "Футбольная форма",
+            "featured": true,
+            "key": "futbolnaia-forma"
+          },
+          {
+            "name": "Баскетбольная форма",
+            "featured": true,
+            "key": "basketbolnaia-forma"
+          },
+          {
+            "name": "Вратарская форма",
+            "featured": true,
+            "key": "vratarskaia-forma"
+          },
+          {
+            "name": "Волейбольная форма",
+            "featured": true,
+            "key": "voleibolnaia-forma"
+          },
+          {
+            "name": "Манишки",
+            "featured": true,
+            "key": "manishki"
+          },
+          {
+            "name": "Теннисная форма",
+            "featured": true,
+            "key": "tennisnaia-forma"
+          },
+          {
+            "name": "Судейская форма",
+            "featured": true,
+            "key": "sudeiskaia-forma"
+          },
+          {
+            "name": "Велосипедная форма",
+            "key": "velosipednaia-ekipirovka"
+          },
+          {
+            "name": "Легкоатлетическая форма",
+            "key": "legkoatleticheskaia"
+          },
+          {
+            "name": "Гандбольная форма",
+            "key": "gandbolnaia"
+          },
+          {
+            "name": "Экипировка для единоборств",
+            "key": "dlia-edinoborstv"
+          },
+          {
+            "name": "Хоккейная форма",
+            "key": "khokkeinaia-forma"
+          },
+          {
+            "name": "Футбольная форма KELME Custom",
+            "href": "?collection=kelme-custom",
+            "key": "futbolnaia-forma-kelme-custom"
+          }
+        ]
+      },
+      {
+        "id": "clothing-swim",
+        "name": "Одежда для плавания",
+        "leaves": [
+          {
+            "name": "Купальники",
+            "key": "kupalniki"
+          },
+          {
+            "name": "Купальные костюмы",
+            "key": "kupalnye-kostiumy"
+          },
+          {
+            "name": "Плавки",
+            "key": "plavki"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shoes",
+    "name": "Обувь",
+    "groups": [
+      {
+        "id": "shoes-football",
+        "name": "Футбол и футзал",
+        "leaves": [
+          {
+            "name": "Футзалки",
+            "featured": true,
+            "key": "futzalki"
+          },
+          {
+            "name": "Бутсы",
+            "featured": true,
+            "key": "butsy"
+          },
+          {
+            "name": "Шиповки (сороконожки)",
+            "featured": true,
+            "key": "shipovki"
+          }
+        ]
+      },
+      {
+        "id": "shoes-court",
+        "name": "Кроссовки для игровых видов спорта",
+        "leaves": [
+          {
+            "name": "Волейбольные кроссовки",
+            "featured": true,
+            "key": "universalnye/krossovki-dlya-voleibola"
+          },
+          {
+            "name": "Баскетбольные кроссовки",
+            "featured": true,
+            "key": "basketbolnye-krossovki"
+          },
+          {
+            "name": "Кроссовки для бадминтона",
+            "featured": true,
+            "key": "universalnye/krossovki-dlya-badmintona"
+          },
+          {
+            "name": "Гандбольные кроссовки",
+            "featured": true,
+            "key": "universalnye/krossovki-dlya-gandbola"
+          },
+          {
+            "name": "Кроссовки для тенниса",
+            "key": "krossovki-dlia-tennisa"
+          },
+          {
+            "name": "Кроссовки для падела",
+            "key": "krossovki-dlia-padela"
+          }
+        ]
+      },
+      {
+        "id": "shoes-running",
+        "name": "Бег и лёгкая атлетика",
+        "leaves": [
+          {
+            "name": "Легкоатлетические шиповки",
+            "featured": true,
+            "key": "legkoatleticheskie-shipovki"
+          },
+          {
+            "name": "Кроссовки для бега",
+            "featured": true,
+            "key": "krossovki/dlya-bega"
+          }
+        ]
+      },
+      {
+        "id": "shoes-everyday",
+        "name": "Повседневная обувь",
+        "leaves": [
+          {
+            "name": "Повседневные кроссовки",
+            "featured": true,
+            "key": "krossovki"
+          },
+          {
+            "name": "Шлёпанцы",
+            "featured": true,
+            "key": "shlepantsy"
+          },
+          {
+            "name": "Ботинки",
+            "key": "botinki"
+          },
+          {
+            "name": "Сапоги и полусапоги",
+            "key": "sapogi-i-polusapogi"
+          },
+          {
+            "name": "Тапочки",
+            "key": "tapochki"
+          },
+          {
+            "name": "Сандалии",
+            "key": "sandalii"
+          },
+          {
+            "name": "Туфли и балетки",
+            "key": "tufli-i-baletki"
+          }
+        ]
+      },
+      {
+        "id": "shoes-combat",
+        "name": "Единоборства и силовой спорт",
+        "leaves": [
+          {
+            "name": "Борцовки",
+            "featured": true,
+            "key": "bortsovki"
+          },
+          {
+            "name": "Боксёрские ботинки",
+            "featured": true,
+            "key": "bokserskie"
+          },
+          {
+            "name": "Штангетки",
+            "featured": true,
+            "key": "shtangetki"
+          }
+        ]
+      },
+      {
+        "id": "shoes-gymnastics",
+        "name": "Гимнастическая обувь",
+        "leaves": [
+          {
+            "name": "Сапожки для разогрева",
+            "key": "sapozhki-dlia-razogreva"
+          },
+          {
+            "name": "Получешки",
+            "key": "polucheshki"
+          }
+        ]
+      },
+      {
+        "id": "shoes-sizes",
+        "name": "Подбор по размеру",
+        "leaves": [
+          {
+            "name": "Обувь больших размеров",
+            "href": "?catalog-group=shoes-plus"
+          },
+          {
+            "name": "Таблицы размеров",
+            "href": "?collection=size-guides"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "accessories",
+    "name": "Аксессуары",
+    "groups": [
+      {
+        "id": "accessories-bags",
+        "name": "Сумки и рюкзаки",
+        "leaves": [
+          {
+            "name": "Рюкзаки",
+            "key": "riukzaki"
+          },
+          {
+            "name": "Сумки и рюкзаки",
+            "key": "sumki"
+          },
+          {
+            "name": "Мешки для обуви",
+            "key": "meshok-riukzak"
+          },
+          {
+            "name": "Чемоданы",
+            "key": "chemodany"
+          }
+        ]
+      },
+      {
+        "id": "accessories-textile",
+        "name": "Гетры, носки и спортивный текстиль",
+        "leaves": [
+          {
+            "name": "Гетры",
+            "key": "getry"
+          },
+          {
+            "name": "Носки",
+            "key": "noski"
+          },
+          {
+            "name": "Спортивные рукава",
+            "key": "rukava"
+          },
+          {
+            "name": "Повязки на голову",
+            "key": "poviazka-na-golovu"
+          },
+          {
+            "name": "Напульсники",
+            "key": "napulsniki"
+          }
+        ]
+      },
+      {
+        "id": "accessories-protection",
+        "name": "Защита и поддержка",
+        "leaves": [
+          {
+            "name": "Вратарские перчатки",
+            "key": "vratarskie-perchatki"
+          },
+          {
+            "name": "Бандажи и наколенники",
+            "key": "bandazhi"
+          },
+          {
+            "name": "Футбольные щитки",
+            "key": "shchitki"
+          },
+          {
+            "name": "Тейпы",
+            "key": "teipy"
+          },
+          {
+            "name": "Ножницы для тейпов и повязок",
+            "key": "nozhnitsy"
+          },
+          {
+            "name": "Шлемы",
+            "key": "shlemy"
+          }
+        ]
+      },
+      {
+        "id": "accessories-seasonal",
+        "name": "Головные уборы и сезонные аксессуары",
+        "leaves": [
+          {
+            "name": "Шапки",
+            "key": "shapki"
+          },
+          {
+            "name": "Бейсболки",
+            "key": "beisbolki"
+          },
+          {
+            "name": "Спортивные перчатки",
+            "key": "trenirovochnye-perchatki"
+          },
+          {
+            "name": "Снуды",
+            "key": "snudy"
+          },
+          {
+            "name": "Банданы",
+            "key": "bandany"
+          },
+          {
+            "name": "Шарфы",
+            "key": "sharfy"
+          },
+          {
+            "name": "Солнцезащитные очки",
+            "key": "ochki-solntsezashchitnye"
+          }
+        ]
+      },
+      {
+        "id": "accessories-training",
+        "name": "Аксессуары для тренировок",
+        "leaves": [
+          {
+            "name": "Спортивные бутылки",
+            "key": "butylki"
+          },
+          {
+            "name": "Полотенца",
+            "key": "polotentsa"
+          },
+          {
+            "name": "Аксессуары для силовых тренировок",
+            "key": "aksessuary-dlia-silovykh-trenirovok"
+          },
+          {
+            "name": "Аксессуары для бега",
+            "key": "aksessuary-dlia-bega"
+          }
+        ]
+      },
+      {
+        "id": "accessories-sports",
+        "name": "Аксессуары по видам спорта",
+        "leaves": [
+          {
+            "name": "Капитанские повязки",
+            "key": "kapitanskie-poviazki"
+          },
+          {
+            "name": "Аксессуары для плавания",
+            "key": "aksessuary-dlia-plavaniia"
+          },
+          {
+            "name": "Маски для плавания",
+            "key": "maski"
+          },
+          {
+            "name": "Аксессуары для тенниса и бадминтона",
+            "key": "aksessuary-dlia-tennisa-badmintona"
+          },
+          {
+            "name": "Аксессуары для хоккея",
+            "key": "aksessuary-dlia-khokkeia"
+          },
+          {
+            "name": "Сеточки для волос",
+            "key": "setochki-dlia-volos"
+          },
+          {
+            "name": "Атрибутика болельщика",
+            "key": "atributika-bolelshchika"
+          }
+        ]
+      },
+      {
+        "id": "accessories-electronics",
+        "name": "Спортивная электроника",
+        "leaves": [
+          {
+            "name": "Спортивные часы",
+            "key": "chasy-sportivnye"
+          },
+          {
+            "name": "Пульсометры и кардиодатчики",
+            "key": "pulsometry-i-kardiodatchiki"
+          }
+        ]
+      },
+      {
+        "id": "accessories-care",
+        "name": "Аксессуары и уход за обувью",
+        "leaves": [
+          {
+            "name": "Стельки для обуви",
+            "key": "stelki-dlia-obuvi"
+          },
+          {
+            "name": "Средства для ухода за обувью",
+            "key": "sredstva-dlia-ukhoda"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "inventory",
+    "name": "Инвентарь",
+    "groups": [
+      {
+        "id": "inventory-coordination",
+        "name": "Разметка и координация",
+        "leaves": [
+          {
+            "name": "Барьеры",
+            "key": "barery"
+          },
+          {
+            "name": "Конусы",
+            "key": "konusy"
+          },
+          {
+            "name": "Фишки",
+            "key": "fishki"
+          },
+          {
+            "name": "Координационные кольца",
+            "key": "koltsa-koordinatsionnye"
+          },
+          {
+            "name": "Координационные лестницы",
+            "key": "koordinatsionnye-lestnitsy"
+          },
+          {
+            "name": "Стойки",
+            "key": "stoiki"
+          },
+          {
+            "name": "Водяные базы",
+            "key": "vodianye-bazy"
+          }
+        ],
+        "cross": {
+          "name": "Все мячи",
+          "href": "?catalog-section=balls"
+        }
+      },
+      {
+        "id": "inventory-team",
+        "name": "Командные тренировки",
+        "leaves": [
+          {
+            "name": "Комплекты инвентаря",
+            "key": "komplekty-inventaria"
+          },
+          {
+            "name": "Тренировочные манекены",
+            "key": "trenirovochnye-manekeny"
+          },
+          {
+            "name": "Тренировочные парашюты",
+            "key": "trenirovochnye-parashiuty"
+          },
+          {
+            "name": "Тренировочные мишени",
+            "key": "trenirovochnye-misheni"
+          }
+        ]
+      },
+      {
+        "id": "inventory-referees",
+        "name": "Для матча и судейства",
+        "leaves": [
+          {
+            "name": "Свистки и секундомеры",
+            "key": "svistki-sekundomery"
+          },
+          {
+            "name": "Тактические доски",
+            "key": "takticheskie-doski"
+          },
+          {
+            "name": "Спортивные табло",
+            "key": "sportivnye-tablo"
+          },
+          {
+            "name": "Судейские флажки",
+            "key": "sudeiskie-flazhki"
+          },
+          {
+            "name": "Судейские карточки",
+            "key": "sudeiskie-kartochki"
+          }
+        ]
+      },
+      {
+        "id": "inventory-gym",
+        "name": "Гимнастика и физкультура",
+        "leaves": [
+          {
+            "name": "Гимнастические палки",
+            "key": "gimnasticheskie-palki"
+          },
+          {
+            "name": "Скакалки",
+            "key": "skakalki"
+          },
+          {
+            "name": "Гимнастические обручи",
+            "key": "gimnasticheskie-obruchi"
+          },
+          {
+            "name": "Детский спортивный инвентарь",
+            "key": "detskii-sportivnyi-inventar"
+          }
+        ]
+      },
+      {
+        "id": "inventory-games",
+        "name": "Игровой инвентарь",
+        "leaves": [
+          {
+            "name": "Ракетки",
+            "key": "raketki"
+          },
+          {
+            "name": "Спортивные сетки",
+            "key": "sportivnye-setki"
+          },
+          {
+            "name": "Аксессуары для тенниса и бадминтона",
+            "key": "aksessuary-dlia-tennisa-badmintona"
+          },
+          {
+            "name": "Баскетбольные кольца",
+            "key": "basketbolnye-koltsa"
+          },
+          {
+            "name": "Клюшки",
+            "key": "kliushki"
+          },
+          {
+            "name": "Шайбы",
+            "key": "shaiby"
+          },
+          {
+            "name": "Столы для настольного тенниса",
+            "key": "stoly-dlia-nastolnogo-tennisa"
+          }
+        ]
+      },
+      {
+        "id": "inventory-venue",
+        "name": "Оснащение команд и спортзалов",
+        "leaves": [
+          {
+            "name": "Спортивные бутылки",
+            "key": "butylki"
+          },
+          {
+            "name": "Подставки для бутылок",
+            "key": "podstavki-dlia-butylok"
+          },
+          {
+            "name": "Сетки и сумки для мячей",
+            "key": "setka-dlia-miachei"
+          },
+          {
+            "name": "Насосы",
+            "key": "nasosy"
+          },
+          {
+            "name": "Стойки и стеллажи для инвентаря",
+            "key": "stoiki-i-stellazhi-dlia-sportivnogo-inventaria"
+          }
+        ]
+      },
+      {
+        "id": "inventory-combat",
+        "name": "Инвентарь для единоборств",
+        "leaves": [
+          {
+            "name": "Боксёрские мешки",
+            "key": "meshki-bokserskie"
+          },
+          {
+            "name": "Крепления для боксёрских мешков и груш",
+            "key": "krepleniia-dlia-bokserskikh-meshkov-i-grush"
+          },
+          {
+            "name": "Татами и спортивные маты",
+            "key": "tatami-i-sportivnye-maty"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "balls",
+    "name": "Мячи",
+    "groups": [
+      {
+        "id": "balls-team",
+        "name": "Командные виды спорта",
+        "leaves": [
+          {
+            "name": "Футбольные мячи",
+            "key": "miach-dlia-futbola"
+          },
+          {
+            "name": "Волейбольные мячи",
+            "key": "miach-dlia-voleibola"
+          },
+          {
+            "name": "Баскетбольные мячи",
+            "key": "miach-dlia-basketbola"
+          },
+          {
+            "name": "Футзальные мячи",
+            "key": "miach-dlia-futzala"
+          },
+          {
+            "name": "Гандбольные мячи",
+            "key": "miach-dlia-gandbola"
+          },
+          {
+            "name": "Мячи для регби",
+            "key": "miach-dlia-regbi"
+          },
+          {
+            "name": "Мячи для флорбола",
+            "key": "miach-dlia-florbola"
+          },
+          {
+            "name": "Мячи для водного поло",
+            "key": "miachi-dlia-vodnogo-polo"
+          }
+        ]
+      },
+      {
+        "id": "balls-individual",
+        "name": "Другие виды спорта",
+        "leaves": [
+          {
+            "name": "Теннисные мячи",
+            "key": "tennisnye-miachi"
+          },
+          {
+            "name": "Мячи для единоборств (боевые)",
+            "key": "miach-boevoi"
+          },
+          {
+            "name": "Мячи для метания",
+            "key": "miach-dlia-metaniia"
+          },
+          {
+            "name": "Мячи для гольфа",
+            "key": "miachi-dlia-golfa"
+          },
+          {
+            "name": "Мячи для художественной гимнастики",
+            "key": "miachi-dlia-khudozhestvennoi-gimnastiki"
+          }
+        ]
+      },
+      {
+        "id": "balls-fitness",
+        "name": "Фитнес и тренировки",
+        "leaves": [
+          {
+            "name": "Медболы",
+            "key": "medboly"
+          },
+          {
+            "name": "Фитболы",
+            "key": "fitboly"
+          },
+          {
+            "name": "Мячи для пилатеса",
+            "key": "dlia-pilatesa"
+          }
+        ]
+      },
+      {
+        "id": "balls-children",
+        "name": "Детские мячи",
+        "leaves": [],
+        "direct": "miachi-detskie"
+      },
+      {
+        "id": "balls-accessories",
+        "name": "Аксессуары для мячей",
+        "leaves": [
+          {
+            "name": "Сетки и сумки для мячей",
+            "key": "setka-dlia-miachei"
+          },
+          {
+            "name": "Насосы",
+            "key": "nasosy"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fitness",
+    "name": "Фитнес и тренажёры",
+    "groups": [
+      {
+        "id": "fitness-cardio",
+        "name": "Кардиотренажёры",
+        "leaves": [
+          {
+            "name": "Беговые дорожки",
+            "key": "begovye-dorozhki"
+          },
+          {
+            "name": "Эллиптические тренажёры",
+            "key": "ellipticheskie-trenazhery"
+          },
+          {
+            "name": "Степперы",
+            "key": "steppery"
+          },
+          {
+            "name": "Велотренажёры",
+            "key": "velotrenazhery"
+          },
+          {
+            "name": "Другие кардиотренажёры",
+            "key": "drugie-kardiotrenazhery"
+          }
+        ]
+      },
+      {
+        "id": "fitness-strength",
+        "name": "Силовые тренажёры и оборудование",
+        "leaves": [
+          {
+            "name": "Турники",
+            "key": "turniki"
+          },
+          {
+            "name": "Силовые станции",
+            "key": "silovye-stantsii"
+          },
+          {
+            "name": "Спортивные скамьи",
+            "key": "skami-sportivnye"
+          },
+          {
+            "name": "Шведские стенки",
+            "key": "shvedskie-stenki"
+          }
+        ]
+      },
+      {
+        "id": "fitness-weights",
+        "name": "Свободные веса",
+        "leaves": [
+          {
+            "name": "Гири",
+            "key": "giri"
+          },
+          {
+            "name": "Гантели",
+            "key": "ganteli"
+          },
+          {
+            "name": "Диски и блины",
+            "key": "diski-i-bliny"
+          },
+          {
+            "name": "Грифы для штанг и гантелей",
+            "key": "grify"
+          },
+          {
+            "name": "Штанги",
+            "key": "shtangi"
+          },
+          {
+            "name": "Аксессуары для грифов и штанг",
+            "key": "aksessuary-dlia-grifov-i-shtang"
+          }
+        ]
+      },
+      {
+        "id": "fitness-functional",
+        "name": "Фитнес и функциональный тренинг",
+        "leaves": [
+          {
+            "name": "Медболы",
+            "key": "medboly"
+          },
+          {
+            "name": "Скакалки",
+            "key": "skakalki"
+          },
+          {
+            "name": "Эспандеры",
+            "key": "espandery"
+          },
+          {
+            "name": "Инвентарь для функционального тренинга",
+            "key": "inventar-dlia-funktsionalnogo-treninga"
+          },
+          {
+            "name": "Тренажёры для функционального тренинга",
+            "key": "trenazhery-dlia-funktsionalnogo-treninga"
+          },
+          {
+            "name": "Балансировочное оборудование",
+            "key": "balansirovochnoe-oborudovanie"
+          },
+          {
+            "name": "Степ-платформы",
+            "key": "step-platformy"
+          },
+          {
+            "name": "Балансировочные тренажёры",
+            "key": "balansirovochnye-trenazhery"
+          },
+          {
+            "name": "Тренировочные петли и гимнастические кольца",
+            "key": "trenirovochnye-petli-i-gimnasticheskie-koltsa"
+          },
+          {
+            "name": "Плиобоксы",
+            "key": "plioboksy"
+          },
+          {
+            "name": "Спортивные канаты",
+            "key": "sportivnye-kanaty"
+          },
+          {
+            "name": "Сэндбэги и силовые мешки",
+            "key": "sendbegi-i-silovye-meshki"
+          },
+          {
+            "name": "Спортивный инвентарь",
+            "key": "sportivnyi-inventar"
+          }
+        ]
+      },
+      {
+        "id": "fitness-yoga",
+        "name": "Йога и пилатес",
+        "leaves": [
+          {
+            "name": "Коврики для фитнеса",
+            "key": "kovriki-dlia-fitnesa"
+          },
+          {
+            "name": "Инвентарь и аксессуары для йоги",
+            "key": "inventar-i-aksessuary-dlia-iogi"
+          },
+          {
+            "name": "Фитболы",
+            "key": "fitboly"
+          },
+          {
+            "name": "Мячи для пилатеса",
+            "key": "dlia-pilatesa"
+          },
+          {
+            "name": "Инвентарь и аксессуары для пилатеса",
+            "key": "inventar-i-aksessuary-dlia-pilatesa"
+          },
+          {
+            "name": "Тренажёры для пилатеса",
+            "key": "trenazhery-dlia-pilatesa"
+          }
+        ]
+      },
+      {
+        "id": "fitness-equipment",
+        "name": "Аксессуары и комплектующие",
+        "leaves": [
+          {
+            "name": "Пояса для силовых тренировок",
+            "key": "trenirovochnye-poiasa"
+          },
+          {
+            "name": "Аксессуары для силовых тренировок",
+            "key": "aksessuary-dlia-silovykh-trenirovok"
+          },
+          {
+            "name": "Аксессуары и комплектующие для тренажёров",
+            "key": "aksessuary-i-komplektuiushchie-dlia-trenazherov"
+          },
+          {
+            "name": "Программное обеспечение для тренажёров",
+            "key": "programmnoe-obespechenie-dlia-trenazherov"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "outdoor",
+    "name": "Активный отдых",
+    "groups": [
+      {
+        "id": "outdoor-camping",
+        "name": "Туризм и отдых на природе",
+        "leaves": [
+          {
+            "name": "Кемпинговая мебель",
+            "key": "kempingovaia-mebel"
+          },
+          {
+            "name": "Кресла-качалки",
+            "key": "kresla-kachalki"
+          }
+        ]
+      },
+      {
+        "id": "outdoor-ride",
+        "name": "Батуты и самокаты",
+        "leaves": [
+          {
+            "name": "Батуты",
+            "key": "batuty"
+          },
+          {
+            "name": "Аксессуары для батутов",
+            "key": "aksessuary-dlia-batutov"
+          },
+          {
+            "name": "Самокаты",
+            "key": "samokaty"
+          }
+        ]
+      },
+      {
+        "id": "outdoor-walking",
+        "name": "Скандинавская ходьба",
+        "leaves": [
+          {
+            "name": "Палки для ходьбы",
+            "key": "palki-dlia-khodby"
+          }
+        ]
+      },
+      {
+        "id": "outdoor-water",
+        "name": "Отдых на воде",
+        "leaves": [
+          {
+            "name": "Аксессуары для сапбордов",
+            "key": "aksessuary-dlia-sapbordov"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "recovery",
+    "name": "Массаж и восстановление",
+    "groups": [
+      {
+        "id": "recovery-massage",
+        "name": "Массажёры и самомассаж",
+        "leaves": [
+          {
+            "name": "Вибромассажёры",
+            "key": "vibromassazhery"
+          },
+          {
+            "name": "Массажные ролики",
+            "key": "roliki-massazhnye"
+          },
+          {
+            "name": "Массажные мячи",
+            "key": "miachi-massazhnye"
+          },
+          {
+            "name": "Массажные обручи",
+            "key": "obruchi-massazhnye"
+          }
+        ]
+      },
+      {
+        "id": "recovery-tables",
+        "name": "Массажные столы и средства",
+        "leaves": [
+          {
+            "name": "Массажные столы",
+            "key": "massazhnye-stoly"
+          },
+          {
+            "name": "Средства для массажа",
+            "key": "sredstva-dlia-massazha"
+          }
+        ]
+      },
+      {
+        "id": "recovery-rehab",
+        "name": "Реабилитация и восстановление",
+        "leaves": [
+          {
+            "name": "Балансировочные диски",
+            "key": "diski-balansirovochnye"
+          },
+          {
+            "name": "Оборудование для реабилитации и восстановления",
+            "key": "oborudovanie-dlia-reabilitatsii-i-vosstanovleniia"
+          }
+        ]
+      }
+    ]
+  }
+]

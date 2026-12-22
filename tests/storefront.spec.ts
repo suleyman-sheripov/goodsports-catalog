@@ -136,23 +136,18 @@ test('preserves product links, gallery, sizes, and favorites across routes', asy
   await expect(page.getByText('Список пока пуст')).toBeVisible();
 });
 
-test('approved tree: every section, group and leaf matches the source with working destinations', async ({ page }, testInfo) => {
+test('unchanged top strip: every section, group and leaf matches the source with working destinations', async ({ page }, testInfo) => {
   test.setTimeout(120000);
   const tree = JSON.parse((await import('node:fs')).readFileSync(new URL('../src/catalog-tree.json', import.meta.url), 'utf8'));
   await page.goto('./');
   const isMobile = testInfo.project.name === 'mobile';
+  test.skip(isMobile);
   const visited = [];
   for (const section of tree) {
-    if (isMobile) {
-      await page.locator('[data-mobile-catalog]').click();
-      await page.locator('[data-select-section="'+section.id+'"]').click();
-    } else {
-      await page.locator('[data-tree-section="'+section.id+'"]').hover();
-      await expect(page.locator('#browse-panel .browse-heading h2')).toHaveText(section.name);
-    }
+    await page.locator('[data-tree-section="'+section.id+'"]').hover();
+    await expect(page.locator('#browse-panel .browse-heading h2')).toHaveText(section.name);
     for (const [index, group] of section.groups.entries()) {
-      if(isMobile) await page.locator('[data-select-group="'+group.id+'"]').click();
-      const groupEl = isMobile ? page.locator('#catalog-content') : page.locator('#browse-panel .tree-group').nth(index);
+      const groupEl = page.locator('#browse-panel .tree-group').nth(index);
       await expect(groupEl.locator('.tree-all')).toHaveAttribute('href','?catalog-group='+group.id);
       const leaves = groupEl.locator('.tree-leaf');
       // Both legacy knee-pad paths now resolve through the existing bandazhi entry.
@@ -168,10 +163,8 @@ test('approved tree: every section, group and leaf matches the source with worki
         } else await expect(item).toHaveAttribute('aria-disabled', 'true');
         visited.push(name);
       }
-      if (isMobile) await page.locator('#catalog-back').click();
     }
-    if (isMobile) await page.getByRole('button',{name:'Закрыть каталог'}).click();
-    else await page.keyboard.press('Escape');
+    await page.keyboard.press('Escape');
   }
   expect(visited).toHaveLength(374);
   expect(visited.filter(x=>x==='Бандажи и наколенники')).toHaveLength(3);
@@ -183,14 +176,15 @@ test('opens category, product, browser back and direct group routes', async ({ p
   if(mobile){
     await page.locator('[data-mobile-catalog]').click();
     await page.locator('[data-select-section="adults"]').click();
-    await page.locator('[data-select-group="adults-0"]').click();
+    await page.locator('[data-select-group="adults-form"]').click();
     await page.locator('#catalog-content .tree-leaf[href]').first().click();
   }else{
     await page.locator('[data-tree-section="adults"]').hover();
     await page.locator('#browse-panel .tree-leaf[href]').first().click();
   }
   await expect(page.getByRole('heading',{level:1})).toHaveText('Футбольная форма');
-  await expect(page.locator('a[href="https://goodsports.by/futbolnaia-forma"]')).toBeVisible();
+  await expect(page.locator('.assortment-link a')).toHaveAttribute('href',mobile ?
+    'https://goodsports.by/futbolnaia-forma/filter?attributes=384,437,8420' : 'https://goodsports.by/futbolnaia-forma');
   await page.reload();
   await expect(page.getByRole('heading',{level:1})).toHaveText('Футбольная форма');
   await page.locator('.product-grid .card-image').first().click();
@@ -220,7 +214,7 @@ test('desktop Catalog restores the sidebar menu; illustrated cards stay mobile-o
   await expect(dialog.locator('.desktop-catalog-frame')).toBeVisible();
   await expect(dialog.locator('.tree-picker-frame')).toBeHidden();
   await expect(dialog.locator('.catalog-tab')).toHaveCount(11);
-  await expect(dialog.locator('.catalog-column')).toHaveCount(3);
+  await expect(dialog.locator('.full-groups .catalog-group')).toHaveCount(6);
   await expect(dialog.locator('#desktop-catalog-title')).toHaveText('Взрослым');
   await expect(dialog.locator('[data-desktop-audience]')).toHaveCount(0);
   await expect(dialog.locator('#open-section')).toHaveAttribute('href','?catalog-section=adults');
@@ -558,12 +552,13 @@ test('shoe sizes from 48 and links after the quick catalog lists', async ({page}
   if (mobile) {
     await page.locator('[data-mobile-catalog]').click();
     await page.locator('[data-select-section=shoes]').click();
-    await page.locator('[data-select-group=shoes-plus]').click();
+    await page.locator('#catalog-content a[href="?catalog-group=shoes-sizes"]').click();
+    await page.locator('.group-shortcuts a[href="?catalog-group=shoes-plus"]').click();
   } else {
     await page.locator('[data-tree-section=shoes]').hover();
     await expect(page.locator('#browse-panel .tree-group .browse-links + .tree-all:last-child')).toHaveCount(5);
   }
-  const sizes = page.locator(mobile ? '#catalog-content .size-choice' : '#browse-panel .size-choice');
+  const sizes = page.locator(mobile ? '.size-links a:not(:first-child)' : '#browse-panel .size-choice');
   await expect(sizes).toHaveText(['48','48,5','49','49,5','50','50,5','51','52']);
   await sizes.nth(5).click();
   await page.reload();
@@ -575,4 +570,57 @@ test('shoe sizes from 48 and links after the quick catalog lists', async ({page}
   await page.locator('.size-links a').first().click();
   await expect(page.locator('.size-links [aria-current]')).toHaveText('Все');
   await expect(page.locator('.size-links a')).toHaveCount(9);
+});
+
+test('full catalog uses featured leaves, preserving all the links in the directory', async ({page},testInfo) => {
+  test.setTimeout(100000);
+  const plan=JSON.parse((await import('node:fs')).readFileSync(new URL('../src/full-catalog.json',import.meta.url),'utf8'));
+  const mobile=testInfo.project.name==='mobile';
+  await page.goto('./');
+  await page.locator(mobile?'[data-mobile-catalog]':'#catalog-trigger').click();
+  for (const section of plan) {
+    await page.locator((mobile?'[data-select-section=':'[data-desktop-section=')+section.id+']').click();
+    const area=page.locator(mobile?'#catalog-content':'#desktop-catalog-content');
+    await expect(area.locator(mobile?'.tree-group-row':'.catalog-group')).toHaveCount(section.groups.length);
+    for(const [index,g] of section.groups.entries()){
+      if(g.sizes) continue;
+      const names=g.leaves.filter((l:{featured?:boolean})=>l.featured).map((l:{name:string})=>l.name);
+      if(mobile){
+        const row=area.locator('.tree-group-row').nth(index);
+        if(!names.length){await expect(row).toHaveAttribute('href',/^\?/);continue;}
+        await row.click();
+        await expect(area.locator('.tree-leaf')).toHaveText(names);
+        await page.locator('#catalog-back').click();
+      }else{
+        await expect(area.locator('[data-group="'+g.id+'"] .tree-leaf')).toHaveText(names);
+      }
+    }
+    if(mobile)await page.locator('#catalog-back').click();
+  }
+  await page.goto('?catalog=all');
+  await expect(page.locator('.directory-groups details')).toHaveCount(71);
+  await expect(page.locator('.tree-unavailable')).toHaveCount(0);
+  await page.goto('?catalog-group=adults-apparel');
+  await expect(page.locator('.group-shortcuts a')).toHaveCount(25);
+  await expect(page.locator('.group-shortcuts a').filter({hasText:'Лонгсливы'})).toBeVisible();
+});
+
+test('accessory switch, team, children and custom collections',async({page},testInfo)=>{
+  const mobile=testInfo.project.name==='mobile';
+  await page.goto('?menu=kids');
+  if(mobile)await page.locator('[data-select-group=kids-accessories]').click();
+  await page.locator('[data-switch=accessories]').click();
+  if(mobile){
+    await expect(page.locator('#catalog-title')).toHaveText('Аксессуары');
+    await page.locator('#catalog-back').click();
+    await expect(page.locator('#tree-path')).toHaveText('Детям');
+  } else {
+    await expect(page.locator('[data-desktop-section=accessories]')).toHaveAttribute('aria-pressed','true');
+    await expect(page.locator('#desktop-catalog-content .catalog-link')).toHaveCount(37);
+  }
+  for(const name of ['kids-football','kids-futsal','kids-basketball','kids-volleyball','kids-wrestling','kids-pe','team','kids-team','kelme-custom','basketball']){
+    await page.goto('?collection='+name);
+    await expect(page.locator('h1')).toBeVisible();
+    await expect(page.locator('.product-grid .card').first()).toBeVisible();
+  }
 });
