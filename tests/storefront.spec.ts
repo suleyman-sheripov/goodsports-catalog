@@ -1,5 +1,11 @@
 import { expect, test } from '@playwright/test';
 
+// Exercise the local demo without waiting for third-party product photography.
+test.beforeEach(async ({ page }) => {
+  await page.route('https://**/*', route =>
+    route.request().resourceType() === 'image' ? route.abort() : route.continue());
+});
+
 test('loads the home page and changes each campaign with its own image and action', async ({ page }, testInfo) => {
   await page.goto('./');
   const slides = page.locator('.hero-options button');
@@ -374,14 +380,15 @@ test('group shortcuts expand, collapse and navigate, and model fit filters survi
   await page.getByRole('link',{name:'Лонгсливы',exact:true}).first().click();
   const products = page.locator('.product-grid .card');
   await expect(products).toHaveCount(16);
+  await expect(page.locator('[data-fit] span')).toHaveText(['Все','Мужское','Женское и унисекс']);
+  await expect(page.locator('[data-fit] svg')).toHaveCount(3);
+  await expect(page.locator('[data-fit=men]')).toBeDisabled();
   await page.locator('[data-fit=women]').click();
-  await expect(products).toHaveCount(5);
-  await expect(page.locator('.assortment-link a')).toHaveAttribute('href','https://goodsports.by/longslivy/zhenskie');
   await page.reload();
   await expect(page.locator('[data-fit=women]')).toHaveAttribute('aria-pressed','true');
-  await expect(products).toHaveCount(5);
-  await page.locator('[data-fit=unisex]').click();
-  await expect(products).toHaveCount(11);
+  await expect(products).toHaveCount(16);
+  await expect(products.getByText('Женский',{exact:true})).toHaveCount(5);
+  await expect(products.getByText('Унисекс',{exact:true})).toHaveCount(11);
   await page.locator('[data-fit=""]').click();
   await expect(products).toHaveCount(16);
 });
@@ -600,7 +607,7 @@ test('full catalog uses featured leaves, preserving all the links in the directo
     if(mobile)await page.locator('#catalog-back').click();
   }
   await page.goto('?catalog=all');
-  await expect(page.locator('.directory-groups details')).toHaveCount(71);
+  await expect(page.locator('.directory-groups details')).toHaveCount(70);
   await expect(page.locator('.tree-unavailable')).toHaveCount(0);
   await page.goto('?catalog-group=adults-apparel');
   await expect(page.locator('.group-shortcuts a')).toHaveCount(25);
@@ -657,4 +664,44 @@ test('badminton and basketball keep their own assortment when drilling down', as
   await expect(titles).toHaveCount(0);
   await page.goto('?category=takticheskie-doski');
   await expect(titles.first()).toBeVisible();
+});
+
+test('adult category filters separate unisex, keep the selected tab and follow brand changes', async ({page},testInfo) => {
+  await page.goto('?catalog-group=adults-shoes');
+  await expect(page.locator('.fit-filter')).toHaveCount(0);
+  await page.locator('.group-shortcuts a').filter({hasText:/^Кроссовки для тенниса$/}).click();
+  const women = page.locator('[data-fit=women]');
+  const men = page.locator('[data-fit=men]');
+  const tags = page.locator('#product-list .card-fit');
+  await men.click();
+  await expect(tags).toHaveCount(10);
+  expect(await tags.allTextContents()).toEqual(Array(10).fill('Мужской'));
+  const skus = () => page.locator('#product-list [data-save]').evaluateAll(nodes=>nodes.map(el=>el.getAttribute('data-save')));
+  const maleSkus = await skus();
+  await women.click();
+  await expect(tags).toHaveCount(6);
+  expect((await skus()).some(id=>maleSkus.includes(id))).toBeFalsy();
+  await expect(tags.last()).toHaveText('Унисекс');
+  await page.locator('#product-list .card').filter({hasText:'Унисекс'}).locator('.card-title').click();
+  await expect(page.locator('dl dd').filter({hasText:/^Унисекс$/}).first()).toBeVisible();
+  await expect(page.locator('.product-back')).toHaveAttribute('href',/fit=women/);
+  if (testInfo.project.name === 'mobile') await page.locator('.product-back').click();
+  else await page.locator('.product-trail .breadcrumb').getByRole('link',{name:'Кроссовки для тенниса'}).click();
+  await expect(women).toHaveAttribute('aria-pressed','true');
+  await page.locator('#brand-filter').selectOption({index:1});
+  await expect(page.locator('#product-list .card').first()).toBeVisible();
+  await expect(page.locator('[data-fit][aria-pressed=true]:disabled')).toHaveCount(0);
+  await page.goto('?catalog-group=kids-shoes');
+  await page.locator('.group-shortcuts a').filter({hasText:/^Бутсы$/}).click();
+  await expect(page.locator('.fit-filter')).toHaveCount(0);
+});
+
+test('sports retain four separate groups and old bookmarks open the full section', async ({page})=>{
+  await page.goto('?catalog-group=sports-racket');
+  await expect(page).toHaveURL(/catalog-section=sports/);
+  await expect(page.locator('h1')).toHaveText('Виды спорта');
+  await expect(page.getByText('Ракеточные виды спорта',{exact:true})).toHaveCount(0);
+  for (const name of ['Бадминтон','Теннис','Падел','Настольный теннис']) {
+    await expect(page.locator('.tree-landing-group h2').getByText(name,{exact:true})).toHaveCount(1);
+  }
 });

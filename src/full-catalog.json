@@ -1008,28 +1008,6 @@
         "cta": "Всё для бега и лёгкой атлетики"
       },
       {
-        "id": "sports-racket",
-        "name": "Ракеточные виды спорта",
-        "leaves": [
-          {
-            "name": "Бадминтон",
-            "href": "?catalog-group=sports-badminton"
-          },
-          {
-            "name": "Теннис",
-            "href": "?catalog-group=sports-tennis"
-          },
-          {
-            "name": "Падел",
-            "href": "?catalog-group=sports-padel"
-          },
-          {
-            "name": "Настольный теннис",
-            "href": "?catalog-group=sports-table-tennis"
-          }
-        ]
-      },
-      {
         "id": "sports-badminton",
         "name": "Бадминтон",
         "leaves": [

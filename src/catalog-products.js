@@ -18,14 +18,31 @@ export function isJunior(product, key) {
     (audience.includes('kids') && !audience.includes('men') && !audience.includes('women'));
 }
 
+// The import encodes unisex as two audience flags and sometimes adds a
+// matching junior SKU's family tag. Keep one shopping label per adult model.
+export function adultFit(product) {
+  if (isJunior(product, '')) return '';
+  const tags = product.audience || [];
+  if (tags.includes('unisex') || (tags.includes('men') && tags.includes('women')) ||
+      /унисекс|\bunisex\b/i.test(product.alt || product.title)) return 'unisex';
+  if (tags.includes('women') || /женск|\bwomen(?:'s)?\b/i.test(product.title)) return 'women';
+  if (tags.includes('men') || /мужск|\bmen(?:'s)?\b/i.test(product.title)) return 'men';
+  return '';
+}
+
+export function matchesFit(product, fit) {
+  const label = adultFit(product);
+  return label === fit || (fit === 'women' && label === 'unisex');
+}
+
 function matchesAudience(product, key, audience) {
   if (!audience) return true;
   const tags = product.audience || [];
   const child = isJunior(product, key);
   if (child) return audience === 'kids';
   if (audience === 'kids') return sharedGear.has(key) && !tags.length && !adultTitle.test(product.title);
-  if (audience === 'adults') return !tags.length || tags.includes('men') || tags.includes('women') || adultTitle.test(product.title);
-  return tags.includes(audience);
+  if (audience === 'adults') return !tags.length || Boolean(adultFit(product)) || adultTitle.test(product.title);
+  return matchesFit(product, audience);
 }
 
 // Only apply the marketing brief in the basketball collection and its drill-downs.

@@ -17,6 +17,7 @@ interface Favorites {
 
 export interface ProductCardModel {
   badge?: string;
+  fitLabel?: string;
   product: Product;
   href: string;
   price: string;
@@ -47,7 +48,7 @@ function FavoriteButton({ product, favorites, className }: { product: Product; f
 }
 
 export function ProductCards({ cards, favorites }: { cards: ProductCardModel[]; favorites: Favorites }) {
-  return cards.map(({ product, href, price, badge }) => (
+  return cards.map(({ product, href, price, badge, fitLabel }) => (
     <article key={product.sku} className="card tw:min-w-0 tw:relative tw:flex tw:flex-col">
       <div className="card-media">
         <a className="card-image" href={href}>
@@ -62,6 +63,7 @@ export function ProductCards({ cards, favorites }: { cards: ProductCardModel[]; 
         <a className="card-title" href={href}>
           {product.brand && <span className="card-brand">{product.brand} </span>}{product.title}
         </a>
+        {fitLabel && <span className="card-fit">{fitLabel}</span>}
       </div>
     </article>
   ));

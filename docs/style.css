@@ -1312,10 +1312,10 @@ body:has(dialog[open]){overflow:hidden}
 }
 
 /* Category shortcuts, model fit and sort share a single horizontal layout. */
-.group-shortcuts,.fit-filter { display:flex; flex-wrap:wrap; gap:8px; margin-block:16px }
+.group-shortcuts { display:flex; flex-wrap:wrap; gap:8px; margin-block:16px }
 #extra-categories:not([hidden]) { display:contents }
 /* Category links, local disclosure and single-choice filters have distinct roles. */
-.group-shortcuts .tree-leaf,.group-shortcuts button,.fit-filter button {
+.group-shortcuts .tree-leaf,.group-shortcuts button {
   display:inline-flex; align-items:center; padding:9px 14px; min-height:40px; max-width:100%;
   border:none; border-radius:var(--control-radius); background:var(--paper);
   font-size:14px; line-height:1.35; color:var(--text-body); font-weight:500; text-align:left;
@@ -1330,12 +1330,48 @@ body:has(dialog[open]){overflow:hidden}
              linear-gradient(currentColor,currentColor) center / 2px 100% no-repeat;
 }
 .group-shortcuts button[aria-expanded=true]::before { background-size:100% 2px,0 0 }
-.fit-filter { width:fit-content; max-width:100%; gap:2px; padding:3px; border-radius:10px; background:#e5ebe8 }
-.fit-filter button { background:transparent; min-height:36px }
 .group-shortcuts .tree-unavailable { flex-wrap:wrap; background:transparent; color:var(--muted) }
 .group-shortcuts a:hover { color:var(--link); text-decoration:underline; text-underline-offset:3px }
-.group-shortcuts button:hover,.fit-filter button:hover { background:#fff }
-.fit-filter button[aria-pressed=true] { color:white; background:var(--action) }
+.group-shortcuts button:hover { background:#fff }
+/* Category tabs share the listing's baseline and keep a fixed footprint when switching. */
+.fit-filter {
+  display:flex; align-items:stretch; gap:clamp(20px,2.4vw,36px);
+  margin:12px 0 0; border-bottom:1px solid #1d302729;
+}
+.fit-filter button {
+  position:relative; display:inline-flex; justify-content:center; align-items:center;
+  gap:8px; padding:0 2px; min-height:50px; border:0; background:none;
+  font:inherit; font-size:16px; font-weight:550; color:#515c59; line-height:1.2;
+}
+.fit-filter svg {width:20px; height:20px; flex:none}
+.fit-filter small {font-size:13px; font-weight:500; color:#57635f; font-variant-numeric:tabular-nums}
+.fit-filter button::after {
+  content:""; position:absolute; inset:auto 0 -1px; height:3px; border-radius:3px 3px 0 0;
+  background:var(--link); transform:scaleX(0);
+}
+.fit-filter button:enabled:hover,.fit-filter button[aria-pressed=true] :is(svg,small) {color:var(--link)}
+.fit-filter button[aria-pressed=true] {color:var(--ink)}
+.fit-filter button[aria-pressed=true]::after {transform:scaleX(1)}
+.fit-filter button:disabled,.fit-filter button:disabled small {color:#707b77; cursor:default}
+.fit-filter button:disabled small {display:inline}
+.card-fit {font-size:13px; line-height:1.35; color:var(--muted)}
+.fit-filter button:focus-visible {outline:2px solid var(--link); outline-offset:2px; border-radius:4px}
+.fit-filter + .results-layout {margin-top:16px}
+.fit-filter + .results-layout .list-actions {border:0}
+@media (prefers-reduced-motion:no-preference) {
+  .fit-filter button::after {transition:transform .18s ease-out}
+  .fit-filter button,.fit-filter svg {transition:color .16s ease}
+}
+@media(max-width:540px) {
+  .fit-filter {gap:6px; justify-content:space-between; margin-top:6px}
+  .fit-filter button {min-height:46px; gap:5px; padding:0; font-size:clamp(12px,3.8vw,15px)}
+  .fit-filter svg {width:17px; height:17px}
+  .fit-filter small {display:none}
+}
+@media(max-width:349px) {
+  .fit-filter button {gap:3px}
+  .fit-filter svg {width:16px; height:16px}
+}
 @media(min-width:1000px){
   .group-shortcuts ~ .results-layout, .fit-filter + .results-layout { display:block }
   :is(.group-shortcuts,.fit-filter) ~ .results-layout .list-actions { position:static; display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; padding:0 }
@@ -1345,7 +1381,7 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:760px){
   .group-shortcuts { gap:6px }
-  .group-shortcuts .tree-leaf,.group-shortcuts button,.fit-filter button { padding:9px 10px; font-size:13px; min-height:42px }
+  .group-shortcuts .tree-leaf,.group-shortcuts button { padding:9px 10px; font-size:13px; min-height:42px }
 }
 
 /* Quiet navigation. The hit box remains larger than the glyph. */
