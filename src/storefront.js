@@ -1,3 +1,4 @@
+import { renderTemplates } from './catalog-templates';
 import { adultFit, catalogIds, isJunior, matchesFit } from './catalog-products';
 import snapshot from './store-snapshot.json';
 import { mountBasket } from './basket';
@@ -218,7 +219,7 @@ export function startStorefront() {
     ...store.home.new.map(id => [id, 'Новинка']),
   ]);
   function cardModel(product) {
-    const params = ['fit','catalog-path','catalog-group','catalog-section','size','collection','via'];
+    const params = ['templates','fit','catalog-path','catalog-group','catalog-section','size','collection','via'];
     if (query.has('via')) params.push('category','from','audience');
     const context = Object.fromEntries(params.filter(k=>query.has(k)).map(k=>[k,query.get(k)]));
     return { product, badge: badges.get(product.sku) || (product.order ? 'Под заказ' : undefined), href: route({ product: product.sku, ...context }), price: priceFor(product) };
@@ -262,6 +263,9 @@ export function startStorefront() {
       : approvedGroup ? { href:groupHref(approvedGroup.group) + (selectedSize ? '&size='+selectedSize : ''),label:approvedGroup.group.name }
       : approvedSection ? {href:sectionHref(approvedSection),label:approvedSection.name}
       : { href: category ? categoryRoute(category[0]) : sectionRoute('all'), label: category ? categoryName(category[0]) : 'Каталог' };
+    if (query.has('templates') && approvedGroup) {
+      categoryContext.href += '&templates=' + (query.get('templates') === 'clean' ? 'clean' : '1');
+    }
     if (query.has('fit') && approved?.section.id === 'adults') {
       categoryContext.href += '&fit=' + encodeURIComponent(query.get('fit'));
     }
@@ -819,6 +823,9 @@ export function startStorefront() {
   const group = groupById.get(query.get('group'));
   const searchText = query.get('q')?.trim();
   if (query.has('product')) renderProduct(query.get('product'));
+  else if (query.has('templates')) {
+    renderTemplates({query, main, store, safe, icon, groupKeys, idsFor, listProducts, bindList});
+  }
   else if (query.has('catalog')) showDirectory();
   else if (query.has('collection') && (currentSelection || selectionKey==='size-guides')) renderSelection(selectionKey);
   else if (searchText) renderSearch(searchText);
@@ -863,6 +870,6 @@ export function startStorefront() {
   const nav = document.querySelector('.mobile-nav');
   if (nav && main.querySelector('.hero')) nav.querySelector('a[href="./"]').setAttribute('aria-current', 'page');
   else if (nav && query.has('saved')) nav.querySelector('a[href="?saved=1"]').setAttribute('aria-current', 'page');
-  else if (category || group || section || query.has('catalog') || query.has('collection') || query.has('brand') || query.has('catalog-group') || query.has('catalog-section')) mobileCatalogTrigger.setAttribute('aria-current', 'true');
+  else if (category || group || section || query.has('templates') || query.has('catalog') || query.has('collection') || query.has('brand') || query.has('catalog-group') || query.has('catalog-section')) mobileCatalogTrigger.setAttribute('aria-current', 'true');
 
 }

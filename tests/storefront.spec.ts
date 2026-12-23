@@ -737,3 +737,42 @@ test('upcoming categories have local routes and preserve the group when reopened
   await page.locator('.category-links').getByRole('link',{name:'Ремни',exact:true}).click();
   await expect(page.locator('.breadcrumb')).toContainText(hats);
 });
+
+test('catalog templates open only from the copyright and preserve the preview path', async ({page},testInfo)=>{
+  test.setTimeout(90000);
+  await page.goto('./');
+  await expect(page.locator('.gs-review')).toHaveCount(0);
+  const entry = page.getByRole('link',{name:'Шаблоны каталога'});
+  await expect(entry).toHaveText('©');
+  await entry.click();
+  await expect(page.locator('.gs-sections h2')).toHaveCount(11);
+  await page.locator('.gs-sections h2').getByText('Взрослым').click();
+  await expect(page.locator('.gs-groups h2')).toHaveCount(6);
+  await page.locator('.gs-groups h2').getByText('Одежда',{exact:true}).click();
+  await expect(page.locator('.gs-items .card')).toHaveCount(12);
+  await page.locator('.gs-items .card img').evaluateAll(async images=>{
+    await Promise.all(images.map(async element=>{
+      const img = element as HTMLImageElement;
+      img.loading='eager';
+      await img.decode();
+    }));
+  });
+  await page.locator('.gs-types summary').click();
+  await expect(page.locator('.gs-types').getByText('Толстовки')).toBeVisible();
+  await page.locator('[data-fit=men]').click();
+  await expect(page.locator('[data-fit=men]')).toHaveAttribute('aria-pressed','true');
+  await page.locator('[data-fit=""]').click();
+  await page.locator('.gs-items .card-image').first().click();
+  if(testInfo.project.name==='mobile') await page.locator('.product-back').click();
+  else await page.locator('.product-trail').getByText('Одежда',{exact:true}).click();
+  await expect(page.locator('h1')).toHaveText('Одежда');
+  await page.locator('.gs-clean').click();
+  await page.reload();
+  await expect(page.locator('.gs-review')).toHaveCount(0);
+  await expect(page.locator('h1')).toHaveText('Одежда');
+  await page.locator('.breadcrumb').getByText('Взрослым').click();
+  await expect(page.locator('.gs-review')).toHaveCount(0);
+  await page.locator('.site-footer a').first().click();
+  await page.locator('.gs-review a').first().click();
+  await expect(page.locator('h1')).toHaveText('Каталог');
+});
