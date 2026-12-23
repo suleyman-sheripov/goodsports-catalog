@@ -20,6 +20,18 @@ export function startStorefront() {
   // The published catalog is static. Retain every category URL even when
   // its source page has stopped listing the products from the earlier import.
   const store = { ...source, products: { ...supplement.products, ...source.products, ...shoes.products }, categories: { ...supplement.categories, ...source.categories } };
+  // Keep upcoming categories searchable and routable before the first product feed.
+  // Never synthesize a shop URL or replace an imported assortment.
+  const upcomingPaths = new Map();
+  for (const section of tree) {
+    for (const group of section.groups) {
+      for (const leaf of group.leaves) {
+        if (!leaf.pending) continue;
+        upcomingPaths.set(leaf.key, {section, group, leaf});
+        store.categories[leaf.key] ??= {label:leaf.name, products:[]};
+      }
+    }
+  }
   // Normalize imported unisex flags once, including the text used by search.
   for (const [sku, product] of Object.entries(store.products)) {
     if (adultFit(product) !== 'unisex') continue;
@@ -813,7 +825,8 @@ export function startStorefront() {
   else if (query.has('saved')) renderSaved();
   else if (category && Object.hasOwn(store.categories, category)) {
     const path = findPath(query.get('catalog-path'));
-    const approved = path && leafKey(path.leaf, store) === category && path.leaf.url ? path : null;
+    const approved = path && leafKey(path.leaf, store) === category && path.leaf.url
+      ? path : upcomingPaths.get(category);
     const origin = approved?.section || treeSections.get(query.get('from'));
     renderCategory(category, audience || (origin && leafAudience(origin)), query.get('from'), approved);
   }

@@ -592,8 +592,8 @@ test('full catalog uses featured leaves, preserving all the links in the directo
     for(const [index,g] of section.groups.entries()){
       if(g.sizes) continue;
       const highlighted=g.leaves.filter((l:{featured?:boolean})=>l.featured);
-      const names=(highlighted.length ? highlighted : g.leaves.slice(0,7)).map((l:{name:string})=>l.name);
-      if(section.id==='clothing') expect(names).toHaveLength([7,6,7,3,6,7,3][index]);
+      const names=(highlighted.length ? highlighted : g.leaves.slice(0,g.previewLimit ?? 7)).map((l:{name:string})=>l.name);
+      if(section.id==='clothing') expect(names).toHaveLength([9,6,8,3,6,7,3][index]);
       if(mobile){
         const row=area.locator('.tree-group-row').nth(index);
         if(!names.length){await expect(row).toHaveAttribute('href',/^\?/);continue;}
@@ -625,7 +625,7 @@ test('accessory switch, team, children and custom collections',async({page},test
     await expect(page.locator('#tree-path')).toHaveText('Детям');
   } else {
     await expect(page.locator('[data-desktop-section=accessories]')).toHaveAttribute('aria-pressed','true');
-    await expect(page.locator('#desktop-catalog-content .catalog-link')).toHaveCount(37);
+    await expect(page.locator('#desktop-catalog-content .catalog-link')).toHaveCount(38);
   }
   for(const name of ['kids-football','kids-futsal','kids-basketball','kids-volleyball','kids-wrestling','kids-pe','team','kids-team','kelme-custom','basketball']){
     await page.goto('?collection='+name);
@@ -704,4 +704,36 @@ test('sports retain four separate groups and old bookmarks open the full section
   for (const name of ['Бадминтон','Теннис','Падел','Настольный теннис']) {
     await expect(page.locator('.tree-landing-group h2').getByText(name,{exact:true})).toHaveCount(1);
   }
+});
+
+test('upcoming categories have local routes and preserve the group when reopened', async ({page}) => {
+  test.setTimeout(90000);
+  const hats = 'Головные уборы и аксессуары к одежде';
+  for (const [group, heading, name] of [
+    ['shoes-everyday','Повседневная обувь','Кеды'],
+    ['accessories-seasonal',hats,'Ремни'],
+    ['clothing-tops','Верх','Рубашки и блузки'],
+    ['clothing-tops','Верх','Свитеры'],
+    ['clothing-outerwear','Верхняя одежда','Джинсовые куртки'],
+  ]) {
+    await page.goto('?catalog-group='+group);
+    await expect(page.locator('h1')).toHaveText(heading);
+    const links=page.locator('.group-shortcuts a');
+    if (group==='accessories-seasonal') {
+      const names=await links.allTextContents();
+      expect(names[names.indexOf('Солнцезащитные очки')+1]).toBe('Ремни');
+    }
+    const link=page.locator('.group-shortcuts').getByRole('link',{name,exact:true});
+    await expect(link).toHaveAttribute('href',/^\?category=/);
+    await expect(link).not.toHaveAttribute('data-store-url');
+    await link.click();
+    await page.reload();
+    await expect(page.locator('h1')).toHaveText(name);
+    await expect(page.locator('.catalog-pending span')).toHaveText('Пока нет моделей');
+    await expect(page.locator('.catalog-pending a')).toHaveAttribute('href','?catalog-group='+group);
+    await expect(page.locator('.assortment-link, #product-list .card')).toHaveCount(0);
+  }
+  await page.goto('?q='+encodeURIComponent('Ремни'));
+  await page.locator('.category-links').getByRole('link',{name:'Ремни',exact:true}).click();
+  await expect(page.locator('.breadcrumb')).toContainText(hats);
 });

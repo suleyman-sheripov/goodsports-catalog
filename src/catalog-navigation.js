@@ -40,7 +40,7 @@ export const tree = fullCatalog.map(section => ({
     if (group.sizes) return largeSizes;
     const leaves = group.direct ? [{key:group.direct,name:group.name}] : group.leaves;
     return { ...group, planned:true, leaves:leaves.map(l => ({
-      ...l, url:l.url || (l.key ? 'https://goodsports.by/' + l.key : '')
+      ...l, url:l.url || (l.key && !l.pending ? 'https://goodsports.by/' + l.key : '')
     })) };
   })
 }));
@@ -59,7 +59,7 @@ export function leafAudience(section) { return section.id === 'kids' ? 'kids' : 
 export function leafHref(section, group, leaf, store, selectedAudience = '') {
   if (group.sizeData) return groupHref(group, selectedAudience) + '&size=' + leaf.size;
   if (leaf.href) return leaf.href;
-  if (!leaf.url) return '';
+  if (!leaf.url && !leaf.pending) return '';
   const key = leafKey(leaf, store);
   const audience = selectedAudience || leafAudience(section);
   // Keep the visitor inside the demo, including categories awaiting models.
@@ -96,7 +96,7 @@ function preview(group) {
   if (group.direct) return [];
   if (group.sizeData) return group.leaves;
   const featured = group.leaves.filter(l => l.featured);
-  return featured.length ? featured : group.leaves.slice(0, 7);
+  return featured.length ? featured : group.leaves.slice(0, group.previewLimit ?? 7);
 }
 
 export function initCatalogNavigation({ store, safe, icon, header, dialog, mobile, query }) {

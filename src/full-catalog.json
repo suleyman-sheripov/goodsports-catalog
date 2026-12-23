@@ -1190,6 +1190,18 @@
             "name": "Худи",
             "key": "khudi",
             "featured": true
+          },
+          {
+            "name": "Рубашки и блузки",
+            "key": "rubashki-i-bluzki",
+            "pending": true,
+            "featured": true
+          },
+          {
+            "name": "Свитеры",
+            "key": "svitery",
+            "pending": true,
+            "featured": true
           }
         ]
       },
@@ -1268,8 +1280,14 @@
           {
             "name": "Дождевики",
             "key": "dozhdeviki"
+          },
+          {
+            "name": "Джинсовые куртки",
+            "key": "dzhinsovye-kurtki",
+            "pending": true
           }
-        ]
+        ],
+        "previewLimit": 8
       },
       {
         "id": "clothing-sets",
@@ -1513,6 +1531,12 @@
           {
             "name": "Туфли и балетки",
             "key": "tufli-i-baletki"
+          },
+          {
+            "name": "Кеды",
+            "key": "kedy",
+            "pending": true,
+            "featured": true
           }
         ]
       },
@@ -1651,7 +1675,7 @@
       },
       {
         "id": "accessories-seasonal",
-        "name": "Головные уборы и сезонные аксессуары",
+        "name": "Головные уборы и аксессуары к одежде",
         "leaves": [
           {
             "name": "Шапки",
@@ -1680,8 +1704,14 @@
           {
             "name": "Солнцезащитные очки",
             "key": "ochki-solntsezashchitnye"
+          },
+          {
+            "name": "Ремни",
+            "key": "remni",
+            "pending": true
           }
-        ]
+        ],
+        "previewLimit": 8
       },
       {
         "id": "accessories-training",
