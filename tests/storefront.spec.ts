@@ -757,7 +757,19 @@ test('catalog templates open only from the copyright and preserve the preview pa
       await img.decode();
     }));
   });
-  await page.locator('.gs-types summary').click();
+  const toggle = page.locator('.gs-toggle');
+  await expect(toggle).toHaveAccessibleName('Ещё 17');
+  await toggle.click();
+  await expect(toggle).toHaveAccessibleName('Свернуть');
+  await expect(page.locator('.gs-types .tree-leaf:visible')).toHaveCount(25);
+  const last = page.locator('#gs-extra-types a').last();
+  expect((await toggle.boundingBox())!.y).toBeGreaterThanOrEqual(
+    await last.evaluate(link=>Math.floor(link.getBoundingClientRect().bottom))
+  );
+  await toggle.click();
+  await expect(page.locator('.gs-types .tree-leaf:visible')).toHaveCount(8);
+  await toggle.press('Enter');
+  await expect(page.locator('#gs-extra-types a').first()).toBeFocused();
   await expect(page.locator('.gs-types').getByText('Толстовки')).toBeVisible();
   await page.locator('[data-fit=men]').click();
   await expect(page.locator('[data-fit=men]')).toHaveAttribute('aria-pressed','true');

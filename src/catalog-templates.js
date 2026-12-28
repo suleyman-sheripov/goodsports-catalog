@@ -7,18 +7,54 @@ const apparelCovers = [
   'FN4051001-000','7651DK2327-000','7461WT1143-000','FN4262003-000',
   '8361TT1018-000','6117TL2004-401','6626NY2007-M13','FN4051002-021'
 ];
-const portraits = {adults:'1dac086c1f2a52', kids:'bc942e2bbb49e0', sports:'fed9f9bd82c08f'};
-const artwork = {
-  form:'kids', apparel:'clothing', outerwear:'adults', shoes:'shoes', accessories:'accessories',
-  classes:'sports', football:'shoes', basketball:'balls', tennis:'sports', tops:'clothing',
-  bags:'accessories', running:'shoes', team:'balls', swim:'browse-swimming', cycling:'browse-cycling',
-  'table-tennis':'browse-tennis', combat:'browse-boxing', camping:'outdoor', yoga:'browse-gymnastics',
-};
+const portraits = new Set(['adults','kids','sports']);
 
-function guideArt(section, group) {
-  const key = artwork[group.id.slice(section.id.length + 1)];
-  if (!key) return '';
-  return 'media/' + (key.startsWith('browse-') ? '' : 'guide/') + key + '.webp';
+// Each row of three images is packed in reading order. Shared artwork is
+// indexed by the exact category IDs (e.g. combat shoes vs. combat sports).
+const sheets = {
+  garments: [
+    'clothing adults-apparel', 'adults-form kids-form', 'adults-outerwear kids-outerwear clothing-outerwear',
+    'kids-apparel clothing-tops', 'clothing-form kids-classes', 'clothing-bottoms'
+  ],
+  gear: [
+    'shoes adults-shoes shoes-football sports-football','accessories adults-accessories','inventory inventory-coordination',
+    'balls balls-team','fitness','outdoor',
+    'recovery recovery-massage','kids-shoes shoes-running sports-running','accessories-bags kids-accessories'
+  ],
+  'sports-equipment': [
+    'sports-basketball','sports-volleyball','sports-handball',
+    'sports-badminton inventory-games','sports-tennis','sports-padel',
+    'sports-table-tennis','sports-combat','sports-other clothing-swim accessories-sports'
+  ],
+  accessories: [
+    'shoes-court','shoes-everyday','shoes-combat',
+    'shoes-gymnastics','accessories-textile clothing-underwear','accessories-protection',
+    'accessories-seasonal','accessories-training inventory-venue','accessories-electronics'
+  ],
+  training: [
+    'inventory-team','inventory-referees','inventory-gym',
+    'balls-accessories','balls-children','balls-fitness',
+    'fitness-cardio','fitness-strength','fitness-weights'
+  ],
+  fitness: [
+    'fitness-functional','fitness-yoga','outdoor-ride',
+    'outdoor-walking','outdoor-water','recovery-tables',
+    'recovery-rehab','accessories-care','clothing-sets'
+  ],
+};
+const artwork = new Map();
+for (const [file, slots] of Object.entries(sheets)) {
+  const rows = slots.length / 3;
+  slots.forEach((ids,i)=>{
+    const x = i%3 * 50;
+    const y = Math.floor(i/3)*100/(rows-1);
+    const style = 'background-image:url(media/templates/'+file+'.webp);background-size:300% '+rows*100+'%;background-position:'+x+'% '+y+'%';
+    for (const id of ids.split(' ')) artwork.set(id,style);
+  });
+}
+function guideArt(id) {
+  const style = artwork.get(id);
+  return style ? '<span aria-hidden="true" class="gs-art" style="'+style+'"></span>' : '';
 }
 
 // Use only the merchandising tree. Numeric bookmarks from the quick strip are independent.
@@ -56,10 +92,10 @@ export function renderTemplates({query, main, store, safe, icon, groupKeys, idsF
 
   function catalog() {
     return '<nav class="gs-sections" aria-label="Разделы каталога">'+tree.map(s=>{
-      const portrait = portraits[s.id];
-      const art = 'media/'+(portrait || 'guide/'+s.id)+'.webp';
+      const portrait = portraits.has(s.id);
+      const art = portrait ? '<img src="media/templates/'+s.id+'.webp" width="720" height="720" alt="">' : guideArt(s.id);
       return '<section class="gs-section '+(portrait?'gs-lead gs-'+s.id:'')+'">'+
-        '<h2><a href="'+safe(sectionURL(s))+'"><img src="'+art+'" alt=""><span>'+safe(s.name)+'</span></a></h2>'+
+        '<h2><a href="'+safe(sectionURL(s))+'">'+art+'<span>'+safe(s.name)+'</span></a></h2>'+
         '<div>'+s.groups.slice(0,3).map(g=>link(groupURL(g),g.name)).join('')+'</div>'+
         link(sectionURL(s),'Весь раздел','gs-all')+'</section>';
     }).join('')+'</nav>';
@@ -69,9 +105,8 @@ export function renderTemplates({query, main, store, safe, icon, groupKeys, idsF
     const blocks = section.groups.map(g=>{
       const featured = g.leaves.filter(l=>l.featured);
       const links = (featured.length ? featured : g.leaves).slice(0,4);
-      const src = guideArt(section,g);
       const art = g.sizeData ? '<b aria-hidden="true">'+safe(g.leaves[0].name)+'+</b>' :
-        src ? '<img alt="" src="'+src+'">' : '';
+        guideArt(g.id);
       return '<section'+(art?'':' class="gs-text"')+'><h2><a href="'+safe(groupURL(g))+'">'+art+'<span>'+safe(g.name)+'</span></a></h2>'+
         '<div>'+(g.direct ? '' : links.map(l=>leafMarkup(section,g,l,store,safe)).join(''))+'</div>'+
         link(groupURL(g),g.cta || 'Смотреть все','gs-all')+'</section>';
@@ -85,8 +120,12 @@ export function renderTemplates({query, main, store, safe, icon, groupKeys, idsF
     const links = group.leaves.map(leaf);
     const others = group.switch ? link(sectionURL(treeSections.get(group.switch)), 'Все аксессуары', 'gs-all') :
       group.cross ? link(sectionURL(treeSections.get('balls')), 'Все мячи', 'gs-all') : '';
-    const nav = '<nav class="gs-types" aria-label="Подкатегории"><h2>Категории</h2>'+links.slice(0,8).join('')+
-      (links.length>8 ? '<details><summary><span>Ещё '+(links.length-8)+'</span><span>Свернуть</span>'+icon('chevron-down')+'</summary>'+links.slice(8).join('')+'</details>' : '')+others+'</nav>';
+    const rest = links.slice(8);
+    const toggle = rest.length ? '<div id="gs-extra-types" hidden>'+rest.join('')+'</div>'+
+      '<button class="gs-toggle" type="button" aria-expanded="false" aria-controls="gs-extra-types">'+
+      '<span>Ещё '+rest.length+'</span><span>Свернуть</span>'+icon('chevron-down')+'</button>' : '';
+    const nav = '<nav class="gs-types" aria-label="Подкатегории"><h2>Категории</h2>'+
+      links.slice(0,8).join('')+toggle+others+'</nav>';
     return '<div class="gs-assortment">'+nav+'<div class="gs-items">'+
       (ids.length ? listProducts(ids,section.id==='adults') : '<p class="catalog-pending">Пока нет моделей</p>')+'</div></div>';
   }
@@ -109,5 +148,16 @@ export function renderTemplates({query, main, store, safe, icon, groupKeys, idsF
   main.innerHTML = '<div class="shell gs-canvas"><nav class="breadcrumb" aria-label="Навигационная цепочка">'+trail.join(icon('chevron-right'))+'</nav>'+
     '<div class="gs-heading"><h1>'+safe(title)+'</h1>'+(!section ? link('?catalog=all','Полная карта каталога','gs-all') : '')+'</div>'+
     (group ? assortment(ids) : section ? department() : catalog())+'</div>';
+  const toggle = main.querySelector('.gs-toggle');
+  toggle?.addEventListener('click', event => {
+    const extra = main.querySelector('#gs-extra-types');
+    extra.hidden = !extra.hidden;
+    toggle.setAttribute('aria-expanded', String(!extra.hidden));
+    // Keyboard users should reach the first revealed link before the collapse action.
+    if (!extra.hidden && !event.detail) extra.querySelector('a')?.focus();
+    if (extra.hidden && toggle.getBoundingClientRect().top < 70) {
+      toggle.scrollIntoView({block:'center', behavior:'instant'});
+    }
+  });
   if(ids.length) bindList(ids,12);
 }
