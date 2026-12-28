@@ -92,6 +92,11 @@ export function groupDestination(group) {
   if (group.direct) return '?category='+group.direct+'&from=balls&catalog-path='+group.id+'%3A0';
   return groupHref(group);
 }
+// Both pickers use the same small crops of the template illustrations.
+function menuThumbnail(id, size) {
+  return '<img src="media/templates/menu/'+id+'.webp" width="'+size+'" height="'+size+'" alt="">';
+}
+
 function preview(group) {
   if (group.direct) return [];
   if (group.sizeData) return group.leaves;
@@ -205,7 +210,7 @@ export function initCatalogNavigation({ store, safe, icon, header, dialog, mobil
   let desktopHoverTimer;
   // These are direct links in the store's full menu, outside the hover strip.
   const directLinks = '<a href="https://goodsports.by/nanesenie">Нанесение</a><a href="https://goodsports.by/sportivnoe-pitanie">Спортивное питание</a>';
-  desktopTabs.innerHTML = tree.map(s=>'<button class="catalog-tab" type="button" data-desktop-section="'+s.id+'" aria-controls="desktop-catalog-content" aria-pressed="false"><img src="media/guide/'+s.id+'.webp" width="38" height="38" alt=""><span>'+safe(s.name)+'</span></button>').join('');
+  desktopTabs.innerHTML = tree.map(s=>'<button class="catalog-tab" type="button" data-desktop-section="'+s.id+'" aria-controls="desktop-catalog-content" aria-pressed="false">'+menuThumbnail(s.id,38)+'<span>'+safe(s.name)+'</span></button>').join('');
   desktopTabs.insertAdjacentHTML('beforeend', '<div class="catalog-direct">'+directLinks+'</div>');
   const narrowDesktop=window.matchMedia('(max-width:1100px)');
   function positionTeamLink() {
@@ -294,7 +299,7 @@ export function initCatalogNavigation({ store, safe, icon, header, dialog, mobil
     crumb.textContent=group?section.name:section?'Каталог':'';
     crumb.hidden=!section;
     if(!section){
-      content.innerHTML='<div class="tree-sections">'+tree.map(s=>'<button class="tree-section-card" data-select-section="'+s.id+'" type="button"><img src="media/guide/'+s.id+'.webp" alt="" width="88" height="88"><span>'+safe(s.name)+'</span></button>').join('')+'</div>'+quick+'<a class="tree-map-link" href="'+mapUrl+'">Полная карта каталога</a>';
+      content.innerHTML='<div class="tree-sections">'+tree.map(s=>'<button class="tree-section-card" data-select-section="'+s.id+'" type="button">'+menuThumbnail(s.id,88)+'<span>'+safe(s.name)+'</span></button>').join('')+'</div>'+quick+'<a class="tree-map-link" href="'+mapUrl+'">Полная карта каталога</a>';
       content.querySelector('.tree-sections').prepend(arrivals);
     } else if(!group) {
       content.innerHTML='<div class="tree-section-intro">'+all(section,sectionHref(section))+teamLink(section)+'</div>'+

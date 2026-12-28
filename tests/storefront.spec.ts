@@ -585,6 +585,14 @@ test('full catalog uses featured leaves, preserving all the links in the directo
   const mobile=testInfo.project.name==='mobile';
   await page.goto('./');
   await page.locator(mobile?'[data-mobile-catalog]':'#catalog-trigger').click();
+  const thumbnails = page.locator(mobile ? '[data-select-section] img' : '[data-desktop-section] img');
+  await expect(thumbnails).toHaveCount(plan.length);
+  const pictures = await thumbnails.evaluateAll(nodes => Promise.all(nodes.map(async node => {
+    const img = node as HTMLImageElement;
+    await img.decode();
+    return img.getAttribute('src');
+  })));
+  expect(pictures).toEqual(plan.map((section:{id:string})=>'media/templates/menu/'+section.id+'.webp'));
   for (const section of plan) {
     await page.locator((mobile?'[data-select-section=':'[data-desktop-section=')+section.id+']').click();
     const area=page.locator(mobile?'#catalog-content':'#desktop-catalog-content');
