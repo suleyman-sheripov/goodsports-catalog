@@ -22,5 +22,8 @@ export default defineConfig(({ command, isPreview }) => ({
   build: {
     outDir: 'docs',
     emptyOutDir: false,
+    rolldownOptions: {
+      output: { codeSplitting: { groups: [{ name: 'catalog-attributes', test: /catalog-attributes\.json/ }] } },
+    },
   },
 }));

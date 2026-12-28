@@ -8,6 +8,7 @@ import selections from './catalog-collections.json';
 import { groupDestination, teamLink, tree, treeSections, treeGroups, sectionHref, groupHref, leafKey, leafAudience, leafMarkup, findPath, initCatalogNavigation, catalogUrl, mapUrl, menuThumbnail } from './catalog-navigation';
 import { mountHomeBanner, mountPromoBanners, mountProductCards, mountProductPage, unmountProductCards } from './views';
 import { initMobileHeader } from './mobile-header';
+import { initCatalogFilters } from './catalog-filters';
 import { initHeaderVariant } from './header-variant';
 
 export function startStorefront() {
@@ -252,6 +253,7 @@ export function startStorefront() {
   function cardModel(product) {
     const params = ['templates','fit','catalog-path','catalog-group','catalog-section','size','collection','via'];
     if (query.has('via')) params.push('category','from','audience');
+    if (!mobile.matches && query.has('filters') && !query.has('product')) params.push('filters');
     const context = Object.fromEntries(params.filter(k=>query.has(k)).map(k=>[k,query.get(k)]));
     if (query.get('section') === 'all' && !mobile.matches) {
       context.section = 'all';
@@ -300,8 +302,11 @@ export function startStorefront() {
       : allProducts ? {href:route({section:'all',from:approvedSection?.id,fit:query.get('fit')}),label:'Все товары'}
       : approvedSection ? {href:sectionHref(approvedSection),label:approvedSection.name}
       : { href: category ? categoryRoute(category[0]) : catalogEntry, label: category ? categoryName(category[0]) : 'Каталог' };
-    if (query.has('templates') && approvedGroup) {
+    if (query.has('templates') && (approvedGroup || approved)) {
       categoryContext.href += '&templates=' + (query.get('templates') === 'clean' ? 'clean' : '1');
+    }
+    if (query.has('filters') && (approved || approvedGroup || allProducts)) {
+      categoryContext.href += '&filters=' + encodeURIComponent(query.get('filters'));
     }
     if (query.has('fit') && (approved || approvedGroup)?.section.id === 'adults') {
       categoryContext.href += '&fit=' + encodeURIComponent(query.get('fit'));
@@ -443,9 +448,17 @@ export function startStorefront() {
   }
 
   const fitLabels = {men:'Мужской', women:'Женский', unisex:'Унисекс'};
-  function fitFilter(ids) {
+  function fitFilter(ids, sameRow) {
     const labels = new Set(ids.map(id => adultFit(store.products[id])).filter(Boolean));
-    if (labels.size < 2) return '';
+    if (labels.size < 2) {
+      // Preserve the row when all models have the same audience. No empty tabs.
+      const only = [...labels][0];
+      if (sameRow && !mobile.matches && only && ids.every(id=>adultFit(store.products[id]) === only)) {
+        const description = {unisex:'Все модели — унисекс', men:'Только мужские модели', women:'Только женские модели'};
+        return '<div class="gs-single-fit">'+icon('grid')+description[only]+'</div>';
+      }
+      return '';
+    }
     const options = [['','Все','grid'],['men','Мужское','male'],['women','Женское и унисекс','female']];
     return '<div class="fit-filter" role="group" aria-label="Для кого">' +
       options.map(([key,label,glyph]) =>
@@ -454,10 +467,10 @@ export function startStorefront() {
       ).join('') + '</div>';
   }
 
-  function listProducts(ids, showFit = false) {
+  function listProducts(ids, showFit = false, sameRow = false) {
     if (!ids.length) return '';
     const brands = [...new Set(ids.map(sku => store.products[sku].brand).filter(Boolean))].sort();
-    return (showFit ? fitFilter(ids) : '') + '<div class="results-layout"><div class="list-actions"><span class="product-count" id="product-count" aria-live="polite"></span>' +
+    return (showFit ? fitFilter(ids, sameRow) : '') + '<div class="results-layout"><div class="list-actions"><span class="product-count" id="product-count" aria-live="polite"></span>' +
       '<div class="filter-controls"><label>Бренд <select id="brand-filter"><option value="">Все</option>' +
       brands.map(brand => '<option>' + safe(brand) + '</option>').join('') +
       '</select></label><label>Сортировка <select id="sort-products"><option value="">По умолчанию</option><option value="low">Сначала дешевле</option>' +
@@ -482,6 +495,10 @@ export function startStorefront() {
       history.replaceState(history.state, '', url);
     }
     let limit = displayLimit;
+    const filters = !mobile.matches && main.querySelector('.gs-facets')
+      ? initCatalogFilters({ main, products:ids.map(id=>store.products[id]), details, safe, brand, order, query,
+          onChange: () => { limit = displayLimit; draw(); } })
+      : null;
     choices.forEach(button => button.addEventListener('click', () => {
       fit = button.dataset.fit;
       saveFit();
@@ -490,7 +507,7 @@ export function startStorefront() {
     }));
     function draw() {
       const visibleIds = query.has('saved') ? ids.filter(favoriteStore.has) : ids;
-      const pool = visibleIds.map(sku => store.products[sku]).filter(p => !brand.value || brand.value === p.brand);
+      const pool = visibleIds.map(sku => store.products[sku]).filter(p => (!brand.value || brand.value === p.brand) && (!filters || filters.matches(p)));
       for (const button of choices) {
         const key = button.dataset.fit;
         const count = key ? pool.filter(p => matchesFit(p,key)).length : pool.length;
@@ -520,6 +537,7 @@ export function startStorefront() {
         if (b.price === null) return -1;
         return order.value === 'low' ? a.price - b.price : b.price - a.price;
       });
+      filters?.update(items.length);
       const cards = items.slice(0,limit).map(product => {
         const card = cardModel(product);
         if (query.get('audience') === 'adults' || choices.length) card.fitLabel = fitLabels[adultFit(product)];
@@ -585,7 +603,19 @@ export function startStorefront() {
     bindList(ids);
   }
 
-  function renderCategory(key, audience, from, approvedPath) {
+  // A direct link can omit the tree path. Prefer a neutral product department
+  // over an age-specific one so the assortment does not change on reload.
+  function listingPath(key, origin) {
+    const sections = origin ? [origin] : tree.filter(s => !leafAudience(s)).sort((a,b) => Number(a.id==='sports') - Number(b.id==='sports'));
+    for (const section of sections) {
+      for (const group of section.groups) {
+        const leaf = group.leaves.find(l => leafKey(l,store) === key);
+        if (leaf && !group.collection) return {section, group, leaf};
+      }
+    }
+  }
+
+  function renderCategory(key, audience, from, approvedPath, desktop = false) {
     const cat = store.categories[key];
     const title = approvedPath?.leaf.name || categoryName(key);
     const trail = [['Каталог', catalogUrl]];
@@ -611,6 +641,22 @@ export function startStorefront() {
       return;
     }
     const nativeUrl = (approvedPath?.group.planned && approvedPath.leaf.url) || cat.variants?.[audience] || approvedPath?.leaf.url || cat.url;
+    if (desktop && !currentSelection && !hasSole) {
+      const origin = treeSections.get(from || audience);
+      const path = approvedPath || listingPath(key,origin);
+      const section = treeSections.get(path?.section.id) || origin;
+      const canonical = section?.groups.find(g => g.name === path?.group.name &&
+        g.leaves.some(l => leafKey(l,store) === key));
+      const group = canonical || path?.group;
+      const back = group && !group.direct ? groupHref(group) : section && sectionHref(section);
+      const parent = group && !group.direct ? group.name : section?.name;
+      const empty = '<div class="catalog-pending"><span>Пока нет моделей</span>' +
+        (back ? '<a class="tree-all" href="'+safe(back)+'">'+safe(parent)+'</a>' : '') + '</div>';
+      const sourceLink = nativeUrl && !cat.unverified ? '<div class="assortment-link">' +
+        externalLink(nativeUrl, ids.length ? 'Весь ассортимент на GOODS­PORTS.BY' : 'Открыть категорию на GoodSports.by') + '</div>' : '';
+      return renderCatalogPage(catalogPage, {section, group:group?.direct ? null : group,
+        activeGroup:group?.id, leaf:{name:title}, items:ids, showFit:audience==='adults', empty, sourceLink});
+    }
     if (!ids.length && !hasSole) {
       // A category belongs to the navigation even before any models are assigned.
       // Keep the scope of the selection when suggesting adjacent categories.
@@ -898,7 +944,7 @@ export function startStorefront() {
   const group = groupById.get(query.get('group'));
   const searchText = query.get('q')?.trim();
   if (query.has('product')) renderProduct(query.get('product'));
-  else if (query.has('templates')) {
+  else if (query.has('templates') && !category) {
     renderCatalogPage(catalogPage);
   }
   else if (query.get('catalog') === 'map' || (query.has('catalog') && location.hash.startsWith('#dir-'))) showDirectory();
@@ -914,7 +960,9 @@ export function startStorefront() {
     const approved = path && leafKey(path.leaf, store) === category && path.leaf.url
       ? path : upcomingPaths.get(category);
     const origin = approved?.section || treeSections.get(query.get('from'));
-    renderCategory(category, audience || (origin && leafAudience(origin)), query.get('from'), approved);
+    const show = desktop => renderCategory(category, audience || (origin && leafAudience(origin)), query.get('from'), approved, desktop);
+    if (query.has('templates')) show(true);
+    else responsivePage(() => show(true), () => show(false));
   }
   else if (treeGroups.has(query.get('catalog-group'))) { const entry = treeGroups.get(query.get('catalog-group')); renderTreeLanding(entry.section, entry.group, audience); }
   else if (treeSections.has(query.get('catalog-section'))) renderTreeLanding(treeSections.get(query.get('catalog-section')), undefined, audience);

@@ -301,11 +301,11 @@ test('the header, campaigns, product rows and footer share the storefront grid',
         centered: (rect('.brand-home').left + rect('.brand-home').right - innerWidth) / 2,
       };
     });
-    expect(grid.marks).toEqual(['variant-08-on-light.svg', 'variant-08-on-dark.svg']);
+    expect(grid.marks).toEqual([mobile ? 'variant-08-on-light.svg' : width < 992 ? 'mobileLogo.svg' : 'logo.svg', 'variant-08-on-dark.svg']);
     expect(grid.edges).toEqual([margin, margin, margin, margin]);
     expect(grid.overflow).toBe(0);
     if (mobile) expect(Math.abs(grid.centered)).toBeLessThan(1);
-    else expect(grid.controls).toBe(0);
+    else if(width>=992) expect(grid.controls).toBe(0);
   }
 });
 
@@ -852,7 +852,7 @@ test('desktop groups share the template layout through menu and breadcrumb navig
   await page.setViewportSize({width:1280,height:600});
   await page.locator('.gs-toggle').click();
   expect(await nav.evaluate(el=>el.scrollHeight>el.clientHeight)).toBe(true);
-  await nav.evaluate(el=>el.scrollTop=el.scrollHeight);
+  await nav.getByText('Свернуть').scrollIntoViewIfNeeded();
   await expect(nav.getByText('Свернуть')).toBeInViewport();
   await page.evaluate(()=>window.scrollTo({top:document.body.scrollHeight,behavior:'instant'}));
   expect(await nav.evaluate(el=>el.getBoundingClientRect().bottom)).toBeLessThanOrEqual(
@@ -900,14 +900,19 @@ test('desktop header choice persists across templates and shop pages without int
   const input = page.locator('#site-query');
   const logo = page.locator('.brand-home img');
   await expect(strip).toBeVisible();
+  await expect(logo).toHaveAttribute('src','media/logo.svg');
   await input.pressSequentially('hello');
   await expect(input).toHaveValue('hello');
   await expect(strip).toBeVisible();
   await input.blur();
+  await expect(logo).toHaveAttribute('src','media/logo.svg');
+  await page.keyboard.press('h');
+  await expect(logo).toHaveAttribute('src','media/variant-08-on-light.svg');
+  await expect(strip).toBeVisible();
   await page.locator('[data-tree-section=adults]').hover();
   await expect(page.locator('#browse-panel')).toBeVisible();
   await page.keyboard.press('h');
-  await expect(strip).toBeHidden();
+  await expect(strip).toBeVisible();
   await expect(page.locator('#browse-panel')).toHaveAttribute('hidden', '');
   await expect(logo).toHaveAttribute('src','media/logo.svg');
   await page.locator('#catalog-trigger').click();
@@ -915,21 +920,86 @@ test('desktop header choice persists across templates and shop pages without int
   await page.keyboard.press('Escape');
   await page.goto('?catalog-section=adults');
   await expect(page.locator('.gs-groups h2')).toHaveCount(6);
-  await expect(strip).toBeHidden();
+  await expect(strip).toBeVisible();
   await page.reload();
   await expect(page.locator('.gs-groups h2')).toHaveCount(6);
-  await expect(strip).toBeHidden();
+  await expect(strip).toBeVisible();
   await page.setViewportSize({width:768,height:900});
   await expect(logo).toHaveAttribute('src','media/mobileLogo.svg');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(768);
   await page.setViewportSize({width:1440,height:900});
   await expect(logo).toHaveAttribute('src','media/logo.svg');
   await page.keyboard.press('Control+h');
-  await expect(strip).toBeHidden();
+  await expect(strip).toBeVisible();
   await page.evaluate(() => document.dispatchEvent(new KeyboardEvent('keydown', {key:'р',code:'KeyH',bubbles:true})));
   await expect(strip).toBeVisible();
   await expect(logo).toHaveAttribute('src','media/variant-08-on-light.svg');
   await page.goto('?templates=clean&catalog-group=adults-form');
   await expect(page.locator('.gs-items .card').first()).toBeVisible();
   await expect(strip).toBeVisible();
+});
+
+test('desktop filters match individual sizes and persist on the category page', async ({page},testInfo)=>{
+  test.skip(testInfo.project.name==='mobile');
+  await page.goto('?templates=1&catalog-group=adults-form');
+  const card = page.locator('#product-list .card').first();
+  const geometry = () => card.evaluate(el=>{
+    const {x,y,width} = el.getBoundingClientRect();
+    return {x,y,width};
+  });
+  await expect(card).toBeVisible();
+  await page.evaluate(()=>document.fonts.ready);
+  const initial = await geometry();
+  const sort = page.locator('#sort-products');
+  const line = await page.locator('.fit-filter').boundingBox();
+  const box = await sort.boundingBox();
+  expect(box!.y-line!.y-line!.height).toBeCloseTo(10,0);
+  expect(box!.height).toBe(31);
+  await page.locator('.gs-types').getByText('Вратарская форма',{exact:true}).click();
+  await expect(page.locator('.gs-review')).toBeVisible();
+  await expect(page.locator('.gs-types [aria-current]')).toHaveText('Вратарская форма');
+  await expect(card).toBeVisible();
+  await page.evaluate(()=>document.fonts.ready);
+  expect(await geometry()).toEqual(initial);
+  const count = page.locator('#product-count');
+  await expect(count).toContainText('7');
+  const open = async (label:string)=>page.locator('.gs-facets summary').filter({hasText:label}).click();
+  await open('Размер');
+  await page.locator('.gs-size label').filter({hasText:/^XL$/}).click();
+  await open('Доступность');
+  await page.getByLabel('В наличии',{exact:true}).check();
+  await expect(page.locator('.gs-selected [data-remove]')).toHaveCount(2);
+  await expect(card).toBeVisible();
+  const selected = await count.textContent();
+  await page.reload();
+  await expect(count).toHaveText(selected!);
+  await expect(page.locator('.gs-selected [data-remove]')).toHaveCount(2);
+  await card.locator('.card-image').click();
+  await page.locator('.product-trail .breadcrumb').getByText('Вратарская форма',{exact:true}).click();
+  await expect(count).toHaveText(selected!);
+  await expect(page.locator('.gs-selected [data-remove]')).toHaveCount(2);
+  await page.getByLabel('Цена до').fill('1');
+  await expect(page.locator('.gs-no-results')).toBeVisible();
+  await page.getByRole('button',{name:'Сбросить всё'}).click();
+  await expect(count).toContainText('7');
+  await expect(page.locator('.gs-selected button')).toHaveCount(0);
+  await page.locator('.breadcrumb').getByText('Спортивная форма').click();
+  await expect(page.locator('.gs-review')).toBeVisible();
+  await expect(count).toContainText('155');
+});
+
+test('stock status must match the selected size on the same product', async ({page},testInfo)=>{
+  test.skip(testInfo.project.name==='mobile');
+  await page.goto('?catalog-group=adults-form');
+  await page.locator('.gs-types').getByText('Вратарская форма',{exact:true}).click();
+  const product = page.locator('#product-list [data-save="8461ZB1243-000"]');
+  await expect(product).toBeVisible();
+  await page.locator('.gs-facets summary').filter({hasText:'Размер'}).click();
+  await page.locator('.gs-size label').filter({hasText:/^S$/}).click();
+  await page.locator('.gs-facets summary').filter({hasText:'Доступность'}).click();
+  await page.getByLabel('В наличии',{exact:true}).check();
+  await expect(product).toHaveCount(0);
+  await page.getByRole('button',{name:'Убрать: В наличии'}).click();
+  await page.getByLabel('Под заказ',{exact:true}).check();
+  await expect(product).toBeVisible();
 });

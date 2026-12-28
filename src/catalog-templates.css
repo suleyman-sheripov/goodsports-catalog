@@ -23,7 +23,8 @@
 
 /* Either desktop header can frame the shop and the template preview. */
 .gs-dark-header #header {background:#161616;color:white;border:0}
-.gs-dark-header #browse-nav,.gs-dark-header #mobile-header-search {display:none}
+.gs-dark-header #mobile-header-search {display:none}
+.gs-dark-header #browse-nav {color:var(--ink);border-top:0;border-bottom:1px solid var(--line)}
 .gs-dark-header #header .header-top {color:white;min-height:44px;font-size:14px}
 .gs-dark-header #header :is(.phones small,.phones [data-icon],.utility) {color:#c3c6c5}
 .gs-dark-header #header .utility-menu {color:#161616}

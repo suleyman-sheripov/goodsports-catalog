@@ -6,7 +6,7 @@ export function initHeaderVariant(header: HTMLElement, mobile: MediaQueryList, p
   const originalLogo = logo.getAttribute('src')!;
   const placeholder = search.placeholder;
   const compact = matchMedia('(max-width:991px)');
-  let dark = false;
+  let dark = true;
 
   function apply() {
     // Keep the existing phone layouts independent of the desktop preference.
@@ -21,7 +21,7 @@ export function initHeaderVariant(header: HTMLElement, mobile: MediaQueryList, p
 
   function restore() {
     try {
-      dark = localStorage.getItem(preferenceKey) === 'dark';
+      dark = localStorage.getItem(preferenceKey) !== 'light';
     } catch { /* Storage can be disabled. Keep the current selection. */ }
     apply();
   }
