@@ -288,6 +288,8 @@ test('the header, campaigns, product rows and footer share the storefront grid',
   await page.locator('.card-image').first().waitFor();
   for (const [width, margin] of sizes) {
     await page.setViewportSize({ width, height: 900 });
+    const mark = mobile ? 'variant-08-on-light.svg' : width < 992 ? 'mobileLogo.svg' : 'logo.svg';
+    await expect(page.locator('.brand-home img')).toHaveAttribute('src','media/'+mark);
     const grid = await page.evaluate(async () => {
       await document.fonts.ready;
       const rect = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
@@ -301,7 +303,7 @@ test('the header, campaigns, product rows and footer share the storefront grid',
         centered: (rect('.brand-home').left + rect('.brand-home').right - innerWidth) / 2,
       };
     });
-    expect(grid.marks).toEqual([mobile ? 'variant-08-on-light.svg' : width < 992 ? 'mobileLogo.svg' : 'logo.svg', 'variant-08-on-dark.svg']);
+    expect(grid.marks).toEqual([mark, 'variant-08-on-dark.svg']);
     expect(grid.edges).toEqual([margin, margin, margin, margin]);
     expect(grid.overflow).toBe(0);
     if (mobile) expect(Math.abs(grid.centered)).toBeLessThan(1);
@@ -814,7 +816,7 @@ test('catalog templates open only from the copyright and preserve the preview pa
   await expect(page.locator('h1')).toHaveText('Одежда');
   await page.locator('.breadcrumb').getByText('Взрослым').click();
   await expect(page.locator('.gs-review')).toHaveCount(0);
-  await page.locator('.site-footer a').first().click();
+  await page.getByRole('link',{name:'Вернуть панель шаблонов'}).click();
   await page.locator('.gs-review a').first().click();
   await expect(page.locator('h1')).toHaveText('Каталог');
 });

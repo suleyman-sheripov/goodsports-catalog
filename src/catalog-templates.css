@@ -30,7 +30,7 @@
 .gs-dark-header #header .utility-menu {color:#161616}
 .gs-dark-header #header .header-main {grid-template-columns:205px 128px minmax(0,840px) 252px;min-height:80px;padding:10px 0 20px;gap:20px;justify-content:space-between}
 .gs-dark-header #header .brand-home {height:auto;width:100%}
-.gs-dark-header #header .brand-home img {position:static;transform:none;width:100%;height:auto}
+.gs-dark-header #header .brand-home img {aspect-ratio:100/22;position:static;transform:none;width:100%;height:auto}
 .gs-dark-header #header #catalog-trigger {background:#b5d93b;color:#161616;font-size:18px;border-radius:8px;padding:0;min-height:50px}
 .gs-dark-header #header #catalog-trigger:hover {background:#c2e660}
 .gs-dark-header #header #site-search {display:flex;position:static;grid-area:auto;min-height:50px;background:#f3f3f3;color:#161616;border-radius:8px;font-size:18px}
@@ -52,6 +52,7 @@
   .gs-dark-header #header :is(.header-top,.account,#catalog-trigger) {display:none}
   .gs-dark-header #header .header-main {grid-template-columns:33px minmax(0,1fr) 32px;min-height:60px;padding:0;gap:20px}
   .gs-dark-header #header .brand-home {grid-area:1/1}
+  .gs-dark-header #header .brand-home img {aspect-ratio:100/73}
   .gs-dark-header #header #site-search {grid-area:1/2;min-height:32px;height:32px;background:#303030;color:white;font-size:14px;border:0}
   .gs-dark-header #site-query::placeholder,.gs-dark-header #site-search button {color:#ddd}
   .gs-dark-header #header #shop-trigger {display:flex;align-items:center;justify-content:center;grid-area:1/3;color:white;min-height:40px;width:36px;margin:0;padding:0;border:0;background:none}

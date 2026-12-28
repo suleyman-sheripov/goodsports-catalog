@@ -14,9 +14,9 @@
   <meta name="description" content="Спортивная форма, обувь и экипировка GOODSPORTS. Каталог для взрослых и детей.">
   <title>GOODSPORTS.BY — спортивная форма, обувь и экипировка</title>
   <noscript><style>.storefront-loading{display:none}</style></noscript>
-  <script type="module" crossorigin src="/goodsports-catalog/assets/index-BQ9Y_emF.js"></script>
+  <script type="module" crossorigin src="/goodsports-catalog/assets/index-DNe-cwnl.js"></script>
   <link rel="modulepreload" crossorigin href="/goodsports-catalog/assets/catalog-attributes-DLuB-8i_.js">
-  <link rel="stylesheet" crossorigin href="/goodsports-catalog/assets/index-Cz7x1equ.css">
+  <link rel="stylesheet" crossorigin href="/goodsports-catalog/assets/index-CVliy6gs.css">
 </head>
 <body>
   <a class="skip" href="#main">К содержанию</a>
@@ -50,6 +50,19 @@
     </div>
     <div class="shell header-main">
       <a class="brand-home" href="./" aria-label="GOODSPORTS — главная"><img src="media/variant-08-on-light.svg" alt="GOODSPORTS" width="2785" height="1104"></a>
+      <script>
+        // Apply the stored desktop header before the deferred catalog data loads.
+        if (matchMedia('(min-width:761px)').matches) {
+          let dark = true;
+          try { dark = localStorage.getItem('goodsports-catalog:desktop-header') !== 'light'; } catch {}
+          if (dark) {
+            document.body.classList.add('gs-dark-header');
+            const mark = document.querySelector('.brand-home img');
+            mark.dataset.lightLogo = mark.getAttribute('src');
+            mark.src = matchMedia('(max-width:991px)').matches ? 'media/mobileLogo.svg' : 'media/logo.svg';
+          }
+        }
+      </script>
       <button class="mobile-header-action" id="shop-trigger" type="button" aria-label="Меню магазина" aria-haspopup="dialog" aria-controls="shop-menu" aria-expanded="false"><span data-icon="menu"></span></button>
       <button id="catalog-trigger" class="catalog-trigger" type="button" aria-haspopup="dialog" aria-controls="catalog-dialog" aria-expanded="false"><span data-icon="menu" aria-hidden="true"></span><span>Каталог</span></button>
       <form id="site-search" class="site-search" action="" method="get" role="search">
