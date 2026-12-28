@@ -87,7 +87,7 @@
 .gs-kids {background:linear-gradient(113deg,#eff3f9,#dde8fd)}
 .gs-kids img {width:57%;right:-2%}
 .gs-sports {background:linear-gradient(110deg,#f7f3ed,#f2e7d5)}
-.gs-sports img {width:52%;right:0}
+.gs-sports img {width:59%;right:1%;aspect-ratio:auto}
 .gs-groups section {grid-column:span 4;min-height:245px}
 .gs-groups .gs-art {width:36%;right:2%;bottom:6%;max-width:164px}
 .gs-groups section:not(.gs-text) .gs-all {max-width:61%}
@@ -127,8 +127,10 @@
 @media(max-width:991px){
   .gs-lead {min-height:194px}
   .gs-lead h2 {max-width:100%}
-  .gs-lead img {width:54%;right:-2%}
+  .gs-lead img {width:50%;right:-1%}
+  .gs-sports img {width:52%;right:0}
   .gs-lead>div {font-size:13px;width:55%}
+  .gs-adults>div {width:49%}
   .gs-lead .gs-all {font-size:12px}
   .gs-assortment {display:block}
   .gs-types {padding:0 0 20px}

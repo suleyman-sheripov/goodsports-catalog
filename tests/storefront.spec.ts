@@ -592,7 +592,8 @@ test('full catalog uses featured leaves, preserving all the links in the directo
     await img.decode();
     return img.getAttribute('src');
   })));
-  expect(pictures).toEqual(plan.map((section:{id:string})=>'media/templates/menu/'+section.id+'.webp'));
+  expect(pictures).toEqual(plan.map(({id}:{id:string})=>
+    'media/templates/menu/'+(['adults','kids','sports'].includes(id)?'objects/':'')+id+'.webp'));
   for (const section of plan) {
     await page.locator((mobile?'[data-select-section=':'[data-desktop-section=')+section.id+']').click();
     const area=page.locator(mobile?'#catalog-content':'#desktop-catalog-content');
@@ -754,6 +755,13 @@ test('catalog templates open only from the copyright and preserve the preview pa
   await expect(entry).toHaveText('©');
   await entry.click();
   await expect(page.locator('.gs-sections h2')).toHaveCount(11);
+  const portraits = await page.locator('.gs-lead img').evaluateAll(images => Promise.all(
+    images.map(async image => {
+      await (image as HTMLImageElement).decode();
+      return image.getAttribute('src');
+    })
+  ));
+  expect(portraits).toEqual(['adults','kids','sports'].map(id=>'media/templates/studio/'+id+'.webp'));
   await page.locator('.gs-sections h2').getByText('Взрослым').click();
   await expect(page.locator('.gs-groups h2')).toHaveCount(6);
   await page.locator('.gs-groups h2').getByText('Одежда',{exact:true}).click();

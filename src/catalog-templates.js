@@ -1,4 +1,4 @@
-import {tree, treeSections, groupDestination, leafAudience, leafMarkup} from './catalog-navigation';
+import {tree, treeSections, portraitSections, groupDestination, leafAudience, leafMarkup} from './catalog-navigation';
 import './catalog-templates.css';
 
 // Cached, web-sized covers from the feed. Keep product data and filtering live.
@@ -7,7 +7,6 @@ const apparelCovers = [
   'FN4051001-000','7651DK2327-000','7461WT1143-000','FN4262003-000',
   '8361TT1018-000','6117TL2004-401','6626NY2007-M13','FN4051002-021'
 ];
-const portraits = new Set(['adults','kids','sports']);
 
 // Each row of three images is packed in reading order. Shared artwork is
 // indexed by the exact category IDs (e.g. combat shoes vs. combat sports).
@@ -92,8 +91,8 @@ export function renderTemplates({query, main, store, safe, icon, groupKeys, idsF
 
   function catalog() {
     return '<nav class="gs-sections" aria-label="Разделы каталога">'+tree.map(s=>{
-      const portrait = portraits.has(s.id);
-      const art = portrait ? '<img src="media/templates/'+s.id+'.webp" width="720" height="720" alt="">' : guideArt(s.id);
+      const portrait = portraitSections.has(s.id);
+      const art = portrait ? '<img src="media/templates/studio/'+s.id+'.webp" width="960" height="'+(s.id==='sports'?797:960)+'" alt="">' : guideArt(s.id);
       return '<section class="gs-section '+(portrait?'gs-lead gs-'+s.id:'')+'">'+
         '<h2><a href="'+safe(sectionURL(s))+'">'+art+'<span>'+safe(s.name)+'</span></a></h2>'+
         '<div>'+s.groups.slice(0,3).map(g=>link(groupURL(g),g.name)).join('')+'</div>'+

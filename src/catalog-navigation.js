@@ -92,9 +92,11 @@ export function groupDestination(group) {
   if (group.direct) return '?category='+group.direct+'&from=balls&catalog-path='+group.id+'%3A0';
   return groupHref(group);
 }
-// Both pickers use the same small crops of the template illustrations.
+// Portraits are reserved for large cards. Keep both menu layouts legible at icon size.
+export const portraitSections = new Set(['adults','kids','sports']);
 function menuThumbnail(id, size) {
-  return '<img src="media/templates/menu/'+id+'.webp" width="'+size+'" height="'+size+'" alt="">';
+  const path = portraitSections.has(id) ? 'objects/'+id : id;
+  return '<img src="media/templates/menu/'+path+'.webp" width="'+size+'" height="'+size+'" alt="">';
 }
 
 function preview(group) {
