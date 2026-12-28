@@ -71,7 +71,7 @@
 .gs-all::after {content:"";width:6px;height:6px;flex:none;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
 .gs-all:hover,.gs-section div a:hover,.gs-canvas a.tree-leaf:hover {text-decoration:underline;text-underline-offset:3px;color:var(--green)}
 .gs-sections,.gs-groups {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
-.gs-section,.gs-groups section {position:relative;isolation:isolate;grid-column:span 3;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;padding:clamp(20px,1.75vw,32px);border-radius:16px;background:linear-gradient(112deg,#f6f7f7,#eef0f1)}
+.gs-section,.gs-groups section {position:relative;isolation:isolate;grid-column:span 3;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;padding:clamp(14px,1.225vw,22.4px);border-radius:16px;background:linear-gradient(112deg,#f6f7f7,#eef0f1)}
 .gs-canvas h2 {font-size:clamp(20px,1.54vw,26px);font-weight:650;line-height:1.16;letter-spacing:-.03em}
 .gs-section h2 {max-width:76%}
 .gs-section h2 a::after,.gs-groups h2 a::after {content:"";position:absolute;inset:0}
@@ -88,7 +88,7 @@
 .gs-kids img {width:57%;right:-2%}
 .gs-sports {background:linear-gradient(110deg,#f7f3ed,#f2e7d5)}
 .gs-sports img {width:59%;right:1%;aspect-ratio:auto}
-.gs-groups section {grid-column:span 4;min-height:245px}
+.gs-groups section {grid-column:span 4;min-height:245px;padding:clamp(20px,1.75vw,32px)}
 .gs-groups .gs-art {width:36%;right:2%;bottom:6%;max-width:164px}
 .gs-groups section:not(.gs-text) .gs-all {max-width:61%}
 .gs-groups h2 {max-width:89%}
@@ -149,7 +149,7 @@
   .gs-heading .gs-all {font-size:12px}
   .gs-canvas .breadcrumb {font-size:12px}
   .gs-sections,.gs-groups {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .gs-sections .gs-section,.gs-groups section {grid-column:span 1;padding:14px;border-radius:12px;min-height:0}
+  .gs-sections .gs-section,.gs-groups section {grid-column:span 1;padding:9.8px;border-radius:12px;min-height:0}
   .gs-section>div,.gs-section .gs-all {display:none}
   .gs-section h2 {max-width:100%;font-size:16px}
   .gs-section h2 span:not(.gs-art) {position:relative}
@@ -173,6 +173,6 @@
 @media(max-width:359px){
   .gs-review .shell {gap:6px}
   .gs-section h2 {font-size:14px}
-  .gs-sections .gs-section {padding:11px}
+  .gs-sections .gs-section {padding:7.7px}
 }
 @media(prefers-reduced-motion:reduce){.gs-canvas :is(img,.gs-art) {transition:none}}
