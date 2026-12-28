@@ -182,6 +182,14 @@ export function renderCatalogPage({query, main, store, safe, icon, groupKeys, id
     }
   }
   if(ids.length) bindList(ids,products || current ? 32 : 12);
+  const sidebar = main.querySelector('.gs-types');
+  if (sidebar) {
+    // Recalculate only on size changes, including opening or closing a filter.
+    const observer = new ResizeObserver(([entry]) => {
+      sidebar.style.setProperty('--sidebar-height', entry.borderBoxSize[0].blockSize + 'px');
+    });
+    observer.observe(sidebar, {box:'border-box'});
+  }
 }
 
 function mountPreview({mode, root, sectionURL, groupURL, section, group, title, safe, icon, leafURL}) {

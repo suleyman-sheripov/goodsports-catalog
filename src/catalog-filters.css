@@ -46,7 +46,7 @@
 }
 @media(min-width:761px) and (max-width:991px) {
   .gs-assortment {display:grid;grid-template-columns:182px minmax(0,1fr)}
-  .gs-types {position:sticky;top:16px;max-height:calc(100dvh - 32px);overflow-y:auto;scrollbar-width:thin;padding-right:10px}
+  .gs-types {padding-right:10px}
   .gs-types h2 {display:block;font-size:18px}
   .gs-types .tree-leaf,.gs-types .gs-toggle {display:block;margin:0}
   .gs-types .gs-toggle {display:flex}

@@ -849,7 +849,7 @@ test('desktop groups share the template layout through menu and breadcrumb navig
   await page.reload();
   await expect(nav).toBeVisible();
   await page.evaluate(()=>window.scrollTo({top:550,behavior:'instant'}));
-  await expect.poll(async()=> (await nav.boundingBox())?.y).toBeCloseTo(16,0);
+  await expect.poll(async()=> (await nav.boundingBox())?.y).toBeCloseTo(page.viewportSize()!.height * 0.1,0);
   await page.goto('?catalog-group=adults-apparel');
   await page.setViewportSize({width:1280,height:600});
   await page.locator('.gs-toggle').click();
@@ -1004,4 +1004,38 @@ test('stock status must match the selected size on the same product', async ({pa
   await page.getByRole('button',{name:'Убрать: В наличии'}).click();
   await page.getByLabel('Под заказ',{exact:true}).check();
   await expect(product).toBeVisible();
+});
+
+test('catalog sidebar stays centered while scrolling and adapts to filter height', async ({page},testInfo)=>{
+  test.skip(testInfo.project.name==='mobile');
+  await page.setViewportSize({width:1440,height:1100});
+  await page.goto('?catalog-group=kids-0');
+  await page.evaluate(()=>document.fonts.ready);
+  const sidebar = page.locator('.gs-types');
+  const box = () => sidebar.evaluate(el=>{
+    const {top,bottom}=el.getBoundingClientRect();
+    return {top,center:(top+bottom)/2,overflow:el.scrollHeight>el.clientHeight};
+  });
+  const centered = async (height:number) => {
+    await expect.poll(async()=> (await box()).center).toBeCloseTo(height/2,0);
+    expect((await box()).top).toBeGreaterThanOrEqual(height*.1-1);
+  };
+  await expect(sidebar).toBeVisible();
+  expect((await box()).top).toBeCloseTo((await page.locator('.gs-items').boundingBox())!.y,0);
+  await page.evaluate(()=>window.scrollTo({top:540,behavior:'instant'}));
+  await centered(1100);
+  const closed = await box();
+  expect(closed.overflow).toBe(false);
+  await page.locator('.gs-facets summary').filter({hasText:'Размер'}).click();
+  await centered(1100);
+  expect((await box()).top).toBeLessThan(closed.top);
+  await page.setViewportSize({width:768,height:600});
+  await centered(600);
+  expect((await box()).overflow).toBe(true);
+  await sidebar.evaluate(el=>el.scrollTop=el.scrollHeight);
+  await expect(sidebar.locator('summary').last()).toBeInViewport();
+  await page.evaluate(()=>window.scrollTo({top:document.body.scrollHeight,behavior:'instant'}));
+  expect((await sidebar.boundingBox())!.y+(await sidebar.boundingBox())!.height).toBeLessThanOrEqual(
+    (await page.locator('.site-footer').boundingBox())!.y
+  );
 });
