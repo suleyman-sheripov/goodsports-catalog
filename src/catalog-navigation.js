@@ -405,4 +405,5 @@ export function initCatalogNavigation({ store, safe, icon, header, dialog, mobil
     renderPicker(false);
   });
   if(query.has('menu'))openPicker(null,treeSections.get(query.get('menu'))||null);
+  return () => closeBrowse();
 }

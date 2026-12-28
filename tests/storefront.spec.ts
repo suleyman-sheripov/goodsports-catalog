@@ -283,7 +283,7 @@ test('banner, category bounds and surface backgrounds',async ({page},testInfo)=>
 
 test('the header, campaigns, product rows and footer share the storefront grid', async ({ page }, testInfo) => {
   const mobile = testInfo.project.name === 'mobile';
-  const sizes = mobile ? [[320, 16], [390, 16]] : [[768, 24], [1440, 48]];
+  const sizes = mobile ? [[320, 16], [390, 16]] : [[768, 16], [1440, 16], [1920, 140]];
   await page.goto('./');
   await page.locator('.card-image').first().waitFor();
   for (const [width, margin] of sizes) {
@@ -890,4 +890,46 @@ test('desktop catalog, department and all-products links have distinct destinati
     await expect(page.locator('h1')).toHaveText('Одежда');
     await expect(page.locator('.gs-groups h2')).toHaveCount(7);
   }
+});
+
+test('desktop header choice persists across templates and shop pages without intercepting search', async ({page},testInfo) => {
+  test.skip(testInfo.project.name === 'mobile');
+  await page.goto('?templates=1');
+  await expect(page.locator('.gs-section')).toHaveCount(11);
+  const strip = page.locator('#browse-nav');
+  const input = page.locator('#site-query');
+  const logo = page.locator('.brand-home img');
+  await expect(strip).toBeVisible();
+  await input.pressSequentially('hello');
+  await expect(input).toHaveValue('hello');
+  await expect(strip).toBeVisible();
+  await input.blur();
+  await page.locator('[data-tree-section=adults]').hover();
+  await expect(page.locator('#browse-panel')).toBeVisible();
+  await page.keyboard.press('h');
+  await expect(strip).toBeHidden();
+  await expect(page.locator('#browse-panel')).toHaveAttribute('hidden', '');
+  await expect(logo).toHaveAttribute('src','media/logo.svg');
+  await page.locator('#catalog-trigger').click();
+  await expect(page.locator('#catalog-dialog')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await page.goto('?catalog-section=adults');
+  await expect(page.locator('.gs-groups h2')).toHaveCount(6);
+  await expect(strip).toBeHidden();
+  await page.reload();
+  await expect(page.locator('.gs-groups h2')).toHaveCount(6);
+  await expect(strip).toBeHidden();
+  await page.setViewportSize({width:768,height:900});
+  await expect(logo).toHaveAttribute('src','media/mobileLogo.svg');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(768);
+  await page.setViewportSize({width:1440,height:900});
+  await expect(logo).toHaveAttribute('src','media/logo.svg');
+  await page.keyboard.press('Control+h');
+  await expect(strip).toBeHidden();
+  await page.evaluate(() => document.dispatchEvent(new KeyboardEvent('keydown', {key:'р',code:'KeyH',bubbles:true})));
+  await expect(strip).toBeVisible();
+  await expect(logo).toHaveAttribute('src','media/variant-08-on-light.svg');
+  await page.goto('?templates=clean&catalog-group=adults-form');
+  await expect(page.locator('.gs-items .card').first()).toBeVisible();
+  await expect(strip).toBeVisible();
 });

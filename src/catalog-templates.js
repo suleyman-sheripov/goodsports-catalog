@@ -166,8 +166,6 @@ function mountPreview({mode, root, sectionURL, groupURL, section, group, title, 
   document.title = title + ' · Шаблоны каталога — GOODSPORTS';
   document.body.classList.add('gs-preview');
   const header = document.querySelector('#header');
-  header.querySelector('.brand-home').innerHTML = '<picture><source media="(min-width:992px)" srcset="media/logo.svg"><img src="media/mobileLogo.svg" alt="GoodSports"></picture>';
-  header.querySelector('#site-query').placeholder = matchMedia('(max-width:991px)').matches ? 'Поиск' : 'Найти товары';
   if (mode !== 'clean') {
     const pages = [[root,'Каталог'],[sectionURL(chosen),'Раздел'],[groupURL(sample),'Категория']];
     header.insertAdjacentHTML('beforebegin','<nav class="gs-review" aria-label="Шаблоны страниц"><div class="shell"><strong>Шаблоны</strong>'+

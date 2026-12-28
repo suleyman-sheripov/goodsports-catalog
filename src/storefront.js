@@ -8,6 +8,7 @@ import selections from './catalog-collections.json';
 import { groupDestination, teamLink, tree, treeSections, treeGroups, sectionHref, groupHref, leafKey, leafAudience, leafMarkup, findPath, initCatalogNavigation, catalogUrl, mapUrl, menuThumbnail } from './catalog-navigation';
 import { mountHomeBanner, mountPromoBanners, mountProductCards, mountProductPage, unmountProductCards } from './views';
 import { initMobileHeader } from './mobile-header';
+import { initHeaderVariant } from './header-variant';
 
 export function startStorefront() {
 
@@ -888,8 +889,9 @@ export function startStorefront() {
 
   iconsIn(document);
   mountBasket(store.products, details, priceFor);
-  initCatalogNavigation({ store, safe, icon, header, dialog, mobile, query });
+  const closeBrowse = initCatalogNavigation({ store, safe, icon, header, dialog, mobile, query });
   initMobileHeader(header, dialog, mobile);
+  initHeaderVariant(header, mobile, query.has('templates') && !query.has('product'), closeBrowse);
   const audience = cleanAudience(query.get('audience'));
   const category = query.get('category');
   const section = query.get('section');
