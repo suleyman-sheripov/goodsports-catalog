@@ -620,6 +620,13 @@ test('full catalog uses featured leaves, preserving all the links in the directo
     if(mobile)await page.locator('#catalog-back').click();
   }
   await page.goto('?catalog=all');
+  if (!mobile) {
+    await expect(page.locator('.gs-section')).toHaveCount(plan.length);
+    await expect(page.locator('.full-directory,.gs-review')).toHaveCount(0);
+    await page.getByRole('link',{name:'Полная карта каталога',exact:true}).click();
+    await expect(page).toHaveURL(/catalog=map/);
+    await expect(page.locator('h1')).toHaveText('Полная карта каталога');
+  }
   await expect(page.locator('.directory-groups details')).toHaveCount(70);
   await expect(page.locator('.tree-unavailable')).toHaveCount(0);
   await page.goto('?catalog-group=adults-apparel');
@@ -716,7 +723,7 @@ test('sports retain four separate groups and old bookmarks open the full section
   await expect(page.locator('h1')).toHaveText('Виды спорта');
   await expect(page.getByText('Ракеточные виды спорта',{exact:true})).toHaveCount(0);
   for (const name of ['Бадминтон','Теннис','Падел','Настольный теннис']) {
-    await expect(page.locator('.tree-landing-group h2').getByText(name,{exact:true})).toHaveCount(1);
+    await expect(page.locator('.tree-landing-group h2, .gs-groups h2').getByText(name,{exact:true})).toHaveCount(1);
   }
 });
 
@@ -851,4 +858,36 @@ test('desktop groups share the template layout through menu and breadcrumb navig
   expect(await nav.evaluate(el=>el.getBoundingClientRect().bottom)).toBeLessThanOrEqual(
     await page.locator('.site-footer').evaluate(el=>el.getBoundingClientRect().top)
   );
+});
+
+test('desktop catalog, department and all-products links have distinct destinations',async ({page},testInfo)=>{
+  test.skip(testInfo.project.name==='mobile');
+  test.setTimeout(90000);
+  await page.goto('./');
+  await expect(page.locator('#hero-action')).toHaveAttribute('href','?catalog=all');
+  await page.locator('#catalog-trigger').click();
+  await page.locator('#open-section').click();
+  await expect(page.locator('.gs-groups h2')).toHaveCount(6);
+  await expect(page.locator('.tree-landing-grid,.gs-review,.results-layout')).toHaveCount(0);
+  await page.locator('.gs-groups h2').getByText('Спортивная форма',{exact:true}).click();
+  await expect(page.locator('.gs-types')).toBeVisible();
+  await page.locator('.breadcrumb').getByText('Взрослым',{exact:true}).click();
+  await page.reload();
+  await expect(page.locator('.gs-groups h2')).toHaveCount(6);
+  await page.locator('.breadcrumb').getByText('Каталог',{exact:true}).click();
+  await expect(page.locator('.gs-section')).toHaveCount(11);
+  await expect(page.locator('.gs-sections a[href*="templates"]')).toHaveCount(0);
+  await page.locator('.gs-sections h2').getByText('Детям',{exact:true}).click();
+  await page.locator('.gs-heading .gs-all').click();
+  await expect(page.locator('h1')).toHaveText('Все товары');
+  await expect(page.locator('.breadcrumb')).toContainText('Детям');
+  await expect(page.locator('.gs-items .card').first()).toBeVisible();
+  await page.goto('?section=all');
+  await expect(page.locator('h1')).toHaveText('Все товары');
+  await expect(page.locator('.gs-types .tree-leaf')).toHaveCount(11);
+  for (const route of ['?category=category%2Fodezhda','?section=clothing','?catalog-section=clothing']){
+    await page.goto(route);
+    await expect(page.locator('h1')).toHaveText('Одежда');
+    await expect(page.locator('.gs-groups h2')).toHaveCount(7);
+  }
 });

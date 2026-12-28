@@ -46,7 +46,8 @@ export const tree = fullCatalog.map(section => ({
 }));
 export const treeSections = new Map(tree.map(section => [section.id, section]));
 export const treeGroups = new Map([...quickTree,...tree].flatMap(section => section.groups.map(group => [group.id, { section, group }])));
-export const mapUrl = '?catalog=all';
+export const catalogUrl = '?catalog=all';
+export const mapUrl = '?catalog=map';
 export const sectionHref = (section, audience = '') => '?catalog-section=' + encodeURIComponent(section.id) + (audience ? '&audience=' + encodeURIComponent(audience) : '');
 export const groupHref = (group, audience = '') => '?catalog-group=' + encodeURIComponent(group.id) + (audience ? '&audience=' + encodeURIComponent(audience) : '');
 export function leafKey(leaf, store) {
@@ -94,7 +95,7 @@ export function groupDestination(group) {
 }
 // Portraits are reserved for large cards. Keep both menu layouts legible at icon size.
 export const portraitSections = new Set(['adults','kids','sports']);
-function menuThumbnail(id, size) {
+export function menuThumbnail(id, size) {
   const path = portraitSections.has(id) ? 'objects/'+id : id;
   return '<img src="media/templates/menu/'+path+'.webp" width="'+size+'" height="'+size+'" alt="">';
 }

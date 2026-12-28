@@ -63,6 +63,15 @@
 }
 
 .gs-canvas {padding:24px 0 clamp(44px,5vw,80px)}
+/* Keep the expanded directory compact even when adjacent groups differ in length. */
+@media(min-width:761px){
+  .full-directory .directory-groups {display:block}
+  .directory-groups details {padding:14px 0;border-top:1px solid var(--line)}
+  .directory-groups summary {font-size:16px;margin:0}
+  .directory-groups details>div {display:flex;flex-wrap:wrap;align-items:baseline;gap:0 22px;margin-top:6px}
+  .directory-groups details .tree-all {margin-top:0}
+  .directory-groups details .tree-leaf {padding:4px 0}
+}
 .gs-canvas .breadcrumb {margin:0;padding:0;color:#666c69;font-size:14px}
 .gs-canvas .breadcrumb svg {height:12px;width:12px}
 .gs-heading {display:flex;justify-content:space-between;align-items:center;gap:8px;margin:16px 0 24px}

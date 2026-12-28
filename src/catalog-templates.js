@@ -1,4 +1,4 @@
-import {tree, treeSections, portraitSections, mapUrl, sectionHref, groupDestination, leafAudience, leafMarkup} from './catalog-navigation';
+import {tree, treeSections, portraitSections, catalogUrl, mapUrl, sectionHref, groupDestination, leafAudience, leafMarkup} from './catalog-navigation';
 import './catalog-templates.css';
 
 // Cached, web-sized covers from the feed. Keep product data and filtering live.
@@ -60,21 +60,22 @@ function guideArt(id) {
 export function renderCatalogPage({query, main, store, safe, icon, groupKeys, idsFor, listProducts, bindList}, entry) {
   const preview = !entry;
   const audience = entry?.audience || '';
-  const groupId = query.get('catalog-group');
-  const section = entry?.section || tree.find(s=>s.groups.some(g=>g.id === groupId)) || treeSections.get(query.get('catalog-section'));
-  const group = entry?.group || section?.groups.find(g=>g.id === groupId);
-  const title = group?.name || section?.name || 'Каталог';
+  const groupId = preview && query.get('catalog-group');
+  const section = preview ? tree.find(s=>s.groups.some(g=>g.id === groupId)) || treeSections.get(query.get('catalog-section')) : entry.section;
+  const group = preview ? section?.groups.find(g=>g.id === groupId) : entry.group;
+  const products = entry?.products;
+  const title = products ? 'Все товары' : group?.name || section?.name || 'Каталог';
   const mode = query.get('templates') === 'clean' ? 'clean' : '1';
-  const root = preview ? '?templates=' + mode : mapUrl;
+  const root = preview ? '?templates=' + mode : catalogUrl;
   const sectionURL = s => preview ? root + '&catalog-section=' + encodeURIComponent(s.id) : sectionHref(s, s === section ? audience : '');
-  const groupURL = g => g.direct || g.collection || g.sizeData ? groupDestination(g) :
+  const groupURL = g => !preview || g.direct || g.collection || g.sizeData ? groupDestination(g) :
     root + '&catalog-group=' + encodeURIComponent(g.id);
   const link = (href,label,cls='') => '<a class="'+cls+'" href="'+safe(href)+'">'+safe(label)+'</a>';
   const leaf = l => leafMarkup(section,group,l,store,safe,audience);
   if (preview) {
     mountPreview({mode, root, sectionURL, groupURL, section, group, title, safe, icon});
   } else {
-    const context = title+' · '+section.name;
+    const context = (group || products) && section ? title+' · '+section.name : title;
     document.title = context + ' — GOODSPORTS.BY';
     document.querySelector('meta[name=description]').content = context + '. Категории и ассортимент GoodSports.by';
   }
@@ -106,20 +107,23 @@ export function renderCatalogPage({query, main, store, safe, icon, groupKeys, id
   }
 
   function assortment(ids) {
-    const links = group.leaves.map(leaf);
-    const others = group.switch ? link(sectionURL(treeSections.get(group.switch)), 'Все аксессуары', 'gs-all') :
-      group.cross ? link(sectionURL(treeSections.get('balls')), 'Все мячи', 'gs-all') : '';
+    const links = group ? group.leaves.map(leaf) : section ?
+      section.groups.map(g=>link(groupURL(g),g.name,'tree-leaf')) :
+      tree.map(s=>link(sectionURL(s),s.name,'tree-leaf'));
+    const others = group?.switch ? link(sectionURL(treeSections.get(group.switch)), 'Все аксессуары', 'gs-all') :
+      group?.cross ? link(sectionURL(treeSections.get('balls')), 'Все мячи', 'gs-all') : '';
     const rest = links.slice(8);
     const toggle = rest.length ? '<div id="gs-extra-types" hidden>'+rest.join('')+'</div>'+
       '<button class="gs-toggle" type="button" aria-expanded="false" aria-controls="gs-extra-types">'+
       '<span>Ещё '+rest.length+'</span><span>Свернуть</span>'+icon('chevron-down')+'</button>' : '';
-    const nav = '<nav class="gs-types" aria-label="Подкатегории"><h2>Категории</h2>'+
+    const nav = '<nav class="gs-types" aria-label="'+(section?'Подкатегории':'Разделы каталога')+'"><h2>'+(section?'Категории':'Разделы')+'</h2>'+
       links.slice(0,8).join('')+toggle+others+'</nav>';
     return '<div class="gs-assortment">'+nav+'<div class="gs-items">'+
-      (ids.length ? listProducts(ids,section.id==='adults') : '<p class="catalog-pending">Пока нет моделей</p>')+'</div></div>';
+      (ids.length ? listProducts(ids,section?.id==='adults') : '<p class="catalog-pending">Пока нет моделей</p>')+
+      (entry?.sourceLink || '')+'</div></div>';
   }
 
-  let ids = group ? idsFor(groupKeys(group),audience || leafAudience(section),group.collection) : [];
+  let ids = products || (group ? idsFor(groupKeys(group),audience || leafAudience(section),group.collection) : []);
   if (group?.id === 'adults-apparel') {
     const featured = apparelCovers.filter(sku=>ids.includes(sku));
     for (const sku of featured) {
@@ -131,12 +135,14 @@ export function renderCatalogPage({query, main, store, safe, icon, groupKeys, id
     ids = [...new Set([...featured,...ids])];
   }
   const trail = [link('./','Главная')];
-  if(section) trail.push(link(root,'Каталог'));
-  if(group) trail.push(link(sectionURL(section),section.name));
+  if(section || products) trail.push(link(root,'Каталог'));
+  if(group || (products && section)) trail.push(link(sectionURL(section),section.name));
   trail.push('<span aria-current="page">'+safe(title)+'</span>');
+  const headingLink = products ? '' : !section ? link(mapUrl,'Полная карта каталога','gs-all') :
+    !preview && !group ? link('?section=all&from='+section.id,'Все товары раздела','gs-all') : '';
   main.innerHTML = '<div class="shell gs-canvas"><nav class="breadcrumb" aria-label="Навигационная цепочка">'+trail.join(icon('chevron-right'))+'</nav>'+
-    '<div class="gs-heading"><h1>'+safe(title)+'</h1>'+(!section ? link('?catalog=all','Полная карта каталога','gs-all') : '')+'</div>'+
-    (group ? assortment(ids) : section ? department() : catalog())+'</div>';
+    '<div class="gs-heading"><h1>'+safe(title)+'</h1>'+headingLink+'</div>'+
+    (group || products ? assortment(ids) : section ? department() : catalog())+'</div>';
   const toggle = main.querySelector('.gs-toggle');
   toggle?.addEventListener('click', event => {
     const extra = main.querySelector('#gs-extra-types');
@@ -148,7 +154,7 @@ export function renderCatalogPage({query, main, store, safe, icon, groupKeys, id
       toggle.scrollIntoView({block:'center', behavior:'instant'});
     }
   });
-  if(ids.length) bindList(ids,12);
+  if(ids.length) bindList(ids,products ? 32 : 12);
 }
 
 function mountPreview({mode, root, sectionURL, groupURL, section, group, title, safe, icon}) {
