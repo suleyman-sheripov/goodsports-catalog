@@ -1,4 +1,4 @@
-import { renderTemplates } from './catalog-templates';
+import { renderCatalogPage } from './catalog-templates';
 import { adultFit, catalogIds, isJunior, matchesFit } from './catalog-products';
 import snapshot from './store-snapshot.json';
 import { mountBasket } from './basket';
@@ -266,7 +266,7 @@ export function startStorefront() {
     if (query.has('templates') && approvedGroup) {
       categoryContext.href += '&templates=' + (query.get('templates') === 'clean' ? 'clean' : '1');
     }
-    if (query.has('fit') && approved?.section.id === 'adults') {
+    if (query.has('fit') && (approved || approvedGroup)?.section.id === 'adults') {
       categoryContext.href += '&fit=' + encodeURIComponent(query.get('fit'));
     }
     const origin = approved?.section || approvedGroup?.section || approvedSection;
@@ -663,6 +663,7 @@ export function startStorefront() {
     bindList(ids);
   }
 
+  const catalogPage = {query, main, store, safe, icon, groupKeys, idsFor, listProducts, bindList};
   function renderPlanned(section,group,audience) {
     const groups=group?[group]:section.groups;
     const ids=idsFor(groups.flatMap(groupKeys),audience||leafAudience(section));
@@ -711,22 +712,32 @@ export function startStorefront() {
       bindList(ids);
       return;
     }
-    if (!group || group.planned) {
-      if (group?.collection) return renderSelection(group.collection);
-      return renderPlanned(section,group,audience);
-    }
-    const groups = [group];
-    const keys = groups.flatMap(g => g.leaves.filter(l => l.url).map(l => leafKey(l, store))).filter(Boolean);
+    if (group?.collection) return renderSelection(group.collection);
+    if (!group || group.direct) return renderPlanned(section,group,audience);
+    // Keep numeric quick-menu bookmarks and their leaf indices intact. When a
+    // matching department exists, use its current assortment on desktop.
+    const planned = treeSections.get(section.id)?.groups.find(g => g.name === group.name);
+    const desktopGroup = group.planned ? group : planned || group;
+    const renderGroupPage = () => {
+      const list = main.querySelector('#product-list');
+      if (list) unmountProductCards(list);
+      if (!mobile.matches) return renderCatalogPage(catalogPage, {section, group:desktopGroup, audience});
+      if (group.planned) return renderPlanned(section,group,audience);
+      renderQuickGroup(section,group,audience);
+    };
+    mobile.addEventListener('change', renderGroupPage);
+    renderGroupPage();
+  }
+
+  function renderQuickGroup(section, group, audience) {
+    const keys = group.leaves.filter(l => l.url).map(l => leafKey(l,store)).filter(Boolean);
     const ids = idsFor(keys, audience || leafAudience(section));
-    const title = group?.name || audiences[audience] || section.name;
-    const crumbs = [['Каталог', '?menu=all'], [section.name, group ? sectionHref(section, audience) : '']];
-    if (group) crumbs.push([group.name, '']);
-    const linksFor = g => g.leaves.map(l => leafMarkup(section, g, l, store, safe, audience));
-    const links = group ? linksFor(group) : [];
+    const crumbs = [['Каталог', '?menu=all'], [section.name, sectionHref(section, audience)], [group.name,'']];
+    const links = group.leaves.map(l => leafMarkup(section, group, l, store, safe, audience));
     const menu = '<nav class="group-shortcuts" aria-label="Категории">' + links.slice(0,5).join('') +
         (links.length > 5 ? '<span id="extra-categories" hidden>' + links.slice(5).join('') +
           '</span><button type="button" aria-controls="extra-categories" aria-expanded="false">Ещё ' + (links.length-5) + '</button>' : '') + '</nav>';
-    page(title,crumbs,menu + listProducts(ids) +
+    page(group.name,crumbs,menu + listProducts(ids) +
       '<a class="tree-map-link" href="'+mapUrl+'">Полная карта каталога</a>');
     const extra = main.querySelector('#extra-categories');
     if (extra) {
@@ -824,7 +835,7 @@ export function startStorefront() {
   const searchText = query.get('q')?.trim();
   if (query.has('product')) renderProduct(query.get('product'));
   else if (query.has('templates')) {
-    renderTemplates({query, main, store, safe, icon, groupKeys, idsFor, listProducts, bindList});
+    renderCatalogPage(catalogPage);
   }
   else if (query.has('catalog')) showDirectory();
   else if (query.has('collection') && (currentSelection || selectionKey==='size-guides')) renderSelection(selectionKey);

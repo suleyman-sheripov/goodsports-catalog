@@ -368,14 +368,15 @@ test('desktop catalog stays centered and the section link follows its heading', 
   }
 });
 
-test('group shortcuts expand, collapse and navigate, and model fit filters survive refresh',async ({page})=>{
+test('group shortcuts expand, collapse and navigate, and model fit filters survive refresh',async ({page},testInfo)=>{
+  const mobile = testInfo.project.name==='mobile';
   await page.goto('?catalog-group=adults-0');
-  const nav = page.locator('.group-shortcuts');
-  await expect(nav.locator('a:visible')).toHaveCount(5);
-  await nav.getByRole('button',{name:'Ещё 7'}).click();
-  await expect(nav.locator('a:visible')).toHaveCount(12);
+  const nav = page.locator(mobile?'.group-shortcuts':'.gs-types');
+  await expect(nav.locator('a:visible')).toHaveCount(mobile?5:8);
+  await nav.getByRole('button',{name:mobile?'Ещё 7':'Ещё 5'}).click();
+  await expect(nav.locator('a:visible')).toHaveCount(mobile?12:13);
   await nav.getByRole('button',{name:'Свернуть'}).click();
-  await expect(nav.locator('a:visible')).toHaveCount(5);
+  await expect(nav.locator('a:visible')).toHaveCount(mobile?5:8);
   await page.goto('?catalog-group=adults-1');
   await page.getByRole('link',{name:'Лонгсливы',exact:true}).first().click();
   const products = page.locator('.product-grid .card');
@@ -428,7 +429,7 @@ test('home previews, shoe filters, logo destinations and support', async ({page}
   }
 });
 
-test('legacy knee pad links keep both paths and following bookmarks intact', async ({page}) => {
+test('legacy knee pad links keep both paths and following bookmarks intact', async ({page},testInfo) => {
   for (const [group, index] of [['accessories-2',5],['recovery-2',2]] as const) {
     await page.goto('?category=nakolenniki&catalog-path='+group+':'+index);
     await expect(page.locator('h1')).toHaveText('Бандажи и наколенники');
@@ -437,7 +438,10 @@ test('legacy knee pad links keep both paths and following bookmarks intact', asy
     await page.goto('?catalog-group='+group);
     const more = page.locator('[aria-controls=extra-categories]');
     if (await more.count()) await more.click();
-    await expect(page.locator('.group-shortcuts a').filter({hasText:'Тейпы'})).toHaveAttribute('href',new RegExp(group+'%3A'+(index+1)));
+    const target = testInfo.project.name==='desktop' && group==='accessories-2' ? 'accessories-protection%3A3' : group+'%3A'+(index+1);
+    await expect(page.locator(':is(.group-shortcuts, .gs-types) a').filter({hasText:'Тейпы'})).toHaveAttribute('href',new RegExp(target));
+    await page.goto('?category=teipy&catalog-path='+group+':'+(index+1));
+    await expect(page.locator('h1')).toHaveText('Тейпы');
   }
   await page.goto('?category=dzhinsy');
   await expect(page.locator('.empty-state')).toContainText('Нет товаров');
@@ -619,8 +623,8 @@ test('full catalog uses featured leaves, preserving all the links in the directo
   await expect(page.locator('.directory-groups details')).toHaveCount(70);
   await expect(page.locator('.tree-unavailable')).toHaveCount(0);
   await page.goto('?catalog-group=adults-apparel');
-  await expect(page.locator('.group-shortcuts a')).toHaveCount(25);
-  await expect(page.locator('.group-shortcuts a').filter({hasText:'Лонгсливы'})).toBeVisible();
+  await expect(page.locator(':is(.group-shortcuts, .gs-types) a')).toHaveCount(25);
+  await expect(page.locator(':is(.group-shortcuts, .gs-types) a').filter({hasText:'Лонгсливы'})).toBeVisible();
 });
 
 test('accessory switch, team, children and custom collections',async({page},testInfo)=>{
@@ -649,7 +653,7 @@ test('age stays scoped from a catalog group through the boots listing', async ({
   await expect(titles.first()).toBeVisible();
   expect((await titles.allTextContents()).join(' ')).not.toMatch(/детск|юниор|\bkids?\b/i);
   await page.goto('?catalog-group=kids-shoes');
-  await page.locator('.group-shortcuts a').filter({hasText:/^Бутсы$/}).click();
+  await page.locator(':is(.group-shortcuts, .gs-types) a').filter({hasText:/^Бутсы$/}).click();
   await page.reload();
   await expect(titles.first()).toContainText(/детск|kid/i);
   expect((await titles.allTextContents()).join(' ')).not.toMatch(/мужск|женск|взросл/i);
@@ -657,7 +661,7 @@ test('age stays scoped from a catalog group through the boots listing', async ({
 
 test('badminton and basketball keep their own assortment when drilling down', async ({page}) => {
   await page.goto('?catalog-group=sports-badminton');
-  const links=page.locator('.group-shortcuts a');
+  const links=page.locator(':is(.group-shortcuts, .gs-types) a');
   await expect(links).toHaveText(['Кроссовки для бадминтона','Ракетки для бадминтона','Аксессуары для бадминтона']);
   const titles=page.locator('#product-list .card-title');
   await expect(titles.first()).toBeVisible();
@@ -677,8 +681,9 @@ test('badminton and basketball keep their own assortment when drilling down', as
 
 test('adult category filters separate unisex, keep the selected tab and follow brand changes', async ({page},testInfo) => {
   await page.goto('?catalog-group=adults-shoes');
-  await expect(page.locator('.fit-filter')).toHaveCount(0);
-  await page.locator('.group-shortcuts a').filter({hasText:/^Кроссовки для тенниса$/}).click();
+  await expect(page.locator('.fit-filter')).toHaveCount(testInfo.project.name==='mobile'?0:1);
+  if (testInfo.project.name==='desktop') await page.locator('.gs-toggle').click();
+  await page.locator(':is(.group-shortcuts, .gs-types) a').filter({hasText:/^Кроссовки для тенниса$/}).click();
   const women = page.locator('[data-fit=women]');
   const men = page.locator('[data-fit=men]');
   const tags = page.locator('#product-list .card-fit');
@@ -701,7 +706,7 @@ test('adult category filters separate unisex, keep the selected tab and follow b
   await expect(page.locator('#product-list .card').first()).toBeVisible();
   await expect(page.locator('[data-fit][aria-pressed=true]:disabled')).toHaveCount(0);
   await page.goto('?catalog-group=kids-shoes');
-  await page.locator('.group-shortcuts a').filter({hasText:/^Бутсы$/}).click();
+  await page.locator(':is(.group-shortcuts, .gs-types) a').filter({hasText:/^Бутсы$/}).click();
   await expect(page.locator('.fit-filter')).toHaveCount(0);
 });
 
@@ -727,12 +732,14 @@ test('upcoming categories have local routes and preserve the group when reopened
   ]) {
     await page.goto('?catalog-group='+group);
     await expect(page.locator('h1')).toHaveText(heading);
-    const links=page.locator('.group-shortcuts a');
+    const links=page.locator(':is(.group-shortcuts, .gs-types) a');
     if (group==='accessories-seasonal') {
       const names=await links.allTextContents();
       expect(names[names.indexOf('Солнцезащитные очки')+1]).toBe('Ремни');
     }
-    const link=page.locator('.group-shortcuts').getByRole('link',{name,exact:true});
+    const extra = page.locator('#gs-extra-types a').filter({hasText:name});
+    if (await extra.count()) await page.locator('.gs-toggle').click();
+    const link=page.locator(':is(.group-shortcuts, .gs-types)').getByRole('link',{name,exact:true});
     await expect(link).toHaveAttribute('href',/^\?category=/);
     await expect(link).not.toHaveAttribute('data-store-url');
     await link.click();
@@ -803,4 +810,45 @@ test('catalog templates open only from the copyright and preserve the preview pa
   await page.locator('.site-footer a').first().click();
   await page.locator('.gs-review a').first().click();
   await expect(page.locator('h1')).toHaveText('Каталог');
+});
+
+test('desktop groups share the template layout through menu and breadcrumb navigation', async ({page},testInfo)=>{
+  test.skip(testInfo.project.name==='mobile');
+  await page.goto('?menu=adults');
+  await page.locator('#desktop-catalog-content a[href="?catalog-group=adults-form"]').first().click();
+  const nav = page.locator('.gs-types');
+  const snapshot = async () => {
+    await expect(page.locator('.gs-items .card')).toHaveCount(12);
+    return {
+      links: await nav.locator('.tree-leaf').allTextContents(),
+      products: await page.locator('.gs-items [data-save]').evaluateAll(nodes=>nodes.map(el=>el.getAttribute('data-save'))),
+      filters: await page.locator('.fit-filter button').allTextContents(),
+      count: await page.locator('#product-count').textContent()
+    };
+  };
+  const expected = await snapshot();
+  expect(expected.filters).toHaveLength(3);
+  await expect(page.locator('.gs-review')).toHaveCount(0);
+  await page.goto('?catalog-group=adults-0');
+  expect(await snapshot()).toEqual(expected);
+  await nav.getByText('Футбольная форма',{exact:true}).click();
+  await page.locator('.breadcrumb').getByText('Спортивная форма',{exact:true}).click();
+  expect(await snapshot()).toEqual(expected);
+  await page.goto('?templates=1&catalog-section=adults');
+  await page.locator('.gs-groups h2').getByText('Спортивная форма',{exact:true}).click();
+  expect(await snapshot()).toEqual(expected);
+  await page.reload();
+  await expect(nav).toBeVisible();
+  await page.evaluate(()=>window.scrollTo({top:550,behavior:'instant'}));
+  await expect.poll(async()=> (await nav.boundingBox())?.y).toBeCloseTo(16,0);
+  await page.goto('?catalog-group=adults-apparel');
+  await page.setViewportSize({width:1280,height:600});
+  await page.locator('.gs-toggle').click();
+  expect(await nav.evaluate(el=>el.scrollHeight>el.clientHeight)).toBe(true);
+  await nav.evaluate(el=>el.scrollTop=el.scrollHeight);
+  await expect(nav.getByText('Свернуть')).toBeInViewport();
+  await page.evaluate(()=>window.scrollTo({top:document.body.scrollHeight,behavior:'instant'}));
+  expect(await nav.evaluate(el=>el.getBoundingClientRect().bottom)).toBeLessThanOrEqual(
+    await page.locator('.site-footer').evaluate(el=>el.getBoundingClientRect().top)
+  );
 });

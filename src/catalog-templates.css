@@ -3,10 +3,10 @@
 .footer-legal .template-entry:hover {color:inherit;text-decoration:none}
 .template-entry::before {content:"";position:absolute;inset:-9px -5px -9px -10px}
 
-.gs-preview {--shell:1640px;--gutter:16px;--green:#066b49;--gap:clamp(16px,1.6vw,28px);color:#161616}
-@media(max-width:1439px){.gs-preview {--shell:1320px}}
-@media(max-width:1199px){.gs-preview {--shell:1140px}}
-.gs-preview .shell {width:min(calc(100% - 32px),var(--shell))}
+.gs-preview,.gs-canvas {--shell:1640px;--gutter:16px;--green:#066b49;--gap:clamp(16px,1.6vw,28px);color:#161616}
+@media(max-width:1439px){.gs-preview,.gs-canvas {--shell:1320px}}
+@media(max-width:1199px){.gs-preview,.gs-canvas {--shell:1140px}}
+.gs-preview .shell,.shell.gs-canvas {width:min(calc(100% - 32px),var(--shell))}
 .gs-preview #main {min-height:calc(100svh - 195px)}
 .gs-review {background:#f4f5f5;color:#585e5c;font-size:13px;font-weight:500}
 .gs-review .shell,.gs-review a {display:flex;align-items:center}
@@ -88,7 +88,7 @@
 .gs-kids img {width:57%;right:-2%}
 .gs-sports {background:linear-gradient(110deg,#f7f3ed,#f2e7d5)}
 .gs-sports img {width:59%;right:1%;aspect-ratio:auto}
-.gs-groups section {grid-column:span 4;min-height:245px;padding:clamp(20px,1.75vw,32px)}
+.gs-groups section {grid-column:span 4;min-height:245px}
 .gs-groups .gs-art {width:36%;right:2%;bottom:6%;max-width:164px}
 .gs-groups section:not(.gs-text) .gs-all {max-width:61%}
 .gs-groups h2 {max-width:89%}
@@ -103,6 +103,9 @@
 .gs-team:hover span {color:#c1df65}
 .gs-assortment {display:grid;grid-template-columns:clamp(204px,19vw,286px) minmax(0,1fr);gap:var(--gap);align-items:start}
 .gs-types {padding-right:16px}
+@media(min-width:992px){
+  .gs-types {position:sticky;top:16px;max-height:calc(100dvh - 32px);overflow-y:auto;scrollbar-width:thin}
+}
 .gs-types h2 {font-size:20px;margin:6px 0 12px}
 .gs-types .tree-leaf {padding:6px 0;font-size:15px}
 .gs-types .gs-toggle {cursor:pointer;display:flex;gap:6px;align-items:center;color:var(--green);font-size:15px;font-weight:600;background:none;border:0;padding:8px 0}
