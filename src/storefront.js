@@ -68,7 +68,6 @@ export async function startStorefront() {
   const dialog = document.querySelector('#catalog-dialog');
   const mobileCatalogTrigger = document.querySelector('[data-mobile-catalog]');
   const mobile = window.matchMedia('(max-width: 760px)');
-  const catalogEntry = mobile.matches ? '?section=all' : catalogUrl;
   // The home page, search and older bookmarks still use store landing slugs.
   const departmentByLanding = new Map(tabs.filter(t=>t.landing).map(t=>[t.landing,t.id]));
   departmentByLanding.set('category/ekipirovka','adults');
@@ -290,7 +289,7 @@ export async function startStorefront() {
 
   function renderProduct(sku) {
     if (!Object.hasOwn(store.products, sku)) {
-      page('Товар не найден', [['Товар', '']], '<p class="empty-state">Вернитесь в каталог, чтобы выбрать товар.</p><a class="store-link" href="'+catalogEntry+'">Каталог</a>');
+      page('Товар не найден', [['Товар', '']], '<p class="empty-state">Вернитесь в каталог, чтобы выбрать товар.</p><a class="store-link" href="'+catalogUrl+'">Каталог</a>');
       return;
     }
 
@@ -315,7 +314,7 @@ export async function startStorefront() {
       : approvedGroup ? { href:groupHref(approvedGroup.group) + (selectedSize ? '&size='+selectedSize : ''),label:approvedGroup.group.name }
       : allProducts ? {href:route({section:'all',from:approvedSection?.id,fit:query.get('fit')}),label:'Все товары'}
       : approvedSection ? {href:sectionHref(approvedSection),label:approvedSection.name}
-      : { href: category ? categoryRoute(category[0], directKey && query.get('audience'), directKey && query.get('from')) : catalogEntry, label: category ? categoryName(category[0]) : 'Каталог' };
+      : { href: category ? categoryRoute(category[0], directKey && query.get('audience'), directKey && query.get('from')) : catalogUrl, label: category ? categoryName(category[0]) : 'Каталог' };
     if (query.has('templates') && (approvedGroup || approved)) {
       categoryContext.href += '&templates=' + (query.get('templates') === 'clean' ? 'clean' : '1');
     }
@@ -443,7 +442,7 @@ export async function startStorefront() {
       '<section class="home-categories"><div class="section-head"><h2>Каталог экипировки</h2><a class="section-link" href="?section=all"><span>Все товары</span></a></div><div class="equipment-index">' +
       [0,1].map(col => '<div>' + equipment.filter((_, i) => i % 2 === col).join('') + '</div>').join('') + '</div></section></div>';
 
-    mountHomeBanner(main.querySelector('.hero'), { slides, catalogHref: catalogEntry });
+    mountHomeBanner(main.querySelector('.hero'), { slides, catalogHref: catalogUrl });
     mountPromoBanners(main.querySelector('.home-promo'), { slides: slides.slice(1), storeUrl: base });
     main.querySelectorAll('[data-home-row]').forEach((node, index) => {
       mountProductCards(node, { ...homeRows[index], favorites: favoriteStore });
@@ -617,7 +616,7 @@ export async function startStorefront() {
 
   function renderGroup(group, tab, audience) {
     const ids = tab.id === 'premium' ? premiumIds(group.items) : idsFor(group.items, audience);
-    page(group.title, [['Каталог', catalogEntry], [sectionName(tab, audience), sectionRoute(tab.id, audience)], [group.title, '']],
+    page(group.title, [['Каталог', catalogUrl], [sectionName(tab, audience), sectionRoute(tab.id, audience)], [group.title, '']],
       chips(group.items, audience, tab.id) + (ids.length ? '<h2 class="list-heading">Подборка товаров</h2>' : '') +
       listProducts(ids) + (group.landing ? externalLink(store.categories[group.landing].url, 'Ассортимент на GOODS­PORTS.BY') : ''));
     bindList(ids);
@@ -721,8 +720,8 @@ export async function startStorefront() {
         '<details open><summary>'+safe(g.name)+'</summary><div>'+g.leaves.map(l=>leafMarkup(section,g,l,store,safe)).join('')+
         '<a class="tree-all section-link" href="'+safe(groupDestination(g))+'"><span>'+safe(g.cta||'Смотреть все')+'</span></a></div></details>'
       ).join('')+'</div>'+teamLink(section)+'</section>').join('');
-    const title = mobile.matches ? 'Каталог' : 'Полная карта каталога';
-    page(title, mobile.matches ? [[title,'']] : [['Каталог',catalogUrl],[title,'']],'<nav class="directory-toc" aria-label="Перейти к разделу">'+tree.map(s=>
+    const title = 'Полная карта каталога';
+    page(title, [['Каталог',catalogUrl],[title,'']],'<nav class="directory-toc" aria-label="Перейти к разделу">'+tree.map(s=>
       '<a href="#dir-'+s.id+'">'+safe(s.name)+'</a>').join('')+'</nav><div class="full-directory">'+index+'</div>');
   }
 
@@ -880,7 +879,7 @@ export async function startStorefront() {
       safe(groupRoute(sport.id)) + '"><span class="sport-tile-text"><strong>' + safe(sport.title) +
       '</strong><span>' + safe(sport.detail) + '</span></span><img src="' + safe(sport.image) +
       '" alt="" width="270" height="270" decoding="async" loading="lazy"></a>').join('');
-    page(title, [['Каталог', catalogEntry], [title, '']], '<div class="sport-grid">' + tiles + '</div>');
+    page(title, [['Каталог', catalogUrl], [title, '']], '<div class="sport-grid">' + tiles + '</div>');
   }
 
   function renderBrands(name) {
@@ -949,7 +948,7 @@ export async function startStorefront() {
   function renderSaved() {
     const ids = [...favorites];
     page('Избранное', [['Избранное','']], ids.length ? listProducts(ids) :
-      '<div class="empty-state"><strong>Список пока пуст</strong><p>Нажмите на сердце рядом с товаром, чтобы сохранить его здесь.</p><a class="store-link" href="'+catalogEntry+'">Открыть каталог</a></div>');
+      '<div class="empty-state"><strong>Список пока пуст</strong><p>Нажмите на сердце рядом с товаром, чтобы сохранить его здесь.</p><a class="store-link" href="'+catalogUrl+'">Открыть каталог</a></div>');
     bindList(ids);
   }
 
@@ -969,7 +968,7 @@ export async function startStorefront() {
     renderCatalogPage(catalogPage);
   }
   else if (query.get('catalog') === 'map' || (query.has('catalog') && location.hash.startsWith('#dir-'))) showDirectory();
-  else if (query.has('catalog')) responsivePage(() => renderCatalogPage(catalogPage, {}), showDirectory);
+  else if (query.has('catalog')) renderCatalogPage(catalogPage, {});
   else if (query.has('collection') && (currentSelection || selectionKey==='size-guides')) renderSelection(selectionKey);
   else if (searchText) renderSearch(searchText);
   else if (query.has('saved')) renderSaved();

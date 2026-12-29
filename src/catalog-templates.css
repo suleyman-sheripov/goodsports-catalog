@@ -80,24 +80,30 @@
 .gs-heading {display:flex;justify-content:space-between;align-items:center;gap:8px;margin:16px 0 24px}
 .gs-heading h1 {font-size:clamp(32px,3.15vw,50px);font-weight:680;line-height:1.12;letter-spacing:-.04em}
 .gs-section div a:hover,.gs-canvas a.tree-leaf:hover {text-decoration:underline;text-underline-offset:3px;color:var(--green)}
-.gs-sections,.gs-groups {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
-.gs-section,.gs-groups section {position:relative;isolation:isolate;grid-column:span 3;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;padding:clamp(14px,1.225vw,22.4px);border-radius:16px;background:linear-gradient(112deg,#f6f7f7,#eef0f1)}
+.gs-sections,.gs-groups {display:grid;gap:var(--gap)}
+.gs-groups {grid-template-columns:repeat(12,minmax(0,1fr))}
+.gs-section,.gs-groups section {position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;padding:clamp(14px,1.225vw,22.4px);border-radius:16px;background:linear-gradient(112deg,#f6f7f7,#eef0f1)}
+.gs-sections {grid-template-columns:repeat(24,minmax(0,1fr))}
+.gs-section {grid-column:span 6}
 .gs-canvas h2 {font-size:clamp(20px,1.54vw,26px);font-weight:650;line-height:1.16;letter-spacing:-.03em}
-.gs-section h2 {max-width:76%}
+.gs-section h2 {max-width:100%;overflow-wrap:anywhere}
 .gs-section h2 a::after,.gs-groups h2 a::after {content:"";position:absolute;inset:0}
 .gs-art,.gs-lead img {position:absolute;right:2%;bottom:4%;width:32%;height:auto;aspect-ratio:1;display:block;background-repeat:no-repeat;mix-blend-mode:multiply;z-index:-1;transition:transform .35s ease}
 .gs-canvas h2 a:hover :is(img,.gs-art) {transform:scale(1.035)}
 .gs-section>div,.gs-groups section>div {display:grid;gap:6px;font-size:14px;line-height:1.4;margin:16px 0 24px;width:69%;color:#484f51}
 .gs-section>div a,.gs-groups .tree-leaf,.gs-section .gs-all,.gs-groups .gs-all {position:relative;width:fit-content}
 .gs-section .gs-all,.gs-groups .gs-all {margin-top:auto}
-.gs-lead {grid-column:span 4;min-height:clamp(234px,18.3vw,308px);background:linear-gradient(110deg,#f1f3f4,#dbe2e8)}
+.gs-lead {grid-column:span 7;min-height:clamp(234px,18.3vw,308px);background:linear-gradient(110deg,#f1f3f4,#dbe2e8)}
 .gs-lead h2 {font-size:clamp(24px,2.1vw,36px)}
-.gs-lead>div {width:53%;font-size:15px}
-.gs-lead img {width:56%;bottom:0;right:-1%;max-height:100%;object-fit:contain;object-position:bottom right}
+.gs-section>div {width:100%;margin:14px 0 18px;gap:7px;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+.gs-section:not(.gs-lead)>div a:nth-last-child(-n+2) {max-width:74%}
+.gs-section .gs-art {width:24%;max-width:96px;right:2%;bottom:4%}
+.gs-lead>div {width:51%;font-size:clamp(14px,1.04vw,15px)}
+.gs-lead img {width:47%;bottom:0;right:0;max-height:100%;object-fit:contain;object-position:bottom right}
 .gs-kids {background:linear-gradient(113deg,#eff3f9,#dde8fd)}
-.gs-kids img {width:57%;right:-2%}
-.gs-sports {background:linear-gradient(110deg,#f7f3ed,#f2e7d5)}
-.gs-sports img {width:59%;right:1%;aspect-ratio:auto}
+.gs-sports {grid-column:span 10;background:linear-gradient(110deg,#f7f3ed,#f2e7d5)}
+.gs-sports>div {width:66%;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(var(--group-rows),auto);column-gap:12px;align-items:start}
+.gs-sports img {width:34%;right:1%;aspect-ratio:auto}
 .gs-groups section {grid-column:span 4;min-height:245px}
 .gs-groups .gs-art {width:36%;right:2%;bottom:6%;max-width:164px}
 .gs-groups section:not(.gs-text) .gs-all {max-width:61%}
@@ -145,17 +151,13 @@
 .gs-items .product-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:1199px){
   .gs-items .product-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
-  .gs-section:not(.gs-lead) {grid-column:span 6}
-  .gs-section:not(.gs-lead) .gs-art {width:27%;max-width:150px}
+  .gs-sections {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gs-section {grid-column:span 1}
+  .gs-sports {grid-column:span 2}
+  .gs-lead img {max-width:270px}
   .gs-groups section {grid-column:span 6}
 }
 @media(max-width:991px){
-  .gs-lead {min-height:194px}
-  .gs-lead h2 {max-width:100%}
-  .gs-lead img {width:50%;right:-1%}
-  .gs-sports img {width:52%;right:0}
-  .gs-lead>div {font-size:13px;width:55%}
-  .gs-adults>div {width:49%}
   .gs-assortment {display:block}
   .gs-types {padding:0 0 20px}
   .gs-types h2 {display:none}
@@ -171,17 +173,18 @@
   .gs-heading {margin:12px 0 18px;flex-wrap:wrap}
   .gs-heading h1 {font-size:29px}
   .gs-canvas .breadcrumb {font-size:12px}
-  .gs-sections,.gs-groups {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .gs-sections .gs-section,.gs-groups section {grid-column:span 1;padding:9.8px;border-radius:12px;min-height:0}
-  .gs-section>div,.gs-section .gs-all {display:none}
-  .gs-section h2 {max-width:100%;font-size:16px}
-  .gs-section h2 span:not(.gs-art) {position:relative}
-  .gs-section h2 a {display:flex;flex-direction:column-reverse;gap:10px}
-  .gs-section:not(.gs-lead) .gs-art {position:static;width:76px;align-self:start}
-  .gs-sections .gs-lead {min-height:clamp(128px,38vw,180px)}
-  .gs-lead img {width:auto;height:calc(100% - 35px);right:0}
-  .gs-sections .gs-sports {grid-column:span 2;min-height:105px;justify-content:center}
-  .gs-sports img {height:100%;right:5%}
+  .gs-sections {gap:12px;grid-template-columns:minmax(0,1fr)}
+  .gs-section,.gs-sports {grid-column:span 1;padding:16px;border-radius:12px}
+  .gs-section>div {gap:0;margin:10px 0 12px}
+  .gs-section>div a {padding-block:5px}
+  .gs-section .gs-all {min-height:32px}
+  .gs-section h2 {font-size:21px}
+  .gs-lead h2 {font-size:24px}
+  .gs-lead>div {width:54%}
+  .gs-lead img {width:43%;max-width:235px}
+  .gs-sports>div {width:68%}
+  .gs-sports img {width:31%}
+  .gs-groups {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .gs-groups section {grid-column:span 2;padding:18px}
   .gs-groups section>div {margin:12px 0 16px}
   .gs-groups .gs-art {width:34%;max-width:114px}
@@ -195,7 +198,11 @@
 }
 @media(max-width:359px){
   .gs-review .shell {gap:6px}
-  .gs-section h2 {font-size:14px}
-  .gs-sections .gs-section {padding:7.7px}
 }
 @media(prefers-reduced-motion:reduce){.gs-canvas :is(img,.gs-art) {transition:none}}
+
+@media(max-width:540px){
+  .gs-sports>div {width:100%;column-gap:10px}
+  .gs-sports img {width:33%;max-width:130px;right:3%}
+  .gs-sports .gs-all {margin-top:42px}
+}

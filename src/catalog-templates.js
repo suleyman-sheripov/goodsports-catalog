@@ -87,10 +87,11 @@ export function renderCatalogPage({query, main, store, safe, icon, groupKeys, id
   function catalog() {
     return '<nav class="gs-sections" aria-label="Разделы каталога">'+tree.map(s=>{
       const portrait = portraitSections.has(s.id);
+      const columns = s.id === 'sports' ? ' style="--group-rows:'+Math.ceil(s.groups.length/2)+'"' : '';
       const art = portrait ? '<img src="media/templates/studio/'+s.id+'.webp" width="960" height="'+(s.id==='sports'?797:960)+'" alt="">' : guideArt(s.id);
       return '<section class="gs-section '+(portrait?'gs-lead gs-'+s.id:'')+'">'+
         '<h2><a href="'+safe(sectionURL(s))+'">'+art+'<span>'+safe(s.name)+'</span></a></h2>'+
-        '<div>'+s.groups.slice(0,3).map(g=>link(groupURL(g),g.name)).join('')+'</div>'+
+        '<div'+columns+'>'+s.groups.map(g=>link(groupURL(g),g.name)).join('')+'</div>'+
         allLink(sectionURL(s),'Весь раздел')+'</section>';
     }).join('')+'</nav>';
   }

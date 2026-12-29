@@ -659,6 +659,39 @@ test('shoe sizes from 48 and links after the quick catalog lists', async ({page}
   await expect(page.locator('.size-links a')).toHaveCount(9);
 });
 
+test('catalog tiles show all immediate groups in menu order on the storefront and in templates', async ({page},testInfo)=>{
+  const plan=JSON.parse((await import('node:fs')).readFileSync(new URL('../src/full-catalog.json',import.meta.url),'utf8'));
+  const widths=testInfo.project.name==='mobile' ? [320,390,540] : [768,1200,1440];
+  for (const route of ['?catalog=all','?templates=1']) {
+    await page.goto(route);
+    const tiles = page.locator('.gs-section');
+    await expect(tiles).toHaveCount(plan.length);
+    await expect(tiles.locator('h2')).toHaveText(plan.map((s:{name:string})=>s.name));
+    for (const [i,s] of plan.entries()) {
+      const links = tiles.nth(i).locator(':scope > div > a');
+      await expect(links).toHaveText(s.groups.map((g:{name:string})=>g.name));
+      const destinations = await links.evaluateAll(nodes => nodes.map(node => {
+        const params = new URL((node as HTMLAnchorElement).href).searchParams;
+        return params.get('catalog-group') || params.get('collection') || params.get('category');
+      }));
+      expect(destinations).toEqual(s.groups.map((g:{id:string,collection?:string,direct?:string})=>g.collection || g.direct || g.id));
+    }
+    await page.evaluate(()=>document.fonts.ready);
+    for(const width of widths) {
+      await page.setViewportSize({width,height:900});
+      expect(await tiles.evaluateAll(nodes=>nodes.every(node=>{
+        const tile=node.getBoundingClientRect();
+        return tile.right<=innerWidth && [...node.querySelectorAll(':scope > div > a')].every(link=>{
+          const rect=link.getBoundingClientRect();
+          return rect.width>0 && rect.right<=tile.right && rect.bottom<=tile.bottom && link.scrollWidth<=link.clientWidth+1;
+        });
+      }))).toBe(true);
+    }
+    await tiles.first().getByRole('link',{name:'Большие размеры',exact:true}).click();
+    await expect(page.locator('h1')).toHaveText('Большие размеры');
+  }
+});
+
 test('full catalog uses featured leaves, preserving all the links in the directory', async ({page},testInfo) => {
   test.setTimeout(100000);
   const plan=JSON.parse((await import('node:fs')).readFileSync(new URL('../src/full-catalog.json',import.meta.url),'utf8'));
@@ -696,13 +729,11 @@ test('full catalog uses featured leaves, preserving all the links in the directo
     if(mobile)await page.locator('#catalog-back').click();
   }
   await page.goto('?catalog=all');
-  if (!mobile) {
-    await expect(page.locator('.gs-section')).toHaveCount(plan.length);
-    await expect(page.locator('.full-directory,.gs-review')).toHaveCount(0);
-    await page.getByRole('link',{name:'Полная карта каталога',exact:true}).click();
-    await expect(page).toHaveURL(/catalog=map/);
-    await expect(page.locator('h1')).toHaveText('Полная карта каталога');
-  }
+  await expect(page.locator('.gs-section')).toHaveCount(plan.length);
+  await expect(page.locator('.full-directory,.gs-review')).toHaveCount(0);
+  await page.getByRole('link',{name:'Полная карта каталога',exact:true}).click();
+  await expect(page).toHaveURL(/catalog=map/);
+  await expect(page.locator('h1')).toHaveText('Полная карта каталога');
   await expect(page.locator('.directory-groups details')).toHaveCount(70);
   await expect(page.locator('.tree-unavailable')).toHaveCount(0);
   await page.goto('?catalog-group=adults-apparel');
