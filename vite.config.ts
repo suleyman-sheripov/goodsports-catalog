@@ -23,7 +23,7 @@ export default defineConfig(({ command, isPreview }) => ({
     outDir: 'docs',
     emptyOutDir: false,
     rolldownOptions: {
-      output: { codeSplitting: { groups: [{ name: 'catalog-attributes', test: /catalog-attributes\.json/ }] } },
+      output: { codeSplitting: { groups: [{ name: 'catalog-attributes', test: /(?:catalog-attributes|assortment|shoe-sizes|store-snapshot)\.json/ }] } },
     },
   },
 }));

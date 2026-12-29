@@ -1,4 +1,3 @@
-import attributes from './catalog-attributes.json';
 import snapshot from './store-snapshot.json';
 
 // Public product specifications, keyed by SKU. Each size keeps its own
@@ -12,7 +11,7 @@ const dimensions = [
   ['Материал', 'material'], ['Вес', 'weight'], ['Вид спорта', 'sport']
 ];
 const flags = {
-  stock: {s:'В наличии', o:'Под заказ', t:'В пути'},
+  stock: {s:'В наличии', o:'Под заказ', t:'В пути', r:'По заявке'},
   place: {m:'Магазин', w:'Склад', f:'Дальний склад'}
 };
 const sizes = ['4XS','3XS','2XS','XXS','XS','S','M','L','XL','XXL', ...Array.from({length:16},(_,i)=>(i+2)+'XL')];
@@ -23,14 +22,11 @@ function compareSizes(a,b) {
   return compare(a,b);
 }
 function optionsFor(product, detail) {
-  const data = attributes[product.sku];
-  const specs = {...Object.fromEntries(detail?.specs || []), ...data?.specs};
-  const rows = Object.entries(data?.sizes || {});
-  if (!rows.length) {
-    for (const size of detail?.sizes || []) {
-      const flags = size.available ? 's' : snapshot.products[product.sku]?.request.includes(size.label) ? 'o' : '';
-      if (flags) rows.push([size.label,flags]);
-    }
+  const specs = Object.fromEntries(detail?.specs || []);
+  const rows = [];
+  for (const size of detail?.sizes || []) {
+    const codes = size.codes || (size.available ? 's' : snapshot.products[product.sku]?.request.includes(size.label) ? 'o' : '');
+    if (codes) rows.push([size.label, codes]);
   }
   const variants = rows.map(([size,codes]) => {
     const row = {size:[size]};
@@ -42,6 +38,7 @@ function optionsFor(product, detail) {
   const values = {};
   for (const [name,key] of dimensions) {
     if (key === 'size' || flags[key]) values[key] = [...new Set(variants.flatMap(row=>row[key]))];
+    else if (key === 'sport') values[key] = specs[name]?.split(/,\s*/) || [];
     else values[key] = specs[name] ? [specs[name]] : [];
   }
   if (!values.color.length) {

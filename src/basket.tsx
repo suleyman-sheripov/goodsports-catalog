@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import type { Product } from './product';
 
 type Item = {sku: string; size: string; qty: number};
-type Details = Record<string,{sizes?: {label: string; available: boolean}[]}>;
+type Details = Record<string,{sizes?: {label: string; available: boolean; note?: string}[]}>;
 type Products = Record<string,Product>;
 const key = 'gs-local-basket-v1';
 const listeners = new Set<()=>void>();
@@ -57,7 +57,7 @@ function Basket({products,details,priceFor}:{products:Products;details:Details;p
     save(rows.map((item,i)=>i===index?{...item,qty:Math.min(99,item.qty+delta)}:item).filter(item=>item.qty>0));
   }
   function add(){
-    if(!product || (sizes.length&&!sizes.some(s=>s.available&&s.label===size)))return;
+    if(!product || product.unavailable || (sizes.length&&!sizes.some(s=>s.available&&s.label===size)))return;
     const index=rows.findIndex(x=>x.sku===sku&&x.size===size);
     if(index>=0)change(index,1);
     else save([...rows,{sku,size,qty:1}]);
@@ -70,9 +70,11 @@ function Basket({products,details,priceFor}:{products:Products;details:Details;p
       {product ? <>
         <div className="basket-item"><img src={product.image} alt="" /><div><strong>{product.title}</strong><p>{priceFor(product)}</p></div></div>
         {sizes.length ? <fieldset><legend>Выберите размер</legend>{sizes.map(s=>
-          <button type="button" key={s.label} disabled={!s.available} aria-pressed={s.label===size} onClick={()=>setSize(s.label)}>{s.label}</button>)}</fieldset>
+          <button type="button" key={s.label} disabled={!s.available} aria-pressed={s.label===size} onClick={()=>setSize(s.label)}>{s.label}{s.note && <small className="size-note">{s.note}</small>}</button>)}</fieldset>
           : <p className="basket-note">Размер и наличие можно уточнить на странице товара в магазине.</p>}
-        <button type="button" className="basket-cta" disabled={!!sizes.length&&!size} onClick={add}>В корзину</button>
+        {sizes.length && !sizes.some(s=>s.available)
+          ? <a className="basket-store" href={product.url}>Уточнить сроки в магазине</a>
+          : <button type="button" className="basket-cta" disabled={!!sizes.length&&!size} onClick={add}>В корзину</button>}
       </> : <>
         {!rows.length && <p>В корзине пока пусто</p>}
         {rows.map((row,i)=>{
@@ -81,9 +83,9 @@ function Basket({products,details,priceFor}:{products:Products;details:Details;p
             <img src={p.image} alt=""/><div><a href={'?product='+encodeURIComponent(row.sku)}><strong>{p.title}</strong></a>
               <p>{row.size && row.size+' · '}{priceFor(p)}</p>
               <div className="basket-qty"><button aria-label="Уменьшить количество" disabled={row.qty===1} onClick={()=>change(i,-1)}>−</button>
-              <span>{row.qty}</span><button aria-label="Увеличить количество" disabled={row.qty>=99} onClick={()=>change(i,1)}>+</button>
+              <span>{row.qty}</span><button aria-label="Увеличить количество" disabled={p.unavailable||row.qty>=99} onClick={()=>change(i,1)}>+</button>
               <button onClick={()=>change(i,-row.qty)}>Удалить</button></div>
-              <a className="basket-buy" href={p.url}>Купить на GoodSports.by</a>
+              <a className="basket-buy" href={p.url}>{p.unavailable ? 'Проверить наличие' : 'Купить на GoodSports.by'}</a>
             </div></div>
         })}
         <p className="basket-note">Подборка хранится в этом браузере. Для заказа добавьте товары в корзину магазина по ссылкам выше.</p>

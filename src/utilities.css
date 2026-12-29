@@ -1,3 +1,20 @@
 @import "tailwindcss/theme.css" layer(theme) prefix(tw);
 @import "tailwindcss/utilities.css" layer(utilities) prefix(tw) source(none);
 @source "./";
+
+.size-note {display:block; font-size:11px; line-height:1.15; margin-top:3px; font-weight:400; text-decoration:none}
+.product-sizes button:disabled:has(.size-note), #basket fieldset button:disabled:has(.size-note) {
+  color:#626964; opacity:1; text-decoration:none; background:#f4f6f5; border-color:transparent; height:auto;
+}
+.product-sizes:has(.size-note) {align-items:stretch}
+.size-table-open {border:0; background:none; padding:4px 0; color:#076946; font:inherit; font-size:14px; cursor:pointer}
+.size-table-open:hover {text-decoration:underline}
+.size-table-dialog {margin:auto; padding:0; border:none; width:min(560px,92vw); max-height:80dvh; border-radius:14px; color:inherit}
+.size-table-dialog::backdrop {background:#151a1870}
+.size-table-dialog>div {padding:clamp(14px,3vw,26px); overflow:auto}
+.size-table-heading {display:flex; align-items:center; justify-content:space-between; font-size:20px}
+.size-table-heading button {background:none; border:none; cursor:pointer; font-size:26px; width:36px; height:36px}
+.size-table-dialog table {font-size:14px; width:100%; text-align:left; border-collapse:collapse; font-variant-numeric:tabular-nums}
+.size-table-dialog caption {text-align:left; padding:16px 0 10px}
+.size-table-dialog th {background:#f4f6f5}
+.size-table-dialog :is(th,td) {padding:9px; border-bottom:1px solid #e7ebe9}

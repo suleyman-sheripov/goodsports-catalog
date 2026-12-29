@@ -1,11 +1,12 @@
 import { CartButton } from './basket';
-import { useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
+import { useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 
 export interface Product {
   sku: string;
   title: string;
   image: string;
   brand: string;
+  unavailable?: boolean;
   url: string;
 }
 
@@ -55,7 +56,7 @@ export function ProductCards({ cards, favorites }: { cards: ProductCardModel[]; 
           <img src={product.image} alt={product.title} loading="lazy" decoding="async" width={300} height={338} />
         </a>
         <FavoriteButton className="favorite" product={product} favorites={favorites} />
-        <CartButton product={product}/>
+        {!product.unavailable && <CartButton product={product}/>}
       </div>
       <div className="card-body tw:flex tw:flex-1 tw:flex-col">
         {badge && <span className="card-badge" data-label={badge}>{badge}</span>}
@@ -81,9 +82,10 @@ export interface ProductPageProps {
   variants: Variant[];
   color?: string;
   swatch?: string;
-  sizes?: { label: string; available: boolean }[];
+  sizes?: { label: string; available: boolean; note?: string }[];
   sizeGuide?: string;
-  kidsHref?: string;
+  family?: Link;
+  sizeTables?: [string, string[][]][];
   specs: [string, string][];
   description?: string;
   reviews?: string;
@@ -94,23 +96,31 @@ export interface ProductPageProps {
   children?: ReactNode;
 }
 
-function PurchaseLink({ href }: { href: string }) {
+function thumbnail(photo: string) {
+  const url = new URL(photo, location.href);
+  if (url.origin !== 'https://goodsports.by') return photo;
+  return url.origin + '/_next/image?url=' + encodeURIComponent(url.pathname) + '&w=160&q=75';
+}
+
+function PurchaseLink({ href, unavailable }: { href: string; unavailable?: boolean }) {
+  if (unavailable) return <a className="primary product-cta" href={href}>Проверить наличие</a>;
   return <a className="primary product-cta" aria-label="Купить на GOODSPORTS.BY" href={href}>Купить</a>;
 }
 
 function ProductReceipt({ href }: { href: string }) {
   return (
     <div className="product-receipt">
-      <div><strong>Самовывоз</strong><span>В магазине, доступна оплата при получении</span></div>
-      <div><strong>Доставка по Беларуси</strong><span>Стоимость и сроки для вашего адреса</span></div>
-      <div><strong>Рассрочка</strong><span>Доступность и условия оплаты</span></div>
+      <div><strong>Самовывоз</strong><span>Минск, пр-т Дзержинского, 90, 1-й этаж, пом. 411. Оплата при получении.</span></div>
+      <div><strong>Доставка по Беларуси</strong><span>В пункт выдачи — 7 BYN, бесплатно от 50 BYN. Курьеру можно оплатить при получении.</span></div>
+      <div><strong>Рассрочка</strong><span>Халва, Красная карта, Карта покупок, Черепаха, Смарт карта.</span></div>
       <a href={href}>Условия получения и оплаты</a>
     </div>
   );
 }
 
 export function ProductPage({ product, price, favorites, category, photos, variants, color, swatch, sizes, sizeGuide,
-  kidsHref, specs, description, reviews, rating, isNew, deliveryHref, warrantyHref, children }: ProductPageProps) {
+  family, sizeTables, specs, description, reviews, rating, isNew, deliveryHref, warrantyHref, children }: ProductPageProps) {
+  const guide = useRef<HTMLDialogElement>(null);
   const [activePhoto, setActivePhoto] = useState(0);
   const [size, setSize] = useState(() => {
     const selected = new URLSearchParams(location.search).get('size');
@@ -162,7 +172,7 @@ export function ProductPage({ product, price, favorites, category, photos, varia
         <div className="product-gallery tw:min-w-0">
           <div className="product-media tw:relative">
             <a className="product-photo" href={photos[activePhoto]} aria-label="Открыть фотографию товара">
-              <img id="product-photo" src={activePhoto === 0 ? product.image : photos[activePhoto]} alt={product.title} fetchPriority="high" />
+              <img id="product-photo" src={photos[activePhoto]} alt={product.title} fetchPriority="high" />
             </a>
             {isNew && <span className="product-tag">Новинка</span>}
             <FavoriteButton className="product-save" product={product} favorites={favorites} />
@@ -171,7 +181,9 @@ export function ProductPage({ product, price, favorites, category, photos, varia
           {photos.length > 1 && <div className="product-thumbs tw:flex tw:flex-wrap" aria-label="Фотографии товара">
             {photos.map((photo, index) => (
               <button key={photo} type="button" aria-label={`Фото ${index + 1}`} aria-pressed={index === activePhoto} onClick={() => setActivePhoto(index)}>
-                <img src={index === 0 ? product.image : photo} alt="" loading="lazy" />
+                <img src={thumbnail(photo)} alt="" loading="lazy" onError={e=>{
+                  if (e.currentTarget.src !== photo) e.currentTarget.src = photo;
+                }} />
               </button>
             ))}
           </div>}
@@ -192,18 +204,32 @@ export function ProductPage({ product, price, favorites, category, photos, varia
             ))}
           </div></div>}
           {sizes?.length ? <>
-            <div className="product-size-head"><strong>Размер</strong>{sizeGuide && <a href={sizeGuide}>Таблица размеров</a>}</div>
+            <div className="product-size-head"><strong>Размер</strong>
+              {sizeTables?.length ? <button className="size-table-open" type="button" onClick={()=>guide.current?.showModal()}>Таблица размеров</button>
+                : sizeGuide && <a href={sizeGuide}>Таблица размеров</a>}
+            </div>
+            {!!sizeTables?.length && <dialog ref={guide} className="size-table-dialog" aria-label="Таблица размеров" onClick={e=>{if(e.target===e.currentTarget)guide.current?.close()}}>
+              <div>
+                <div className="size-table-heading"><strong>Таблица размеров</strong>
+                  <button type="button" aria-label="Закрыть таблицу" onClick={()=>guide.current?.close()}>×</button></div>
+                {sizeTables.map(([name, [head, ...rows]], i) => <table key={i}>
+                  <caption>{name}</caption>
+                  <thead><tr>{head.map((cell,j)=><th key={j} scope="col">{cell}</th>)}</tr></thead>
+                  <tbody>{rows.map((row,j)=><tr key={j}>{row.map((cell,k)=><td key={k}>{cell}</td>)}</tr>)}</tbody>
+                </table>)}
+              </div>
+            </dialog>}
             <div className="product-sizes" aria-label="Размеры">
-              {sizes.map(({ label, available }) => (
+              {sizes.map(({ label, available, note }) => (
                 <button key={label} type="button" aria-pressed={label === size} disabled={!available} onClick={() => {
                   setSize(label);
                   setStatus(`Размер ${label} выбран для просмотра. Подтвердите его в магазине.`);
-                }}>{label}</button>
+                }}>{label}{note && <small className="size-note">{note}</small>}</button>
               ))}
             </div>
-          </> : <a className="product-size-link" href={product.url}>Проверить размеры и наличие</a>}
-          {kidsHref && <a className="kids-version" href={kidsHref}>Детский вариант</a>}
-          <div className="product-buy"><PurchaseLink href={product.url} /></div>
+          </> : !product.unavailable && <a className="product-size-link" href={product.url}>Проверить размеры и наличие</a>}
+          {family && <a className="kids-version" href={family.href}>{family.label}</a>}
+          <div className="product-buy"><PurchaseLink href={product.url} unavailable={product.unavailable} /></div>
           <div className="product-status" role="status">{status}</div>
           <ProductReceipt href={deliveryHref} />
         </div>
@@ -228,7 +254,7 @@ export function ProductPage({ product, price, favorites, category, photos, varia
           aria-labelledby={`product-tab-${id}`} hidden={detailTab !== id} tabIndex={0}>{content}</div>)}
       </div>
       {children}
-      <div className="product-bottom"><strong>{price}</strong><PurchaseLink href={product.url} /></div>
+      <div className="product-bottom"><strong>{price}</strong><PurchaseLink href={product.url} unavailable={product.unavailable} /></div>
     </div>
   );
 }

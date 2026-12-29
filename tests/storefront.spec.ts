@@ -159,15 +159,20 @@ test('unchanged top strip: every section, group and leaf matches the source with
       // Both legacy knee-pad paths now resolve through the existing bandazhi entry.
       const visible = group.leaves.filter((l: {key:string}) => l.key !== 'nakolenniki');
       await expect(leaves).toHaveCount(visible.length);
+      const actual = await leaves.evaluateAll(nodes => nodes.map(el => ({
+        name: el.firstChild?.textContent,
+        url: el.getAttribute('data-store-url'),
+        href: el.getAttribute('href'),
+        disabled: el.getAttribute('aria-disabled'),
+      })));
       for (const [j, leaf] of visible.entries()) {
-        const item = leaves.nth(j);
-        const name = await item.evaluate(e => e.firstChild?.textContent);
-        expect(name).toBe(leaf.name);
+        const item = actual[j];
+        expect(item.name).toBe(leaf.name);
         if (leaf.url) {
-          await expect(item).toHaveAttribute('data-store-url', leaf.url);
-          expect(await item.getAttribute('href')).toMatch(/^(\?category=|https:\/\/goodsports\.by\/)/);
-        } else await expect(item).toHaveAttribute('aria-disabled', 'true');
-        visited.push(name);
+          expect(item.url).toBe(leaf.url);
+          expect(item.href).toMatch(/^(\?category=|https:\/\/goodsports\.by\/)/);
+        } else expect(item.disabled).toBe('true');
+        visited.push(item.name);
       }
     }
     await page.keyboard.press('Escape');
@@ -427,7 +432,12 @@ test('home previews, shoe filters, logo destinations and support', async ({page}
     const params = new URLSearchParams(link);
     if (params.has('brand')) await expect(items.first().locator('.card-brand')).toHaveText(params.get('brand')!);
     if (params.has('sole')) await expect(page.locator('.page-description')).toContainText('Подошва ' + params.get('sole'));
-    if (params.has('section')) await expect(items).toHaveCount(params.get('section') === 'new' ? 8 : 5);
+    if (params.get('section') === 'new') {
+      const expected = await page.evaluate(() => (window as any).GS_STORE.home.new as string[]);
+      const present = await items.locator('[data-save]').evaluateAll(nodes=>nodes.map(el=>el.getAttribute('data-save')));
+      expect(present).toEqual(expect.arrayContaining([...expected,'8461ZB3243-405','8461ZB3243-600']));
+    }
+    if (params.get('section') === 'hits') await expect(items).toHaveCount(5);
   }
 });
 
@@ -677,7 +687,14 @@ test('badminton and basketball keep their own assortment when drilling down', as
   expect((await titles.allTextContents()).join(' ')).not.toMatch(/волейбол|гандбол/i);
   await links.first().click();
   await expect(page.locator('h1')).toHaveText('Кроссовки для бадминтона');
-  await expect(page.locator('.catalog-pending')).toContainText('Пока нет моделей');
+  await expect(titles).toHaveCount(20);
+  await expect(titles.first()).toContainText('Кроссовки для бадминтона Edge White');
+  await titles.first().click();
+  await expect(page.locator('h1')).toContainText('Кроссовки для бадминтона Edge White');
+  await expect(page.locator('#product-specs')).toContainText('Волейбол, Гандбол, Бадминтон');
+  await page.goto('?category=universalnye%2Fkrossovki-dlya-gandbola');
+  await expect(titles).toHaveCount(22);
+  await expect(titles.first()).toContainText('Кроссовки для гандбола Edge White');
   await page.goto('?collection=basketball');
   await expect(titles.first()).toBeVisible();
   await page.locator('.collection-links a').filter({hasText:'Тактические доски'}).click();
@@ -994,7 +1011,7 @@ test('stock status must match the selected size on the same product', async ({pa
   test.skip(testInfo.project.name==='mobile');
   await page.goto('?catalog-group=adults-form');
   await page.locator('.gs-types').getByText('Вратарская форма',{exact:true}).click();
-  const product = page.locator('#product-list [data-save="8461ZB1243-000"]');
+  const product = page.locator('#product-list [data-save="8461ZB1243-405"]');
   await expect(product).toBeVisible();
   await page.locator('.gs-facets summary').filter({hasText:'Размер'}).click();
   await page.locator('.gs-size label').filter({hasText:/^S$/}).click();
@@ -1038,4 +1055,60 @@ test('catalog sidebar stays centered while scrolling and adapts to filter height
   expect((await sidebar.boundingBox())!.y+(await sidebar.boundingBox())!.height).toBeLessThanOrEqual(
     (await page.locator('.site-footer').boundingBox())!.y
   );
+});
+
+test('keeper kit keeps store photos, size chart, variants and complementary categories', async ({page})=>{
+  await page.goto('?product=8461ZB1243-000');
+  await expect(page.locator('.product-thumbs button')).toHaveCount(14);
+  await expect(page.locator('#product-specs')).toContainText('Комплект (лонгслив, шорты)');
+  await expect(page.locator('#product-specs')).toContainText('100% полиэстер');
+  await expect(page.locator('.product-sizes button')).toHaveCount(8);
+  await expect(page.locator('.product-sizes button').nth(1)).toHaveText('S');
+  await expect(page.locator('.product-sizes button').nth(1)).toBeEnabled();
+  await expect(page.locator('.product-sizes button').first()).toBeEnabled();
+  await page.locator('.size-table-open').click();
+  await expect(page.locator('.size-table-dialog table')).toContainText('Комплекты');
+  await page.keyboard.press('Escape');
+  await page.getByRole('tab',{name:'Оплата и доставка'}).click();
+  await expect(page.locator('#product-delivery')).toContainText('бесплатно от 50 BYN');
+  await expect(page.locator('#product-delivery')).toContainText('Дзержинского');
+  await expect(page.locator('#product-delivery')).toContainText('Халва');
+  await expect(page.locator('.product-rating')).toContainText('Отзывы (2)');
+  await expect(page.locator('.product-related .category-chip')).toHaveCount(6);
+  await page.locator('.kids-version').click();
+  await expect(page).toHaveURL(/product=8461ZB3243-000/);
+  await expect(page.locator('.kids-version')).toHaveText('Взрослый вариант');
+});
+
+test('listing, basket and detail agree on keeper sizes and new arrivals',async ({page})=>{
+  await page.goto('?category=vratarskaia-forma');
+  const card = (sku:string)=>page.locator('#product-list .card').filter({has:page.locator('[data-save="'+sku+'"]')});
+  for (const sku of ['8461ZB3243-405','8461ZB3243-600']) {
+    await expect(card(sku).locator('.card-badge')).toHaveText('Новинка');
+  }
+  await card('8461ZB1243-405').locator('.card-cart').click();
+  const sizes=page.locator('#basket fieldset button');
+  await expect(sizes).toHaveCount(8);
+  await expect(sizes.nth(1)).toBeDisabled();
+  await expect(sizes.nth(1)).toContainText('Под заказ');
+  await sizes.first().click();
+  await page.locator('#basket .basket-cta').click();
+  await expect(page.locator('#basket')).toContainText('XS');
+  await page.keyboard.press('Escape');
+  await card('8461ZB3243-405').locator('.card-title').click();
+  await expect(page.locator('.product-tag')).toHaveText('Новинка');
+});
+
+test('store availability, prices and half sizes reach product pages', async ({page})=>{
+  await page.goto('?product=1041A370-107');
+  await expect(page.locator('.product-price')).toHaveText('814,65 BYN');
+  await page.goto('?product=2040662924885');
+  await expect(page.locator('.product-price')).toHaveText('Нет в наличии');
+  await expect(page.locator('.product-buy a')).toHaveText('Проверить наличие');
+  await page.goto('?product=FN5051001-933');
+  const sizes = page.locator('.product-sizes button');
+  await expect(sizes).toHaveCount(26);
+  await expect(sizes.filter({hasText:'47,5'})).toContainText('По заявке');
+  expect((await sizes.allTextContents()).slice(4,7).map(s=>s.match(/^[0-9,]+/)?.[0])).toEqual(['40','40,5','41']);
+  await expect(page.locator('#product-specs')).toContainText('Синтетическая кожа');
 });

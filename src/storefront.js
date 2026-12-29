@@ -1,3 +1,4 @@
+import { applyAssortment, catalogDetails, newProducts, applySportTitles, stockLabel } from './catalog-data';
 import { renderCatalogPage } from './catalog-templates';
 import { adultFit, catalogIds, isJunior, matchesFit } from './catalog-products';
 import snapshot from './store-snapshot.json';
@@ -11,7 +12,7 @@ import { initMobileHeader } from './mobile-header';
 import { initCatalogFilters } from './catalog-filters';
 import { initHeaderVariant } from './header-variant';
 
-export function startStorefront() {
+export async function startStorefront() {
 
   const source = window.GS_STORE;
   const tabs = window.GS_CATALOG;
@@ -23,8 +24,9 @@ export function startStorefront() {
   // The published catalog is static. Retain every category URL even when
   // its source page has stopped listing the products from the earlier import.
   const store = { ...source, products: { ...supplement.products, ...source.products, ...shoes.products }, categories: { ...supplement.categories, ...source.categories } };
+  applyAssortment(store);
   // Keep upcoming categories searchable and routable before the first product feed.
-  // Never synthesize a shop URL or replace an imported assortment.
+  // Keep the original snapshot intact when adding verified listings.
   const upcomingPaths = new Map();
   for (const section of tree) {
     for (const group of section.groups) {
@@ -48,15 +50,18 @@ export function startStorefront() {
   for (const key of snapshot.emptyCategories) {
     if (store.categories[key]) store.categories[key] = { ...store.categories[key], products: [] };
   }
-  const details = { ...window.GS_PRODUCT_DETAILS };
-  const order = ['3XS','2XS','XS','S','M','L','XL', ...Object.keys(snapshot.filterIds)];
-  for (const [sku, data] of Object.entries(snapshot.products)) {
-    const sizes = order.filter(label => data.available.includes(label) || data.request.includes(label))
-      .map(label => ({ label, available: data.available.includes(label) }));
-    details[sku] = { ...details[sku], sizes, sizeGuide: data.sizeGuide };
-  }
-  for (const [sku, data] of Object.entries(shoes.details)) {
-    details[sku] = { ...details[sku], ...data };
+  const details = catalogDetails(store.products, window.GS_PRODUCT_DETAILS);
+  // Load galleries and size charts only on a product route.
+  const productId = new URLSearchParams(location.search).get('product');
+  let content = {};
+  if (productId && Object.hasOwn(store.products, productId)) {
+    try {
+      const data = /^(K?FN)/.test(productId)
+        ? await import('./product-content-fn.json') : await import('./product-content.json');
+      content = data.default[productId] || {};
+    } catch (error) {
+      console.warn('Не удалось загрузить дополнительные сведения о товаре', error);
+    }
   }
   const { sports, collections } = window.GS_BROWSE;
   const header = document.querySelector('#header');
@@ -241,25 +246,28 @@ export function startStorefront() {
   const primaryBrands = ['KELME', 'FN', 'Puma', 'Asics', 'Adidas', 'JOGEL'];
 
   function priceFor(product) {
+    if (product.unavailable) return 'Нет в наличии';
     if (product.price === null) return '';
     const price = new Intl.NumberFormat('ru-BY', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(product.price);
     return (product.from ? 'от ' : '') + price + ' BYN';
   }
 
+  const arrivals = [...new Set([...store.home.new, ...newProducts])];
   const badges = new Map([
     ...store.home.hits.map(id => [id, 'Хит продаж']),
-    ...store.home.new.map(id => [id, 'Новинка']),
+    ...arrivals.map(id => [id, 'Новинка']),
   ]);
   function cardModel(product) {
     const params = ['templates','fit','catalog-path','catalog-group','catalog-section','size','collection','via'];
-    if (query.has('via')) params.push('category','from','audience');
+    if (query.has('via') || query.has('category')) params.push('category','from','audience');
     if (!mobile.matches && query.has('filters') && !query.has('product')) params.push('filters');
     const context = Object.fromEntries(params.filter(k=>query.has(k)).map(k=>[k,query.get(k)]));
     if (query.get('section') === 'all' && !mobile.matches) {
       context.section = 'all';
       if (treeSections.has(query.get('from'))) context.from = query.get('from');
     }
-    return { product, badge: badges.get(product.sku) || (product.order ? 'Под заказ' : undefined), href: route({ product: product.sku, ...context }), price: priceFor(product) };
+    const badge = badges.get(product.sku) || (!product.unavailable && stockLabel(product, details[product.sku]));
+    return { product, badge, href: route({ product: product.sku, ...context }), price: priceFor(product) };
   }
 
   const favoriteListeners = new Set();
@@ -286,8 +294,13 @@ export function startStorefront() {
     }
 
     const product = store.products[sku];
-    const detail = details[sku] || {};
-    const category = Object.entries(store.categories).find(([, value]) => value.products?.includes(sku));
+    const detail = { ...details[sku], ...content };
+    if (content.swatches) {
+      detail.variants = Object.keys(content.swatches).filter(id => id !== sku).map(sku => ({sku}));
+    }
+    const directKey = query.get('category');
+    const category = store.categories[directKey]?.products?.includes(sku) ? [directKey, store.categories[directKey]]
+      : Object.entries(store.categories).find(([, value]) => value.products?.includes(sku));
     const approved = findPath(query.get('catalog-path'));
     const approvedGroup = treeGroups.get(query.get('catalog-group'));
     const allProducts = query.get('section') === 'all';
@@ -305,7 +318,7 @@ export function startStorefront() {
     if (query.has('templates') && (approvedGroup || approved)) {
       categoryContext.href += '&templates=' + (query.get('templates') === 'clean' ? 'clean' : '1');
     }
-    if (query.has('filters') && (approved || approvedGroup || allProducts)) {
+    if (query.has('filters') && (approved || approvedGroup || allProducts || directKey)) {
       categoryContext.href += '&filters=' + encodeURIComponent(query.get('filters'));
     }
     if (query.has('fit') && (approved || approvedGroup)?.section.id === 'adults') {
@@ -317,8 +330,15 @@ export function startStorefront() {
     const relatedKey = viaCategory ? query.get('category') : approved ? leafKey(approved.leaf,store) : category?.[0];
     const relatedFit = contextAudience === 'adults' && ['men','women'].includes(query.get('fit')) ? query.get('fit') : contextAudience;
     const related = idsFor([relatedKey], relatedFit, selectionKey).filter(id => id !== sku).slice(0, 8);
-    const complements = category?.[0] === 'vetrovki' ? ['briuki', 'futbolki', 'shapki', 'riukzaki', 'trenirovochnye-perchatki', 'krossovki'] : [];
-    const productHref = id => store.products[id] ? route({ product: id }) : base + '/product/' + id;
+    const complements = content.complements ? Object.entries(content.complements) :
+      (category?.[0] === 'vetrovki' ? ['briuki', 'futbolki', 'shapki', 'riukzaki', 'trenirovochnye-perchatki', 'krossovki'] : [])
+        .map(key => [key, categoryName(key)]);
+    const productHref = id => {
+      if (!store.products[id]) return base + '/product/' + encodeURIComponent(id);
+      // A family link can change age group; do not carry the age filter over.
+      return directKey && store.categories[directKey]?.products?.includes(id)
+        ? route({ product: id, category: directKey }) : route({ product: id });
+    };
     document.title = product.title + ' — GOODSPORTS.BY';
     document.body.classList.add('is-product');
     const specs = detail.specs?.length ? detail.specs : [['Бренд', product.brand], ['Артикул', sku]].filter(([, value]) => value);
@@ -331,7 +351,7 @@ export function startStorefront() {
       favorites: favoriteStore,
       category: categoryContext,
       // The store gallery already starts with the full-resolution cover.
-      photos: detail.photos?.length ? [...new Set(detail.photos)] : [product.image],
+      photos: detail.photos?.length ? [...new Set(detail.photos.map(url => url.startsWith('/') ? base + url : url))] : [product.image],
       variants: (detail.variants || []).map(variant => ({
         sku: variant.sku,
         href: productHref(variant.sku),
@@ -343,15 +363,18 @@ export function startStorefront() {
       swatch: detail.swatches?.[sku],
       sizes: detail.sizes,
       sizeGuide: detail.sizeGuide,
-      kidsHref: detail.kidsVersion ? productHref(detail.kidsVersion) : undefined,
+      sizeTables: content.tables,
+      family: content.family ? { href: productHref(content.family[0]), label: content.family[1] }
+        : detail.kidsVersion ? { href: productHref(detail.kidsVersion), label: 'Детский вариант' } : undefined,
       specs: attributes,
       description: detail.description,
       reviews: detail.reviews,
       rating: detail.rating,
-      isNew: store.home.new.includes(sku),
+      isNew: arrivals.includes(sku),
       deliveryHref: base + '/info/dostavka-i-oplata',
       warrantyHref: base + '/info/garantiya',
-      complements: complements.map(key => ({ href: categoryRoute(key,contextAudience), label: categoryName(key) })),
+      complements: complements.map(([key,label]) => ({label, href: store.categories[key]?.products?.length
+        ? categoryRoute(key,contextAudience) : base + '/' + key })),
       related: related.map(id => cardModel(store.products[id])),
     });
   }
@@ -896,7 +919,7 @@ export function startStorefront() {
     const title = selected ? sectionName(selected, audience) : id === 'new' ? 'Новинки' : id === 'hits' ? 'Хиты продаж' : 'Каталог';
     const keys = selected?.groups.flatMap(group => group.items) || [];
     const ids = id === 'premium' ? premiumIds(keys) : selected ? idsFor(keys, audience) :
-      collection ? store.home[id] : [...new Set([...store.home.new, ...store.home.hits, ...Object.keys(store.products)])];
+      collection ? (id === 'new' ? arrivals : store.home[id]) : [...new Set([...store.home.new, ...store.home.hits, ...Object.keys(store.products)])];
     const menu = selected ? '<div class="list-groups">' +
       selected.groups.map(group => groupHTML(group, audience, selected.id, true)).join('') + '</div>' :
       collection ? '' : '<nav class="department-index" aria-label="Разделы каталога">' + tree.map(tab => '<a href="' +
@@ -934,6 +957,7 @@ export function startStorefront() {
   }
 
   iconsIn(document);
+  applySportTitles(store.products, query.get('category'), query.get('catalog-group') || query.get('collection'));
   mountBasket(store.products, details, priceFor);
   const closeBrowse = initCatalogNavigation({ store, safe, icon, header, dialog, mobile, query });
   initMobileHeader(header, dialog, mobile);

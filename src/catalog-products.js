@@ -59,15 +59,10 @@ const basketballRules = {
   'nasosy': /насос|pump/i,
 };
 const otherSport = /футбол|волейбол|хокке|теннис|бадминтон|капитанск|football|volleyball|hockey|tennis|soccer/i;
-const indoorShoes = {
-  'universalnye/krossovki-dlya-badmintona': /бадминтон|badminton/i,
-  'universalnye/krossovki-dlya-gandbola': /гандбол|handball/i,
-};
-
 export function catalogIds(store, keys, audience, collection) {
   const result = new Set();
   for (const key of new Set(keys)) {
-    const rule = indoorShoes[key] || (collection === 'basketball' && basketballRules[key]);
+    const rule = collection === 'basketball' && basketballRules[key];
     for (const sku of store.categories[key]?.products || []) {
       const product = store.products[sku];
       if (!product || !matchesAudience(product, key, audience)) continue;
