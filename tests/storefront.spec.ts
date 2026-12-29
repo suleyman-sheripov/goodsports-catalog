@@ -450,14 +450,16 @@ test('group shortcuts expand, collapse and navigate, and model fit filters survi
   await page.getByRole('link',{name:'Лонгсливы',exact:true}).first().click();
   const products = page.locator('.product-grid .card');
   await expect(products).toHaveCount(16);
-  await expect(page.locator('[data-fit] span')).toHaveText(['Все','Мужское','Женское и унисекс']);
-  await expect(page.locator('[data-fit] svg')).toHaveCount(3);
+  await expect(page.locator('[data-fit] span')).toHaveText(['Все','Мужское','Женское','Унисекс']);
+  await expect(page.locator('[data-fit] svg')).toHaveCount(4);
   await expect(page.locator('[data-fit=men]')).toBeDisabled();
   await page.locator('[data-fit=women]').click();
   await page.reload();
   await expect(page.locator('[data-fit=women]')).toHaveAttribute('aria-pressed','true');
-  await expect(products).toHaveCount(16);
+  await expect(products).toHaveCount(5);
   await expect(products.getByText('Женский',{exact:true})).toHaveCount(5);
+  await page.locator('[data-fit=unisex]').click();
+  await expect(products).toHaveCount(11);
   await expect(products.getByText('Унисекс',{exact:true})).toHaveCount(11);
   await page.locator('[data-fit=""]').click();
   await expect(products).toHaveCount(16);
@@ -767,29 +769,53 @@ test('badminton and basketball keep their own assortment when drilling down', as
   await expect(titles.first()).toBeVisible();
 });
 
+test('four fit tabs fit narrow screens and keep unisex in direct links',async ({page},testInfo)=>{
+  const widths = testInfo.project.name === 'mobile' ? [320,390,412,580] : [761,768,920,1440];
+  for (const width of widths) {
+    await page.setViewportSize({width,height:860});
+    await page.goto('?catalog-group=adults-form&fit=unisex');
+    await expect(page.locator('[data-fit=unisex]')).toHaveAttribute('aria-pressed','true');
+    await page.evaluate(()=>document.fonts.ready);
+    const tabs = page.locator('.fit-filter button');
+    await expect(tabs).toHaveCount(4);
+    expect(await tabs.evaluateAll(items=>items.every((item,i)=>{
+      const rect = item.getBoundingClientRect();
+      return rect.left >= 0 && rect.right <= innerWidth && item.scrollWidth <= item.clientWidth + 1 &&
+        (!i || items[i-1].getBoundingClientRect().right <= rect.left);
+    }))).toBe(true);
+    await page.locator('[data-fit=""]').click();
+    await expect(page).not.toHaveURL(/fit=/);
+  }
+});
+
 test('adult category filters separate unisex, keep the selected tab and follow brand changes', async ({page},testInfo) => {
   await page.goto('?catalog-group=adults-shoes');
-  await expect(page.locator('.fit-filter')).toHaveCount(testInfo.project.name==='mobile'?0:1);
+  await expect(page.locator('.fit-filter')).toHaveCount(1);
   if (testInfo.project.name==='desktop') await page.locator('.gs-toggle').click();
   await page.locator(':is(.group-shortcuts, .gs-types) a').filter({hasText:/^Кроссовки для тенниса$/}).click();
   const women = page.locator('[data-fit=women]');
   const men = page.locator('[data-fit=men]');
   const tags = page.locator('#product-list .card-fit');
+  const unisex = page.locator('[data-fit=unisex]');
+  await expect(page.locator('[data-fit=""]')).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('[data-fit] small')).toHaveText(['16','10','5','1']);
   await men.click();
   await expect(tags).toHaveCount(10);
   expect(await tags.allTextContents()).toEqual(Array(10).fill('Мужской'));
   const skus = () => page.locator('#product-list [data-save]').evaluateAll(nodes=>nodes.map(el=>el.getAttribute('data-save')));
   const maleSkus = await skus();
   await women.click();
-  await expect(tags).toHaveCount(6);
-  expect((await skus()).some(id=>maleSkus.includes(id))).toBeFalsy();
-  await expect(tags.last()).toHaveText('Унисекс');
+  await expect(tags).toHaveText(Array(5).fill('Женский'));
+  const femaleSkus = await skus();
+  await unisex.click();
+  await expect(tags).toHaveText(['Унисекс']);
+  expect(new Set([...maleSkus,...femaleSkus,...await skus()]).size).toBe(16);
   await page.locator('#product-list .card').filter({hasText:'Унисекс'}).locator('.card-title').click();
   await expect(page.locator('dl dd').filter({hasText:/^Унисекс$/}).first()).toBeVisible();
-  await expect(page.locator('.product-back')).toHaveAttribute('href',/fit=women/);
+  await expect(page.locator('.product-back')).toHaveAttribute('href',/fit=unisex/);
   if (testInfo.project.name === 'mobile') await page.locator('.product-back').click();
   else await page.locator('.product-trail .breadcrumb').getByRole('link',{name:'Кроссовки для тенниса'}).click();
-  await expect(women).toHaveAttribute('aria-pressed','true');
+  await expect(unisex).toHaveAttribute('aria-pressed','true');
   await page.locator('#brand-filter').selectOption({index:1});
   await expect(page.locator('#product-list .card').first()).toBeVisible();
   await expect(page.locator('[data-fit][aria-pressed=true]:disabled')).toHaveCount(0);
@@ -915,7 +941,7 @@ test('desktop groups share the template layout through menu and breadcrumb navig
     };
   };
   const expected = await snapshot();
-  expect(expected.filters).toHaveLength(3);
+  expect(expected.filters).toHaveLength(4);
   await expect(page.locator('.gs-review')).toHaveCount(0);
   await page.goto('?catalog-group=adults-0');
   expect(await snapshot()).toEqual(expected);

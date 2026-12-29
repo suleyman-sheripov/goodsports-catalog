@@ -1334,7 +1334,7 @@ body:has(dialog[open]){overflow:hidden}
   margin:12px 0 0; border-bottom:1px solid #1d302729;
 }
 .fit-filter button {
-  position:relative; display:inline-flex; justify-content:center; align-items:center;
+  position:relative; display:inline-flex; justify-content:center; align-items:center; white-space:nowrap;
   gap:8px; padding:0 2px; min-height:50px; border:0; background:none;
   font:inherit; font-size:16px; font-weight:550; color:#515c59; line-height:1.2;
 }
@@ -1348,7 +1348,6 @@ body:has(dialog[open]){overflow:hidden}
 .fit-filter button[aria-pressed=true] {color:var(--ink)}
 .fit-filter button[aria-pressed=true]::after {transform:scaleX(1)}
 .fit-filter button:disabled,.fit-filter button:disabled small {color:#707b77; cursor:default}
-.fit-filter button:disabled small {display:inline}
 .card-fit {font-size:13px; line-height:1.35; color:var(--muted)}
 .fit-filter button:focus-visible {outline:2px solid var(--link); outline-offset:2px; border-radius:4px}
 .fit-filter + .results-layout {margin-top:16px}
@@ -1357,15 +1356,19 @@ body:has(dialog[open]){overflow:hidden}
   .fit-filter button::after {transition:transform .18s ease-out}
   .fit-filter button,.fit-filter svg {transition:color .16s ease}
 }
-@media(max-width:540px) {
-  .fit-filter {gap:6px; justify-content:space-between; margin-top:6px}
-  .fit-filter button {min-height:46px; gap:5px; padding:0; font-size:clamp(12px,3.8vw,15px)}
+@media(max-width:900px) {
+  .fit-filter {gap:12px; justify-content:space-between}
+  .fit-filter button {min-height:46px; gap:5px; padding:0; font-size:14px}
   .fit-filter svg {width:17px; height:17px}
+}
+@media(max-width:580px) {
+  .fit-filter {gap:6px; margin-top:6px}
   .fit-filter small {display:none}
 }
-@media(max-width:349px) {
-  .fit-filter button {gap:3px}
-  .fit-filter svg {width:16px; height:16px}
+@media(max-width:410px) {
+  .fit-filter {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0}
+  .fit-filter button {flex-direction:column; gap:4px; min-height:56px; font-size:clamp(12px,3.55vw,14px)}
+  .fit-filter svg {width:18px; height:18px}
 }
 @media(min-width:1000px){
   .group-shortcuts ~ .results-layout, .fit-filter + .results-layout { display:block }

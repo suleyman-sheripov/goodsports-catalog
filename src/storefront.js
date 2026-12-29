@@ -139,6 +139,7 @@ export async function startStorefront() {
   const iconStrokes = {
     male:'M15 14a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0Zm-1.6-3.9L20 3.5m-6 0h6v6',
     female:'M17.5 8.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0ZM12 14v7m-3.5-3.5h7',
+    unisex:'M15 10a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM13.6 6.4 18 2m-5 0h5v5M10 15v7m-3-3h6',
     grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
     pay:'M2 5h20v14H2zm0 5h20m-16 5h4',
     menu:'M3 6h18M3 12h18M3 18h18', close:'m6 6 12 12M18 6 6 18',
@@ -314,21 +315,22 @@ export async function startStorefront() {
       : approvedGroup ? { href:groupHref(approvedGroup.group) + (selectedSize ? '&size='+selectedSize : ''),label:approvedGroup.group.name }
       : allProducts ? {href:route({section:'all',from:approvedSection?.id,fit:query.get('fit')}),label:'Все товары'}
       : approvedSection ? {href:sectionHref(approvedSection),label:approvedSection.name}
-      : { href: category ? categoryRoute(category[0]) : catalogEntry, label: category ? categoryName(category[0]) : 'Каталог' };
+      : { href: category ? categoryRoute(category[0], directKey && query.get('audience'), directKey && query.get('from')) : catalogEntry, label: category ? categoryName(category[0]) : 'Каталог' };
     if (query.has('templates') && (approvedGroup || approved)) {
       categoryContext.href += '&templates=' + (query.get('templates') === 'clean' ? 'clean' : '1');
     }
     if (query.has('filters') && (approved || approvedGroup || allProducts || directKey)) {
       categoryContext.href += '&filters=' + encodeURIComponent(query.get('filters'));
     }
-    if (query.has('fit') && (approved || approvedGroup)?.section.id === 'adults') {
+    if (query.has('fit') && !allProducts && ((approved || approvedGroup)?.section.id === 'adults' ||
+        (directKey && (query.get('audience') === 'adults' || query.get('from') === 'adults')))) {
       categoryContext.href += '&fit=' + encodeURIComponent(query.get('fit'));
     }
     const origin = approved?.section || approvedGroup?.section || approvedSection;
     const contextAudience = cleanAudience(query.get('audience')) || (origin && leafAudience(origin)) ||
       (selectionKey?.startsWith('kids-') ? 'kids' : selectionKey === 'team' ? 'adults' : '');
     const relatedKey = viaCategory ? query.get('category') : approved ? leafKey(approved.leaf,store) : category?.[0];
-    const relatedFit = contextAudience === 'adults' && ['men','women'].includes(query.get('fit')) ? query.get('fit') : contextAudience;
+    const relatedFit = contextAudience === 'adults' && Object.hasOwn(fitLabels,query.get('fit')) ? query.get('fit') : contextAudience;
     const related = idsFor([relatedKey], relatedFit, selectionKey).filter(id => id !== sku).slice(0, 8);
     const complements = content.complements ? Object.entries(content.complements) :
       (category?.[0] === 'vetrovki' ? ['briuki', 'futbolki', 'shapki', 'riukzaki', 'trenirovochnye-perchatki', 'krossovki'] : [])
@@ -472,17 +474,17 @@ export async function startStorefront() {
 
   const fitLabels = {men:'Мужской', women:'Женский', unisex:'Унисекс'};
   function fitFilter(ids, sameRow) {
-    const labels = new Set(ids.map(id => adultFit(store.products[id])).filter(Boolean));
+    const labels = new Set(ids.map(id => adultFit(store.products[id])));
     if (labels.size < 2) {
       // Preserve the row when all models have the same audience. No empty tabs.
       const only = [...labels][0];
-      if (sameRow && !mobile.matches && only && ids.every(id=>adultFit(store.products[id]) === only)) {
+      if (sameRow && !mobile.matches && only) {
         const description = {unisex:'Все модели — унисекс', men:'Только мужские модели', women:'Только женские модели'};
         return '<div class="gs-single-fit">'+icon('grid')+description[only]+'</div>';
       }
       return '';
     }
-    const options = [['','Все','grid'],['men','Мужское','male'],['women','Женское и унисекс','female']];
+    const options = [['','Все','grid'],['men','Мужское','male'],['women','Женское','female'],['unisex','Унисекс','unisex']];
     return '<div class="fit-filter" role="group" aria-label="Для кого">' +
       options.map(([key,label,glyph]) =>
         '<button type="button" aria-controls="product-list" data-fit="' + key + '">' +
@@ -509,7 +511,6 @@ export async function startStorefront() {
     const more = document.querySelector('#more-products');
     const choices = [...main.querySelectorAll('[data-fit]')];
     let fit = choices.length ? query.get('fit') || '' : '';
-    if (fit === 'unisex') fit = 'women';
     function saveFit() {
       if (fit) query.set('fit',fit);
       else query.delete('fit');
@@ -545,15 +546,11 @@ export async function startStorefront() {
         choices.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.fit === fit)));
       }
       const items = fit ? pool.filter(p => matchesFit(p,fit)) : pool;
-      if (fit === 'women' && !order.value) {
-        items.sort((a,b) => Number(adultFit(a)==='unisex') - Number(adultFit(b)==='unisex'));
-      }
       const catalogLink = main.querySelector('.assortment-link a');
       if (catalogLink) {
         const category = store.categories[query.get('category')];
         catalogLink.dataset.original ||= catalogLink.href;
-        // A women-only store page would drop the unisex models in this view.
-        catalogLink.href = (fit === 'men' && category.variants?.men) || catalogLink.dataset.original;
+        catalogLink.href = category?.variants?.[fit] || catalogLink.dataset.original;
       }
       if (order.value) items.sort((a,b) => {
         if (a.price === null) return b.price === null ? 0 : 1;
@@ -814,7 +811,7 @@ export async function startStorefront() {
     if(section.id==='inventory' && (!group || group.cross)) extras.push('<a class="tree-all section-link" href="?catalog-section=balls"><span>Все мячи</span></a>');
     if(extras.length) content='<div class="catalog-extras">'+extras.join('')+'</div>'+content;
     page(group?.name||section.name,crumbs,content+
-      (ids.length?'<h2 class="list-heading">Подборка товаров</h2>'+listProducts(ids):''));
+      (ids.length?'<h2 class="list-heading">Подборка товаров</h2>'+listProducts(ids, group && section.id === 'adults' && !audience):''));
     bindList(ids);
   }
 
@@ -836,7 +833,7 @@ export async function startStorefront() {
           safe(categoryName(key)) + '</a>').join('') +
         '</div><p>Для некоторых моделей магазин принимает заявки. Наличие уточняйте в карточке товара.</p></details>' : '';
       page(group.name, [['Каталог',mobile.matches?'?menu='+section.id:catalogUrl],[section.name,sectionHref(section,audience)],[group.name,'']],
-        filters + sourceLinks + listProducts(ids));
+        filters + sourceLinks + listProducts(ids, section.id === 'adults' && !audience));
       bindList(ids);
       return;
     }
@@ -861,7 +858,7 @@ export async function startStorefront() {
     const menu = '<nav class="group-shortcuts" aria-label="Категории">' + links.slice(0,5).join('') +
         (links.length > 5 ? '<span id="extra-categories" hidden>' + links.slice(5).join('') +
           '</span><button type="button" aria-controls="extra-categories" aria-expanded="false">Ещё ' + (links.length-5) + '</button>' : '') + '</nav>';
-    page(group.name,crumbs,menu + listProducts(ids) +
+    page(group.name,crumbs,menu + listProducts(ids, section.id === 'adults' && !audience) +
       '<a class="tree-map-link" href="'+mapUrl+'">Полная карта каталога</a>');
     const extra = main.querySelector('#extra-categories');
     if (extra) {

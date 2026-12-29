@@ -31,8 +31,7 @@ export function adultFit(product) {
 }
 
 export function matchesFit(product, fit) {
-  const label = adultFit(product);
-  return label === fit || (fit === 'women' && label === 'unisex');
+  return adultFit(product) === fit;
 }
 
 function matchesAudience(product, key, audience) {
