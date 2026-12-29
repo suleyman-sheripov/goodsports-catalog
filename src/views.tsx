@@ -45,7 +45,7 @@ export function mountProductPage(node: Element, { complements, related, ...props
       ))}</div>
     </section>}
     {related.length > 0 && <div className="product-related"><section>
-      <div className="section-head"><h2>Похожие товары</h2><a href={props.category.href}>Смотреть все</a></div>
+      <div className="section-head"><h2>Похожие товары</h2><a className="section-link" href={props.category.href}><span>Смотреть все</span></a></div>
       <div className="product-row"><ProductCards cards={related} favorites={props.favorites} /></div>
     </section></div>}
   </ProductPage>);

@@ -79,9 +79,7 @@
 .gs-canvas .breadcrumb svg {height:12px;width:12px}
 .gs-heading {display:flex;justify-content:space-between;align-items:center;gap:8px;margin:16px 0 24px}
 .gs-heading h1 {font-size:clamp(32px,3.15vw,50px);font-weight:680;line-height:1.12;letter-spacing:-.04em}
-.gs-all {color:var(--green);display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:610;line-height:1.35}
-.gs-all::after {content:"";width:6px;height:6px;flex:none;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
-.gs-all:hover,.gs-section div a:hover,.gs-canvas a.tree-leaf:hover {text-decoration:underline;text-underline-offset:3px;color:var(--green)}
+.gs-section div a:hover,.gs-canvas a.tree-leaf:hover {text-decoration:underline;text-underline-offset:3px;color:var(--green)}
 .gs-sections,.gs-groups {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
 .gs-section,.gs-groups section {position:relative;isolation:isolate;grid-column:span 3;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;padding:clamp(14px,1.225vw,22.4px);border-radius:16px;background:linear-gradient(112deg,#f6f7f7,#eef0f1)}
 .gs-canvas h2 {font-size:clamp(20px,1.54vw,26px);font-weight:650;line-height:1.16;letter-spacing:-.03em}
@@ -158,7 +156,6 @@
   .gs-sports img {width:52%;right:0}
   .gs-lead>div {font-size:13px;width:55%}
   .gs-adults>div {width:49%}
-  .gs-lead .gs-all {font-size:12px}
   .gs-assortment {display:block}
   .gs-types {padding:0 0 20px}
   .gs-types h2 {display:none}
@@ -173,7 +170,6 @@
   .gs-canvas {padding:16px 0 36px}
   .gs-heading {margin:12px 0 18px;flex-wrap:wrap}
   .gs-heading h1 {font-size:29px}
-  .gs-heading .gs-all {font-size:12px}
   .gs-canvas .breadcrumb {font-size:12px}
   .gs-sections,.gs-groups {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .gs-sections .gs-section,.gs-groups section {grid-column:span 1;padding:9.8px;border-radius:12px;min-height:0}

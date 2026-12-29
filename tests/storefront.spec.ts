@@ -68,7 +68,7 @@ test('opens the catalog from the header and sorts a category', async ({ page }, 
     await expect(category).toHaveAttribute('aria-expanded', 'true');
     await expect(page.locator('.browse-items svg')).toHaveCount(0);
     await expect(panel.locator('.browse-heading .tree-all')).toHaveCount(1);
-    await expect(panel.locator('.browse-heading .tree-all')).toContainText('Смотреть все');
+    await expect(panel.locator('.browse-heading .tree-all')).toHaveText('Весь раздел');
     await panel.locator('.browse-links a').first().hover();
     await expect(scrim).toBeVisible();
     await scrim.click({ position: { x: 4, y: page.viewportSize()!.height - 12 } });
@@ -152,8 +152,12 @@ test('unchanged top strip: every section, group and leaf matches the source with
   for (const section of tree) {
     await page.locator('[data-tree-section="'+section.id+'"]').hover();
     await expect(page.locator('#browse-panel .browse-heading h2')).toHaveText(section.name);
+    const all = page.locator('#browse-panel .browse-heading .section-link');
+    await expect(all).toHaveText('Весь раздел');
+    await expect(all).toHaveAttribute('href','?catalog-section='+section.id);
     for (const [index, group] of section.groups.entries()) {
       const groupEl = page.locator('#browse-panel .tree-group').nth(index);
+      await expect(groupEl.locator('.section-link:last-child')).toHaveText('Смотреть все');
       await expect(groupEl.locator('.tree-all')).toHaveAttribute('href','?catalog-group='+group.id);
       const leaves = groupEl.locator('.tree-leaf');
       // Both legacy knee-pad paths now resolve through the existing bandazhi entry.
@@ -366,6 +370,41 @@ test('Inter and the section link stay aligned on hover in the desktop catalog', 
   expect(await link.boundingBox()).toEqual(box);
   await link.click();
   await expect(page.locator('#main h1')).toHaveText('Мячи');
+});
+
+test('section links share typography, chevron and underline across catalogs', async ({page},testInfo) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('./');
+  const sample = page.locator('.home-sections .section-head a').first();
+  const style = (node: Element) => {
+    const css = getComputedStyle(node);
+    return [css.color, css.fontSize, css.fontWeight, getComputedStyle(node,'::after').maskImage];
+  };
+  const expected = await sample.evaluate(style);
+  expect(expected.slice(0,3)).toEqual(['rgb(96, 96, 96)','13px','500']);
+  expect(expected[3]).not.toBe('none');
+  if (testInfo.project.name === 'mobile') {
+    await page.locator('[data-mobile-catalog]').tap();
+    await page.locator('[data-select-section=kids]').tap();
+    const link = page.locator('#catalog-content .tree-section-intro .tree-all');
+    await expect(link).toHaveText('Весь раздел');
+    expect(await link.evaluate(style)).toEqual(expected);
+    await link.tap();
+  } else {
+    await page.locator('[data-tree-section=kids]').hover();
+    const link = page.locator('.browse-heading .tree-all');
+    await expect(link).toBeVisible();
+    expect(await link.evaluate(style)).toEqual(expected);
+    expect(await page.locator('#browse-panel .tree-group .tree-all').first().evaluate(style)).toEqual(expected);
+    const box = await link.boundingBox();
+    await link.hover();
+    await expect(link).toHaveCSS('color','rgb(25, 27, 29)');
+    expect(await link.locator('span').evaluate(s => new DOMMatrix(getComputedStyle(s,'::after').transform).a)).toBe(1);
+    expect(await link.boundingBox()).toEqual(box);
+    await link.click();
+    expect(await page.locator('.gs-groups .gs-all').first().evaluate(style)).toEqual(expected);
+  }
+  await expect(page.locator('#main h1')).toHaveText('Детям');
 });
 
 test('desktop catalog stays centered and the section link follows its heading', async ({page},testInfo) => {

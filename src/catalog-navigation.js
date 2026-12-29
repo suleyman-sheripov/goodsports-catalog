@@ -124,8 +124,9 @@ export function initCatalogNavigation({ store, safe, icon, header, dialog, mobil
   const positions = new Map();
   let restoreIndex = '', previousCurrent = null;
   const current = findPath(query.get('catalog-path'))?.section.id || treeGroups.get(query.get('catalog-group'))?.section.id || query.get('catalog-section') || query.get('from') || query.get('section');
-  const all = (obj, href) => '<a class="tree-all" href="' + safe(href) + '">Смотреть все <span class="tree-sr">— ' + safe(obj.name) + '</span></a>';
-  const groupLinks = (s, g) => '<section class="tree-group"><h3><a href="' + safe(groupHref(g)) + '">' + safe(g.name) + '</a></h3><div class="browse-links">' + g.leaves.map(l => leafMarkup(s,g,l,store,safe)).join('') + '</div>' + all(g,groupHref(g)) + '</section>';
+  const all = (obj, href, label) => '<a class="tree-all section-link" href="' + safe(href) + '" aria-label="' +
+    safe(label + ': ' + obj.name) + '"><span>' + safe(label) + '</span></a>';
+  const groupLinks = (s, g) => '<section class="tree-group"><h3><a href="' + safe(groupHref(g)) + '">' + safe(g.name) + '</a></h3><div class="browse-links">' + g.leaves.map(l => leafMarkup(s,g,l,store,safe)).join('') + '</div>' + all(g,groupHref(g),'Смотреть все') + '</section>';
   function syncBrowse() {
     strip.querySelectorAll('button').forEach(b => {
       const selected = b.dataset.treeSection === active?.id;
@@ -144,7 +145,7 @@ export function initCatalogNavigation({ store, safe, icon, header, dialog, mobil
     clearTimeout(hoverTimer); clearTimeout(closeTimer);
     if (!s || dialog.open || mobile.matches || active === s) return;
     active = s;
-    panel.innerHTML = '<div class="browse-panel-inner"><div class="browse-heading"><h2>' + safe(s.name) + '</h2>' + all(s,sectionHref(s)) + '<button type="button" class="icon-button" data-browse-close aria-label="Закрыть раздел">' + icon('close') + '</button></div><div class="tree-desktop-grid">' + s.groups.map(g=>groupLinks(s,g)).join('') + '</div></div>';
+    panel.innerHTML = '<div class="browse-panel-inner"><div class="browse-heading"><h2>' + safe(s.name) + '</h2>' + all(s,sectionHref(s),'Весь раздел') + '<button type="button" class="icon-button" data-browse-close aria-label="Закрыть раздел">' + icon('close') + '</button></div><div class="tree-desktop-grid">' + s.groups.map(g=>groupLinks(s,g)).join('') + '</div></div>';
     panel.style.setProperty('--browse-bottom',Math.max(browseNav.getBoundingClientRect().bottom,0)+'px');
     panel.hidden = false; panel.scrollTop = 0; syncBrowse();
   }
@@ -234,9 +235,9 @@ export function initCatalogNavigation({ store, safe, icon, header, dialog, mobil
       const url = safe(groupDestination(g));
       const label = g.cta || 'Смотреть все';
       const action = g.direct ? '' : g.switch
-        ? '<button class="group-all" type="button" data-switch="'+g.switch+'">Все аксессуары</button>'
-        : '<a class="group-all" href="'+url+'" aria-label="'+safe(label+': '+g.name)+'">'+safe(label)+'</a>';
-      const cross = g.cross ? '<a class="group-all cross-link" href="'+g.cross.href+'">'+g.cross.name+'</a>' : '';
+        ? '<button class="group-all section-link" type="button" data-switch="'+g.switch+'"><span>Все аксессуары</span></button>'
+        : '<a class="group-all section-link" href="'+url+'" aria-label="'+safe(label+': '+g.name)+'"><span>'+safe(label)+'</span></a>';
+      const cross = g.cross ? '<a class="group-all cross-link section-link" href="'+g.cross.href+'"><span>'+safe(g.cross.name)+'</span></a>' : '';
       return '<section class="catalog-group'+(shown.length?'':' compact-group')+'" data-group="'+g.id+'">' +
         '<h3><a'+(g.direct?' class="tree-all"':'')+' href="'+url+'">'+safe(g.name)+'</a></h3>'+
         (g.sizeData ? '<div class="catalog-sizes">'+links+'</div>' : links) + action + cross + '</section>';
@@ -305,7 +306,7 @@ export function initCatalogNavigation({ store, safe, icon, header, dialog, mobil
       content.innerHTML='<div class="tree-sections">'+tree.map(s=>'<button class="tree-section-card" data-select-section="'+s.id+'" type="button">'+menuThumbnail(s.id,88)+'<span>'+safe(s.name)+'</span></button>').join('')+'</div>'+quick+'<a class="tree-map-link" href="'+mapUrl+'">Полная карта каталога</a>';
       content.querySelector('.tree-sections').prepend(arrivals);
     } else if(!group) {
-      content.innerHTML='<div class="tree-section-intro">'+all(section,sectionHref(section))+teamLink(section)+'</div>'+
+      content.innerHTML='<div class="tree-section-intro">'+all(section,sectionHref(section),'Весь раздел')+teamLink(section)+'</div>'+
         '<div class="tree-group-list">'+section.groups.map(g=>{
           const inner='<span>'+safe(g.name)+'</span>'+icon('chevron-right');
           if (!preview(g).length && !accessoryOrigin)
@@ -314,10 +315,10 @@ export function initCatalogNavigation({ store, safe, icon, header, dialog, mobil
         }).join('')+'</div>';
     } else {
       const items=accessoryOrigin ? group.leaves : preview(group);
-      const action=group.switch ? '<button type="button" class="tree-all" data-switch="'+group.switch+'">Все аксессуары</button>' :
-        '<a class="tree-all" href="'+safe(groupDestination(group))+'">'+safe(group.cta||'Смотреть все')+'</a>';
+      const action=group.switch ? '<button type="button" class="tree-all section-link" data-switch="'+group.switch+'"><span>Все аксессуары</span></button>' :
+        '<a class="tree-all section-link" href="'+safe(groupDestination(group))+'"><span>'+safe(group.cta||'Смотреть все')+'</span></a>';
       content.innerHTML='<div class="tree-leaf-list">'+items.map(l=>leafMarkup(section,group,l,store,safe)).join('')+'</div>'+
-        '<div class="tree-section-intro">'+action+(group.cross?'<a class="tree-all" href="'+safe(group.cross.href)+'">'+safe(group.cross.name)+'</a>':'')+'</div>';
+        '<div class="tree-section-intro">'+action+(group.cross?'<a class="tree-all section-link" href="'+safe(group.cross.href)+'"><span>'+safe(group.cross.name)+'</span></a>':'')+'</div>';
     }
     content.scrollTop=positions.get(positionKey())||0;
     if(focus){

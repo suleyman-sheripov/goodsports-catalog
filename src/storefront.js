@@ -228,8 +228,8 @@ export async function startStorefront() {
     const links = group.items.slice(0, cap).map(key =>
       '<a class="catalog-link" href="' + safe(categoryRoute(key, audience, tab)) + '">' + safe(categoryName(key)) + '</a>').join('');
     return '<section class="catalog-group' + (compact ? '' : ' list-group') + '"><div class="group-heading"><h3>' +
-      safe(group.title) + '</h3><a class="group-all" href="' + safe(path) + '" aria-label="Смотреть все: ' +
-      safe(group.title) + '">Смотреть все</a></div>' + links + '</section>';
+      safe(group.title) + '</h3><a class="group-all section-link" href="' + safe(path) + '" aria-label="Смотреть все: ' +
+      safe(group.title) + '"><span>Смотреть все</span></a></div>' + links + '</section>';
   }
 
   const shopMenu = document.querySelector('#shop-menu');
@@ -425,20 +425,20 @@ export async function startStorefront() {
         '"><img src="media/guide/shoe-' + code + '.webp" loading="lazy" alt=""><strong>' + label + '</strong><span>' + code + '</span></a>').join('') + '</div></section>';
     const promo = '<section class="home-promo" aria-label="Подборки GoodSports"></section>';
     const marks = [['KELME','kelme.svg'], ['FN','fn.png'], ['Adidas','adidas.png'], ['Puma','puma.png'], ['Asics','asics.jpg'], ['Nike','nike.png']];
-    const brands = '<section class="home-brands"><div class="section-head"><h2>Бренды</h2><a href="?section=brands">Все бренды</a></div>' +
+    const brands = '<section class="home-brands"><div class="section-head"><h2>Бренды</h2><a class="section-link" href="?section=brands"><span>Все бренды</span></a></div>' +
       '<div class="brand-marks">' + marks.map(([name, file]) => '<a href="' + safe(route({ brand: name })) +
         '"><img src="media/marks/' + file + '" alt="' + name + '" loading="lazy"></a>').join('') + '</div></section>';
     const guides = ['adults', 'clothing', 'shoes', 'balls', 'kids', 'inventory'];
     const equipment = store.blocks.map((block, i) =>
       '<details class="equipment-group"><summary><img src="media/guide/' + guides[i] + '.webp" alt="" width="68" height="68" loading="lazy">' +
-      safe(block.label) + icon('chevron-right') + '</summary><div class="equipment-links"><a class="equipment-all" href="' +
-      safe(originalOrCategory(block.url)) + '">Весь раздел</a>' + block.tiles.map(tile => '<a class="home-tile" href="' + safe(originalOrCategory(tile.url)) +
+      safe(block.label) + icon('chevron-right') + '</summary><div class="equipment-links"><a class="equipment-all section-link" href="' +
+      safe(originalOrCategory(block.url)) + '"><span>Весь раздел</span></a>' + block.tiles.map(tile => '<a class="home-tile" href="' + safe(originalOrCategory(tile.url)) +
         '"><img src="' + safe(tile.image) + '" alt="" loading="lazy" width="78" height="66"><div><strong>' +
         safe(tile.label) + '</strong><span>' + safe(tile.detail) + '</span></div></a>').join('') + '</div></details>');
     main.innerHTML = '<div class="shell home-lead">' + heroHtml + quick + '</div><div class="shell home-sections">' +
       homeRow('Новинки', store.home.new, sectionRoute('new')) + coverageHTML + promo +
       homeRow('Хиты продаж', store.home.hits, sectionRoute('hits')) + brands +
-      '<section class="home-categories"><div class="section-head"><h2>Каталог экипировки</h2><a href="?section=all">Все товары</a></div><div class="equipment-index">' +
+      '<section class="home-categories"><div class="section-head"><h2>Каталог экипировки</h2><a class="section-link" href="?section=all"><span>Все товары</span></a></div><div class="equipment-index">' +
       [0,1].map(col => '<div>' + equipment.filter((_, i) => i % 2 === col).join('') + '</div>').join('') + '</div></section></div>';
 
     mountHomeBanner(main.querySelector('.hero'), { slides, catalogHref: catalogEntry });
@@ -451,7 +451,7 @@ export async function startStorefront() {
   function homeRow(title, ids, more) {
     homeRows.push({ cards: ids.map(id => cardModel(store.products[id])) });
     return '<section><div class="section-head"><h2>' + safe(title) + '</h2>' +
-      (more ? '<a href="' + safe(more) + '">Смотреть все</a>' : '') +
+      (more ? '<a class="section-link" href="' + safe(more) + '"><span>Смотреть все</span></a>' : '') +
       '</div><div class="product-row" data-home-row></div></section>';
   }
 
@@ -722,7 +722,7 @@ export async function startStorefront() {
       (mobile.matches ? '<img src="media/guide/'+section.id+'.webp" width="56" height="56" alt="">' : menuThumbnail(section.id,56))+safe(section.name)+'</a></h2>'+
       '<div class="directory-groups">'+section.groups.map(g =>
         '<details open><summary>'+safe(g.name)+'</summary><div>'+g.leaves.map(l=>leafMarkup(section,g,l,store,safe)).join('')+
-        '<a class="tree-all" href="'+safe(groupDestination(g))+'">'+safe(g.cta||'Смотреть все')+'</a></div></details>'
+        '<a class="tree-all section-link" href="'+safe(groupDestination(g))+'"><span>'+safe(g.cta||'Смотреть все')+'</span></a></div></details>'
       ).join('')+'</div>'+teamLink(section)+'</section>').join('');
     const title = mobile.matches ? 'Каталог' : 'Полная карта каталога';
     page(title, mobile.matches ? [[title,'']] : [['Каталог',catalogUrl],[title,'']],'<nav class="directory-toc" aria-label="Перейти к разделу">'+tree.map(s=>
@@ -803,15 +803,15 @@ export async function startStorefront() {
       const label=g.cta || (g.switch?'Все аксессуары':'Смотреть все');
       return '<section class="tree-landing-group"><h2><a href="'+safe(action)+'">'+safe(g.name)+'</a></h2>'+
         (g.direct?'':'<div class="tree-landing-leaves">'+links(g)+'</div>')+
-        '<a class="tree-all" href="'+safe(action)+'">'+safe(label)+'</a></section>';
+        '<a class="tree-all section-link" href="'+safe(action)+'"><span>'+safe(label)+'</span></a></section>';
     });
     let content=group?'<nav class="group-shortcuts full-options" aria-label="Категории">'+links(group)+'</nav>':
       '<div class="tree-landing-grid revised-landing">'+cards.join('')+'</div>';
     const extras=[];
     if(!group && section.team) extras.push(teamLink(section));
     if(!group && section.url) extras.push('<a class="tree-all" href="'+safe(section.url)+'">Весь ассортимент на GoodSports.by</a>');
-    if(group?.switch) extras.push('<a class="tree-all" href="?catalog-section=accessories">Все аксессуары</a>');
-    if(section.id==='inventory' && (!group || group.cross)) extras.push('<a class="tree-all" href="?catalog-section=balls">Все мячи</a>');
+    if(group?.switch) extras.push('<a class="tree-all section-link" href="?catalog-section=accessories"><span>Все аксессуары</span></a>');
+    if(section.id==='inventory' && (!group || group.cross)) extras.push('<a class="tree-all section-link" href="?catalog-section=balls"><span>Все мячи</span></a>');
     if(extras.length) content='<div class="catalog-extras">'+extras.join('')+'</div>'+content;
     page(group?.name||section.name,crumbs,content+
       (ids.length?'<h2 class="list-heading">Подборка товаров</h2>'+listProducts(ids):''));

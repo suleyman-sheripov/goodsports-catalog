@@ -73,6 +73,7 @@ export function renderCatalogPage({query, main, store, safe, icon, groupKeys, id
   const groupURL = g => !preview || g.direct || g.collection || g.sizeData ? groupDestination(g) :
     root + '&catalog-group=' + encodeURIComponent(g.id);
   const link = (href,label,cls='') => '<a class="'+cls+'" href="'+safe(href)+'">'+safe(label)+'</a>';
+  const allLink = (href,label) => '<a class="gs-all section-link" href="'+safe(href)+'"><span>'+safe(label)+'</span></a>';
   const leaf = l => leafMarkup(section,group,l,store,safe,audience);
   if (preview) {
     mountPreview({mode, root, sectionURL, groupURL, section, group, title, safe, icon,
@@ -90,7 +91,7 @@ export function renderCatalogPage({query, main, store, safe, icon, groupKeys, id
       return '<section class="gs-section '+(portrait?'gs-lead gs-'+s.id:'')+'">'+
         '<h2><a href="'+safe(sectionURL(s))+'">'+art+'<span>'+safe(s.name)+'</span></a></h2>'+
         '<div>'+s.groups.slice(0,3).map(g=>link(groupURL(g),g.name)).join('')+'</div>'+
-        link(sectionURL(s),'Весь раздел','gs-all')+'</section>';
+        allLink(sectionURL(s),'Весь раздел')+'</section>';
     }).join('')+'</nav>';
   }
 
@@ -102,10 +103,10 @@ export function renderCatalogPage({query, main, store, safe, icon, groupKeys, id
         guideArt(g.id);
       return '<section'+(art?'':' class="gs-text"')+'><h2><a href="'+safe(groupURL(g))+'">'+art+'<span>'+safe(g.name)+'</span></a></h2>'+
         '<div>'+(g.direct ? '' : links.map(l=>leafMarkup(section,g,l,store,safe)).join(''))+'</div>'+
-        link(groupURL(g),g.cta || 'Смотреть все','gs-all')+'</section>';
+        allLink(groupURL(g),g.cta || 'Смотреть все')+'</section>';
     }).join('');
     const team = section.team ? '<a href="?collection='+(section.id==='kids'?'kids-team':'team')+'" class="gs-team"><img src="media/campaign-teams.webp" alt=""><span>'+safe(section.team)+icon('chevron-right')+'</span></a>' : '';
-    const balls = section.id==='inventory' ? link(sectionURL(treeSections.get('balls')),'Все мячи','gs-all') : '';
+    const balls = section.id==='inventory' ? allLink(sectionURL(treeSections.get('balls')),'Все мячи') : '';
     return '<div class="gs-groups">'+blocks+'</div>'+team+balls;
   }
 
@@ -113,8 +114,8 @@ export function renderCatalogPage({query, main, store, safe, icon, groupKeys, id
     const links = group ? group.leaves.map(leaf) : section ?
       section.groups.map(g=>link(groupURL(g),g.name,'tree-leaf')) :
       tree.map(s=>link(sectionURL(s),s.name,'tree-leaf'));
-    const others = group?.switch ? link(sectionURL(treeSections.get(group.switch)), 'Все аксессуары', 'gs-all') :
-      group?.cross ? link(sectionURL(treeSections.get('balls')), 'Все мячи', 'gs-all') : '';
+    const others = group?.switch ? allLink(sectionURL(treeSections.get(group.switch)), 'Все аксессуары') :
+      group?.cross ? allLink(sectionURL(treeSections.get('balls')), 'Все мячи') : '';
     const rest = links.slice(8);
     const toggle = rest.length ? '<div id="gs-extra-types" hidden>'+rest.join('')+'</div>'+
       '<button class="gs-toggle" type="button" aria-expanded="false" aria-controls="gs-extra-types">'+
@@ -143,8 +144,8 @@ export function renderCatalogPage({query, main, store, safe, icon, groupKeys, id
   if(section && (group || products || current)) trail.push(link(sectionURL(section),section.name));
   if(current && group) trail.push(link(groupURL(group),group.name));
   trail.push('<span aria-current="page">'+safe(title)+'</span>');
-  const headingLink = products || current ? '' : !section ? link(mapUrl,'Полная карта каталога','gs-all') :
-    !preview && !group ? link('?section=all&from='+section.id,'Все товары раздела','gs-all') : '';
+  const headingLink = products || current ? '' : !section ? allLink(mapUrl,'Полная карта каталога') :
+    !preview && !group ? allLink('?section=all&from='+section.id,'Все товары раздела') : '';
   main.innerHTML = '<div class="shell gs-canvas"><nav class="breadcrumb" aria-label="Навигационная цепочка">'+trail.join(icon('chevron-right'))+'</nav>'+
     '<div class="gs-heading"><h1>'+safe(title)+'</h1>'+headingLink+'</div>'+
     (group || products || current ? assortment(ids) : section ? department() : catalog())+'</div>';
