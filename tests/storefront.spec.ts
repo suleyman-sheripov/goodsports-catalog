@@ -345,6 +345,29 @@ test('category shortcuts have complete rows and the product gallery has one cove
   if (mobile) expect(gallery[0]).toBeLessThanOrEqual(844 * 0.56 + 1);
 });
 
+test('Inter and the section link stay aligned on hover in the desktop catalog', async ({page},testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop');
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('./');
+  await page.locator('#catalog-trigger').click();
+  await page.locator('[data-desktop-section=balls]').click();
+  await page.evaluate(()=>document.fonts.ready);
+  const link = page.locator('#open-section');
+  await expect(link).toHaveText('Весь раздел');
+  await expect(link).toHaveAttribute('href','?catalog-section=balls');
+  await expect(page.locator('#desktop-catalog-title')).toHaveCSS('font-family',/^Inter/);
+  const underline = () => link.locator('span').evaluate(s => new DOMMatrix(getComputedStyle(s,'::after').transform).a);
+  await expect(link).toHaveCSS('color','rgb(96, 96, 96)');
+  await expect.poll(underline).toBe(0);
+  const box = await link.boundingBox();
+  await link.hover();
+  await expect(link).toHaveCSS('color','rgb(25, 27, 29)');
+  await expect.poll(underline).toBe(1);
+  expect(await link.boundingBox()).toEqual(box);
+  await link.click();
+  await expect(page.locator('#main h1')).toHaveText('Мячи');
+});
+
 test('desktop catalog stays centered and the section link follows its heading', async ({page},testInfo) => {
   test.skip(testInfo.project.name !== 'desktop');
   await page.goto('./');
@@ -366,7 +389,7 @@ test('desktop catalog stays centered and the section link follows its heading', 
       expect(await close.boundingBox()).toEqual(anchor);
       const heading = (await dialog.locator('#desktop-catalog-title').boundingBox())!;
       const action = (await link.boundingBox())!;
-      expect(action.x - (heading.x + heading.width)).toBeCloseTo(16, 0);
+      expect(action.x - (heading.x + heading.width)).toBeCloseTo(12, 0);
       expect(Math.abs(heading.y + heading.height/2 - action.y - action.height/2)).toBeLessThan(1);
       expect(action.x + action.width).toBeLessThan(anchor!.x);
     }
